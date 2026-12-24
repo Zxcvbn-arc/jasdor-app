@@ -1,0 +1,743 @@
+"use client";
+
+import React, { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { AlertTriangle, ExternalLink, LogOut, RefreshCw, X } from "lucide-react";
+import { formatRupiah } from "@/lib/format";
+
+type Tab = "ringkasan" | "transaksi" | "pelanggan" | "review" | "markup";
+
+interface DashboardData {
+  days: number;
+  kpi: {
+    revenueIdr: number;
+    costIdr: number;
+    gatewayFeeIdr: number;
+    gatewayFeeIsEstimate: boolean;
+    netProfitIdr: number;
+    refundedLossIdr: number;
+    totalOrders: number;
+    revenueOrders: number;
+    newCustomers: number;
+    repeatCustomers: number;
+    reviewCount: number;
+    avgRating: number;
+    waitingKopsuCount: number;
+    problemCount: number;
+    pendingRefundCount: number;
+  };
+  daily: Array<{ date: string; revenue: number; orders: number }>;
+}
+
+interface AdminOrderRow {
+  id: string;
+  code: string;
+  kopsuOrderId: string | null;
+  status: string;
+  outletName: string;
+  customerName: string;
+  customerWhatsapp: string;
+  totalCostIdr: number;
+  totalSellIdr: number;
+  markupPercent: number;
+  kopsuPayment: { type?: string; qr_image?: string; url?: string } | null;
+  kopsuBillExpiresAt: string | null;
+  kopsuErrorCode: string | null;
+  refundStatus: string | null;
+  createdAt: string;
+}
+
+interface AdminOrderDetail {
+  id: string;
+  code: string;
+  status: string;
+  outletName: string;
+  idempotencyKey: string | null;
+  kopsuOrderId: string | null;
+  kopsuPayment: { type?: string; qr_image?: string; url?: string } | null;
+  kopsuQueueNumber: string | null;
+  kopsuErrorCode: string | null;
+  kopsuErrorMessage: string | null;
+  markupPercent: number;
+  totalCostIdr: number;
+  actualCostIdr: number | null;
+  totalSellIdr: number;
+  customer: { name: string; whatsapp: string };
+  items: Array<{ id: string; productName: string; qty: number; unitCostIdr: number; unitSellIdr: number; note: string | null }>;
+  history: Array<{ id: string; fromStatus: string | null; toStatus: string; actorType: string; note: string | null; createdAt: string }>;
+  refund: { status: string; amountIdr: number; reason: string; proofUrlOrNote: string | null } | null;
+}
+
+interface CustomerRow {
+  id: string;
+  name: string;
+  whatsapp: string;
+  totalOrders: number;
+  paidOrders: number;
+  totalSpentIdr: number;
+  lastOrderAt: string | null;
+}
+
+interface ReviewRow {
+  id: string;
+  orderCode: string;
+  outletName: string;
+  customerName: string;
+  rating: number;
+  comment: string | null;
+  isVisible: boolean;
+  createdAt: string;
+}
+
+interface SettingsData {
+  markupPercent: number;
+  qrisFeeBps: number;
+  feeCoverage: { covered: boolean; warning: string | null };
+  examples: Array<{ costIdr: number; sellIdr: number }>;
+}
+
+function formatWib(iso: string) {
+  return new Date(iso).toLocaleString("id-ID", {
+    timeZone: "Asia/Jakarta",
+    dateStyle: "short",
+    timeStyle: "short",
+  });
+}
+
+function readCsrfCookie(): string {
+  const m = document.cookie.match(/(?:^|;\s*)jasdor_admin_csrf=([^;]+)/);
+  return m ? decodeURIComponent(m[1]) : "";
+}
+
+export function AdminDashboard({ adminName, adminEmail }: { adminName: string; adminEmail: string }) {
+  const router = useRouter();
+  const [tab, setTab] = useState<Tab>("ringkasan");
+  const [days, setDays] = useState<1 | 7 | 30>(7);
+  const [statusFilter, setStatusFilter] = useState("");
+  const [query, setQuery] = useState("");
+  const [notice, setNotice] = useState("");
+
+  const [dashboard, setDashboard] = useState<DashboardData | null>(null);
+  const [orders, setOrders] = useState<AdminOrderRow[]>([]);
+  const [selectedOrder, setSelectedOrder] = useState<AdminOrderDetail | null>(null);
+  const [refundProof, setRefundProof] = useState("");
+  const [customers, setCustomers] = useState<CustomerRow[]>([]);
+  const [reviews, setReviews] = useState<ReviewRow[]>([]);
+  const [settings, setSettings] = useState<SettingsData | null>(null);
+  const [markupInput, setMarkupInput] = useState("15");
+  const [feeBpsInput, setFeeBpsInput] = useState("5");
+
+  const loadDashboard = useCallback(async () => {
+    const res = await fetch(`/api/admin/dashboard?days=${days}`, { cache: "no-store" });
+    if (res.status === 401) return router.replace("/admin/login");
+    if (res.ok) setDashboard(await res.json());
+  }, [days, router]);
+
+  const loadOrders = useCallback(async () => {
+    const qs = new URLSearchParams();
+    if (statusFilter) qs.set("status", statusFilter);
+    if (query.trim()) qs.set("q", query.trim());
+    const res = await fetch(`/api/admin/orders?${qs.toString()}`, { cache: "no-store" });
+    if (res.status === 401) return router.replace("/admin/login");
+    if (res.ok) {
+      const data = await res.json();
+      setOrders(data.orders ?? []);
+    }
+  }, [statusFilter, query, router]);
+
+  const loadCustomers = useCallback(async () => {
+    const res = await fetch("/api/admin/customers", { cache: "no-store" });
+    if (res.ok) setCustomers((await res.json()).customers ?? []);
+  }, []);
+
+  const loadReviews = useCallback(async () => {
+    const res = await fetch("/api/admin/reviews", { cache: "no-store" });
+    if (res.ok) setReviews((await res.json()).reviews ?? []);
+  }, []);
+
+  const loadSettings = useCallback(async () => {
+    const res = await fetch("/api/admin/settings", { cache: "no-store" });
+    if (res.ok) {
+      const data = (await res.json()) as SettingsData;
+      setSettings(data);
+      setMarkupInput(String(data.markupPercent));
+      setFeeBpsInput(String(data.qrisFeeBps));
+    }
+  }, []);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      void loadDashboard();
+    }, 0);
+    return () => clearTimeout(t);
+  }, [loadDashboard]);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      if (tab === "transaksi") void loadOrders();
+      if (tab === "pelanggan") void loadCustomers();
+      if (tab === "review") void loadReviews();
+      if (tab === "markup") void loadSettings();
+    }, 0);
+    return () => clearTimeout(t);
+  }, [tab, loadOrders, loadCustomers, loadReviews, loadSettings]);
+
+  const openOrderDetail = async (id: string) => {
+    const res = await fetch(`/api/admin/orders/${id}`, { cache: "no-store" });
+    if (res.ok) {
+      setSelectedOrder(await res.json());
+      setRefundProof("");
+    }
+  };
+
+  const runOrderAction = async (id: string, action: string, extra?: Record<string, string>) => {
+    const res = await fetch(`/api/admin/orders/${id}/action`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-csrf-token": readCsrfCookie(),
+      },
+      body: JSON.stringify({ action, ...(extra ?? {}) }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      setNotice(data?.error?.message || "Aksi gagal.");
+      return;
+    }
+    setNotice("Aksi berhasil dijalankan.");
+    await Promise.all([openOrderDetail(id), loadOrders(), loadDashboard()]);
+  };
+
+  const toggleReview = async (id: string, isVisible: boolean) => {
+    const res = await fetch(`/api/admin/reviews/${id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "x-csrf-token": readCsrfCookie(),
+      },
+      body: JSON.stringify({ isVisible }),
+    });
+    if (res.ok) {
+      setNotice("Status review diperbarui.");
+      loadReviews();
+    }
+  };
+
+  const saveSettings = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const res = await fetch("/api/admin/settings", {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "x-csrf-token": readCsrfCookie(),
+      },
+      body: JSON.stringify({
+        markupPercent: Number(markupInput),
+        qrisFeeBps: Number(feeBpsInput),
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      setNotice(data?.error?.message || "Gagal menyimpan pengaturan.");
+      return;
+    }
+    setSettings(data as SettingsData);
+    setNotice("Pengaturan markup berhasil disimpan.");
+  };
+
+  const logout = async () => {
+    await fetch("/api/admin/logout", {
+      method: "POST",
+      headers: { "x-csrf-token": readCsrfCookie() },
+    });
+    router.replace("/admin/login");
+  };
+
+  const maxRevenue = Math.max(1, ...(dashboard?.daily.map((d) => d.revenue) ?? [1]));
+
+  return (
+    <main className="mx-auto min-h-dvh max-w-6xl bg-[#f2fcf8] px-4 py-6 text-[#0f3b30]">
+      <header className="flex flex-wrap items-center justify-between gap-3 rounded-[24px] bg-white p-5 shadow-[0_2px_10px_rgba(15,59,48,0.08)]">
+        <div>
+          <p className="m-0 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#065844]">
+            Dashboard Admin · jasdor
+          </p>
+          <h1 className="m-0 text-[22px] font-extrabold">Halo, {adminName}</h1>
+          <p className="m-0 text-[12px] text-[#53756c]">{adminEmail}</p>
+        </div>
+        <button
+          type="button"
+          onClick={logout}
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-red-50 px-4 py-2 text-[12px] font-extrabold text-[#b42318]"
+        >
+          <LogOut size={14} /> Keluar
+        </button>
+      </header>
+
+      <nav className="mt-4 flex flex-wrap gap-2">
+        {(
+          [
+            ["ringkasan", "Ringkasan"],
+            ["transaksi", "Transaksi"],
+            ["pelanggan", "Pelanggan"],
+            ["review", "Review"],
+            ["markup", "Markup"],
+          ] as Array<[Tab, string]>
+        ).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => setTab(key)}
+            className={`cursor-pointer rounded-full px-4 py-2 text-[12px] font-extrabold transition ${
+              tab === key ? "bg-[#08775c] text-white" : "bg-white text-[#0f3b30]"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      {notice && (
+        <div className="mt-3 flex items-center justify-between rounded-2xl bg-[#d6f5e9] px-4 py-2 text-[12px] font-bold text-[#065844]">
+          <span>{notice}</span>
+          <button type="button" onClick={() => setNotice("")} className="cursor-pointer">
+            <X size={14} />
+          </button>
+        </div>
+      )}
+
+      {tab === "ringkasan" && dashboard && (
+        <section className="mt-4 space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex gap-2">
+              {([1, 7, 30] as const).map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  onClick={() => setDays(d)}
+                  className={`cursor-pointer rounded-full px-3 py-1.5 text-[12px] font-extrabold ${
+                    days === d ? "bg-[#0f3b30] text-white" : "bg-white text-[#53756c]"
+                  }`}
+                >
+                  {d === 1 ? "Hari ini" : `${d} hari`}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={loadDashboard}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[12px] font-bold text-[#065844]"
+            >
+              <RefreshCw size={12} /> Refresh
+            </button>
+          </div>
+
+          {(dashboard.kpi.waitingKopsuCount > 0 || dashboard.kpi.problemCount > 0) && (
+            <div className="flex flex-wrap gap-2">
+              {dashboard.kpi.waitingKopsuCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStatusFilter("MENUNGGU_BAYAR_KOPSU");
+                    setTab("transaksi");
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#fff1d6] px-4 py-2 text-[12px] font-extrabold text-[#8a5a00]"
+                >
+                  <AlertTriangle size={14} />
+                  {dashboard.kpi.waitingKopsuCount} perlu dibayar ke Kopsu
+                </button>
+              )}
+              {dashboard.kpi.problemCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStatusFilter("PERLU_REFUND");
+                    setTab("transaksi");
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-red-100 px-4 py-2 text-[12px] font-extrabold text-[#b42318]"
+                >
+                  <AlertTriangle size={14} />
+                  {dashboard.kpi.problemCount} order bermasalah / refund
+                </button>
+              )}
+            </div>
+          )}
+
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <KpiCard label="Omzet" value={formatRupiah(dashboard.kpi.revenueIdr)} sub={`${dashboard.kpi.revenueOrders} order dibayar`} />
+            <KpiCard label="Modal Kopsu" value={formatRupiah(dashboard.kpi.costIdr)} />
+            <KpiCard
+              label={`Biaya Gateway${dashboard.kpi.gatewayFeeIsEstimate ? " (est.)" : ""}`}
+              value={formatRupiah(dashboard.kpi.gatewayFeeIdr)}
+            />
+            <KpiCard label="Laba Bersih" value={formatRupiah(dashboard.kpi.netProfitIdr)} sub={`Refund: ${formatRupiah(dashboard.kpi.refundedLossIdr)}`} />
+            <KpiCard label="Total Order" value={String(dashboard.kpi.totalOrders)} />
+            <KpiCard label="Pelanggan" value={`${dashboard.kpi.newCustomers} baru / ${dashboard.kpi.repeatCustomers} repeat`} />
+            <KpiCard label="Review" value={`${dashboard.kpi.reviewCount} (${dashboard.kpi.avgRating}★)`} />
+            <KpiCard label="Antrean Refund" value={String(dashboard.kpi.pendingRefundCount)} />
+          </div>
+
+          <div className="rounded-[24px] bg-white p-5 shadow-[0_2px_10px_rgba(15,59,48,0.08)]">
+            <h2 className="m-0 mb-3 text-[14px] font-extrabold">Grafik Omzet Harian (WIB)</h2>
+            {dashboard.daily.length === 0 ? (
+              <p className="m-0 text-[12px] text-[#53756c]">Belum ada omzet pada periode ini.</p>
+            ) : (
+              <div className="flex h-40 items-end gap-2 overflow-x-auto pb-2">
+                {dashboard.daily.map((d) => {
+                  const pct = Math.max(6, Math.round((d.revenue / maxRevenue) * 100));
+                  return (
+                    <div key={d.date} className="flex min-w-[44px] flex-1 flex-col items-center gap-1">
+                      <span className="text-[10px] font-bold text-[#065844]">{d.orders}</span>
+                      <div
+                        className="w-full rounded-t-lg bg-[#08775c]"
+                        style={{ height: `${pct}%` }}
+                        title={`${d.date}: ${formatRupiah(d.revenue)}`}
+                      />
+                      <span className="text-[10px] text-[#53756c]">{d.date.slice(5)}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {tab === "transaksi" && (
+        <section className="mt-4 space-y-3">
+          <div className="flex flex-wrap gap-2">
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Cari kode / WA / nama / outlet..."
+              className="min-h-10 rounded-full border border-[#dbefe8] bg-white px-4 text-[13px]"
+            />
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="min-h-10 rounded-full border border-[#dbefe8] bg-white px-4 text-[13px]"
+            >
+              <option value="">Semua status</option>
+              <option value="MENUNGGU_BAYAR_KOPSU">Perlu dibayar ke Kopsu</option>
+              <option value="MENUNGGU_PEMBAYARAN">Menunggu pembayaran</option>
+              <option value="DIBAYAR">Dibayar</option>
+              <option value="MENGIRIM_KE_KOPSU">Mengirim ke Kopsu</option>
+              <option value="DIPROSES">Diproses</option>
+              <option value="SIAP_DIAMBIL">Siap diambil</option>
+              <option value="SELESAI">Selesai</option>
+              <option value="GAGAL_KOPSU">Gagal Kopsu</option>
+              <option value="PERLU_REFUND">Perlu refund</option>
+              <option value="DIREFUND">Direfund</option>
+              <option value="KEDALUWARSA">Kedaluwarsa</option>
+            </select>
+            <button
+              type="button"
+              onClick={loadOrders}
+              className="cursor-pointer rounded-full bg-[#08775c] px-4 py-2 text-[12px] font-extrabold text-white"
+            >
+              Terapkan
+            </button>
+          </div>
+
+          <div className="overflow-x-auto rounded-[24px] bg-white shadow-[0_2px_10px_rgba(15,59,48,0.08)]">
+            <table className="w-full text-left text-[12px]">
+              <thead className="border-b border-[#dbefe8] text-[#53756c]">
+                <tr>
+                  <th className="p-3">Kode</th>
+                  <th className="p-3">Pelanggan</th>
+                  <th className="p-3">Outlet</th>
+                  <th className="p-3">Status</th>
+                  <th className="p-3">Modal / Jual</th>
+                  <th className="p-3">Waktu (WIB)</th>
+                  <th className="p-3"></th>
+                </tr>
+              </thead>
+              <tbody>
+                {orders.map((o) => (
+                  <tr key={o.id} className="border-b border-[#f2fcf8]">
+                    <td className="p-3 font-extrabold">{o.code}</td>
+                    <td className="p-3">
+                      <div>{o.customerName}</div>
+                      <div className="text-[11px] text-[#53756c]">{o.customerWhatsapp}</div>
+                    </td>
+                    <td className="p-3">{o.outletName}</td>
+                    <td className="p-3">
+                      <span className="rounded-full bg-[#f2fcf8] px-2 py-0.5 text-[10px] font-extrabold text-[#065844]">
+                        {o.status}
+                      </span>
+                    </td>
+                    <td className="p-3">
+                      {formatRupiah(o.totalCostIdr)} / <strong>{formatRupiah(o.totalSellIdr)}</strong>
+                    </td>
+                    <td className="p-3 text-[#53756c]">{formatWib(o.createdAt)}</td>
+                    <td className="p-3">
+                      <button
+                        type="button"
+                        onClick={() => openOrderDetail(o.id)}
+                        className="cursor-pointer rounded-full bg-[#d6f5e9] px-3 py-1 text-[11px] font-extrabold text-[#065844]"
+                      >
+                        Detail
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+                {orders.length === 0 && (
+                  <tr>
+                    <td colSpan={7} className="p-6 text-center text-[#53756c]">
+                      Tidak ada transaksi.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {tab === "pelanggan" && (
+        <section className="mt-4 overflow-x-auto rounded-[24px] bg-white shadow-[0_2px_10px_rgba(15,59,48,0.08)]">
+          <table className="w-full text-left text-[12px]">
+            <thead className="border-b border-[#dbefe8] text-[#53756c]">
+              <tr>
+                <th className="p-3">Nama</th>
+                <th className="p-3">WhatsApp</th>
+                <th className="p-3">Order Dibayar / Total</th>
+                <th className="p-3">Total Belanja</th>
+                <th className="p-3">Terakhir</th>
+              </tr>
+            </thead>
+            <tbody>
+              {customers.map((c) => (
+                <tr key={c.id} className="border-b border-[#f2fcf8]">
+                  <td className="p-3 font-bold">{c.name}</td>
+                  <td className="p-3">{c.whatsapp}</td>
+                  <td className="p-3">{c.paidOrders} / {c.totalOrders}</td>
+                  <td className="p-3 font-bold">{formatRupiah(c.totalSpentIdr)}</td>
+                  <td className="p-3 text-[#53756c]">{c.lastOrderAt ? formatWib(c.lastOrderAt) : "-"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+
+      {tab === "review" && (
+        <section className="mt-4 space-y-2">
+          {reviews.map((r) => (
+            <div key={r.id} className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] bg-white p-4 shadow-[0_2px_10px_rgba(15,59,48,0.08)]">
+              <div className="text-[12px]">
+                <p className="m-0 font-extrabold">
+                  {r.customerName} · {r.orderCode} · {"★".repeat(r.rating)}
+                </p>
+                <p className="m-0 text-[#53756c]">{r.comment || "(Tanpa komentar)"}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => toggleReview(r.id, !r.isVisible)}
+                className={`cursor-pointer rounded-full px-3 py-1.5 text-[11px] font-extrabold ${
+                  r.isVisible ? "bg-[#d6f5e9] text-[#065844]" : "bg-slate-200 text-slate-700"
+                }`}
+              >
+                {r.isVisible ? "Tampil (Sembunyikan)" : "Tersembunyi (Tampilkan)"}
+              </button>
+            </div>
+          ))}
+          {reviews.length === 0 && (
+            <div className="rounded-[20px] bg-white p-6 text-center text-[13px] text-[#53756c]">
+              Belum ada review pelanggan.
+            </div>
+          )}
+        </section>
+      )}
+
+      {tab === "markup" && settings && (
+        <section className="mt-4 grid gap-4 md:grid-cols-2">
+          <form onSubmit={saveSettings} className="space-y-4 rounded-[24px] bg-white p-5 shadow-[0_2px_10px_rgba(15,59,48,0.08)]">
+            <h2 className="m-0 text-[16px] font-extrabold">Pengaturan Markup Global</h2>
+            <div>
+              <label className="mb-1 block text-[12px] font-bold">Persentase Markup (0–500%)</label>
+              <input
+                type="number"
+                min={0}
+                max={500}
+                step={1}
+                value={markupInput}
+                onChange={(e) => setMarkupInput(e.target.value)}
+                className="min-h-11 w-full rounded-full border border-[#dbefe8] px-4 text-[14px] font-bold"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-[12px] font-bold">Estimasi Biaya Gateway (bps, 5 = 0.05%, 70 = 0.70%)</label>
+              <input
+                type="number"
+                min={0}
+                max={5000}
+                step={1}
+                value={feeBpsInput}
+                onChange={(e) => setFeeBpsInput(e.target.value)}
+                className="min-h-11 w-full rounded-full border border-[#dbefe8] px-4 text-[14px] font-bold"
+              />
+            </div>
+            {!settings.feeCoverage.covered && settings.feeCoverage.warning && (
+              <p className="m-0 rounded-2xl bg-[#fff1d6] p-3 text-[12px] font-bold text-[#8a5a00]">
+                {settings.feeCoverage.warning}
+              </p>
+            )}
+            <button
+              type="submit"
+              className="min-h-11 w-full cursor-pointer rounded-full bg-[#08775c] text-[14px] font-extrabold text-white"
+            >
+              Simpan Pengaturan
+            </button>
+          </form>
+
+          <div className="rounded-[24px] bg-white p-5 shadow-[0_2px_10px_rgba(15,59,48,0.08)]">
+            <h2 className="m-0 mb-3 text-[16px] font-extrabold">Contoh Hitungan (Markup {settings.markupPercent}%)</h2>
+            <p className="m-0 mb-3 text-[12px] text-[#53756c]">
+              Dibulatkan ke atas ke Rp500. Perubahan markup tidak mengubah order yang sudah dibuat.
+            </p>
+            <table className="w-full text-left text-[13px]">
+              <thead className="border-b border-[#dbefe8] text-[#53756c]">
+                <tr>
+                  <th className="py-2">Modal Kopsu</th>
+                  <th className="py-2">Harga Jual</th>
+                </tr>
+              </thead>
+              <tbody>
+                {settings.examples.map((ex) => (
+                  <tr key={ex.costIdr} className="border-b border-[#f2fcf8]">
+                    <td className="py-2">{formatRupiah(ex.costIdr)}</td>
+                    <td className="py-2 font-extrabold text-[#08775c]">{formatRupiah(ex.sellIdr)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {selectedOrder && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <div className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-[24px] bg-white p-5 shadow-2xl">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="m-0 text-[11px] font-extrabold text-[#065844]">
+                  {selectedOrder.code} {selectedOrder.kopsuOrderId ? `· ${selectedOrder.kopsuOrderId}` : ""}
+                </p>
+                <h2 className="m-0 text-[18px] font-extrabold">{selectedOrder.outletName}</h2>
+                <p className="m-0 text-[12px] text-[#53756c]">
+                  {selectedOrder.customer.name} · {selectedOrder.customer.whatsapp} · Status: <strong>{selectedOrder.status}</strong>
+                </p>
+              </div>
+              <button type="button" onClick={() => setSelectedOrder(null)} className="cursor-pointer p-1">
+                <X size={20} />
+              </button>
+            </div>
+
+            {selectedOrder.status === "MENUNGGU_BAYAR_KOPSU" && selectedOrder.kopsuPayment && (
+              <div className="mt-3 rounded-2xl bg-[#fff1d6] p-3 text-[12px]">
+                <p className="m-0 font-extrabold text-[#8a5a00]">Antrean: Perlu dibayar ke Kopsu</p>
+                {selectedOrder.kopsuPayment.type === "qris" && selectedOrder.kopsuPayment.qr_image && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={selectedOrder.kopsuPayment.qr_image} alt="QRIS Kopsu" className="mt-2 h-48 w-48 rounded-xl bg-white p-2" />
+                )}
+                {selectedOrder.kopsuPayment.type === "link" && selectedOrder.kopsuPayment.url && (
+                  <a href={selectedOrder.kopsuPayment.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 font-extrabold text-[#065844]">
+                    <ExternalLink size={14} /> Buka link bayar Kopsu
+                  </a>
+                )}
+                {selectedOrder.kopsuPayment.type === "push" && (
+                  <p className="m-0 mt-1">Tagihan push dikirim ke e-wallet terkait.</p>
+                )}
+              </div>
+            )}
+
+            <div className="mt-3 rounded-2xl bg-[#f2fcf8] p-3 text-[12px]">
+              <p className="m-0">
+                Modal: <strong>{formatRupiah(selectedOrder.actualCostIdr ?? selectedOrder.totalCostIdr)}</strong> ·
+                Jual: <strong>{formatRupiah(selectedOrder.totalSellIdr)}</strong> ·
+                Markup: {selectedOrder.markupPercent}%
+              </p>
+              {selectedOrder.idempotencyKey && (
+                <p className="m-0 mt-1 text-[11px] text-[#53756c]">Idempotency-Key: {selectedOrder.idempotencyKey}</p>
+              )}
+              {selectedOrder.kopsuErrorMessage && (
+                <p className="m-0 mt-1 font-bold text-[#b42318]">{selectedOrder.kopsuErrorMessage}</p>
+              )}
+            </div>
+
+            <div className="mt-3 flex flex-wrap gap-2">
+              {selectedOrder.kopsuOrderId && (
+                <button type="button" onClick={() => runOrderAction(selectedOrder.id, "sync_kopsu")} className="cursor-pointer rounded-full bg-[#f2fcf8] px-3 py-1.5 text-[11px] font-extrabold text-[#065844]">
+                  Sinkron Kopsu
+                </button>
+              )}
+              {(selectedOrder.status === "DIBAYAR" || selectedOrder.status === "GAGAL_KOPSU") && (
+                <button type="button" onClick={() => runOrderAction(selectedOrder.id, "resend_kopsu")} className="cursor-pointer rounded-full bg-[#08775c] px-3 py-1.5 text-[11px] font-extrabold text-white">
+                  Kirim ulang ke Kopsu
+                </button>
+              )}
+              {selectedOrder.status === "DIPROSES" && (
+                <button type="button" onClick={() => runOrderAction(selectedOrder.id, "mark_ready")} className="cursor-pointer rounded-full bg-[#d6f5e9] px-3 py-1.5 text-[11px] font-extrabold text-[#065844]">
+                  Tandai Siap Diambil
+                </button>
+              )}
+              {(selectedOrder.status === "DIPROSES" || selectedOrder.status === "SIAP_DIAMBIL") && (
+                <button type="button" onClick={() => runOrderAction(selectedOrder.id, "mark_done")} className="cursor-pointer rounded-full bg-[#08775c] px-3 py-1.5 text-[11px] font-extrabold text-white">
+                  Tandai Selesai
+                </button>
+              )}
+              {["DIBAYAR", "MENGIRIM_KE_KOPSU", "GAGAL_KOPSU", "MENUNGGU_BAYAR_KOPSU"].includes(selectedOrder.status) && (
+                <button type="button" onClick={() => runOrderAction(selectedOrder.id, "mark_need_refund")} className="cursor-pointer rounded-full bg-red-100 px-3 py-1.5 text-[11px] font-extrabold text-[#b42318]">
+                  Tandai Perlu Refund
+                </button>
+              )}
+            </div>
+
+            {selectedOrder.status === "PERLU_REFUND" && (
+              <div className="mt-3 space-y-2 rounded-2xl bg-red-50 p-3">
+                <input
+                  type="text"
+                  value={refundProof}
+                  onChange={(e) => setRefundProof(e.target.value)}
+                  placeholder="Link / catatan bukti transfer refund (wajib)"
+                  className="min-h-10 w-full rounded-full border border-red-200 bg-white px-3 text-[12px]"
+                />
+                <button
+                  type="button"
+                  onClick={() => runOrderAction(selectedOrder.id, "complete_refund", { proof: refundProof })}
+                  className="cursor-pointer rounded-full bg-[#b42318] px-4 py-2 text-[12px] font-extrabold text-white"
+                >
+                  Selesaikan Refund
+                </button>
+              </div>
+            )}
+
+            <div className="mt-4">
+              <h3 className="m-0 mb-2 text-[12px] font-extrabold text-[#065844]">Timeline Status</h3>
+              <ul className="m-0 space-y-1.5 text-[11px]">
+                {selectedOrder.history.map((h) => (
+                  <li key={h.id} className="rounded-xl bg-[#f2fcf8] px-3 py-1.5">
+                    <strong>{h.fromStatus ?? "BARU"} → {h.toStatus}</strong> ({h.actorType}) · {formatWib(h.createdAt)}
+                    {h.note ? <div className="text-[#53756c]">{h.note}</div> : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}
+
+function KpiCard({ label, value, sub }: { label: string; value: string; sub?: string }) {
+  return (
+    <div className="rounded-[20px] bg-white p-4 shadow-[0_2px_10px_rgba(15,59,48,0.08)]">
+      <p className="m-0 text-[11px] font-bold text-[#53756c]">{label}</p>
+      <p className="m-0 mt-1 text-[17px] font-extrabold text-[#0f3b30]">{value}</p>
+      {sub && <p className="m-0 mt-0.5 text-[10px] text-[#53756c]">{sub}</p>}
+    </div>
+  );
+}

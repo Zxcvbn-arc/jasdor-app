@@ -1,0 +1,464 @@
+[
+	{
+		"nama": "Pistachio Matcha Latte",
+		"kategori": "PISTACHIO SERIES",
+		"harga": 29000,
+		"deskripsi": "A harmonious blend of premium matcha and containing real pistachio, offering a uniquely nutty and earthy flavor experience.",
+		"foto": "foto/Pistachio Matcha Latte.png"
+	},
+	{
+		"nama": "Pistachio Latte",
+		"kategori": "PISTACHIO SERIES",
+		"harga": 26000,
+		"deskripsi": "A luxurious pistachio latte crafted with IIAC Gold Medal TOMORO Blend, containing real pistachio, and velvety creamy milk for a rich, nutty indulgence.",
+		"foto": "foto/Pistachio Latte.png"
+	},
+	{
+		"nama": "Triple Dubai Pistachio Chocolate",
+		"kategori": "PISTACHIO SERIES",
+		"harga": 32000,
+		"deskripsi": "",
+		"foto": "foto/Triple Dubai Pistachio Chocolate.png"
+	},
+	{
+		"nama": "Triple Pistachio Latte",
+		"kategori": "PISTACHIO SERIES",
+		"harga": 29000,
+		"deskripsi": "Pistachio Latte favorit kini semakin istimewa. Perpaduan espresso yang bold dengan pistachio creamy dan nutty, dilengkapi pistachio foam yang lembut serta pistachio kunafa crunch yang renyah untuk pengalaman Triple Pistachio yang lebih nikmat di setiap tegukan.",
+		"foto": "foto/Triple Pistachio Latte.png"
+	},
+	{
+		"nama": "Triple Pistachio Matcha",
+		"kategori": "PISTACHIO SERIES",
+		"harga": 32000,
+		"deskripsi": "Perpaduan matcha first harvest dari Golden Belt dan pistachio yang creamy-nutty, dilengkapi pistachio foam yang lembut serta pistachio kunafa yang renyah untuk sensasi rasa dan tekstur yang istimewa di setiap tegukan.",
+		"foto": "foto/Triple Pistachio Matcha.png"
+	},
+	{
+		"nama": "E-money Keychain",
+		"kategori": "PISTACHIO SERIES",
+		"harga": 129000,
+		"deskripsi": "",
+		"foto": "foto/E-money Keychain.png"
+	},
+	{
+		"nama": "Mocha Mont Blanc",
+		"kategori": "MONT BLANC SERIES",
+		"harga": 28000,
+		"deskripsi": "Mocha Kesukaanmu, tapi naik kelas dan makin worth it untuk di bahas. Espresso yang\nbold ketemu cokelat premium lokal sama susu creamy yang lembut, rasanya numpuk\nmakin kaya di tiap tegukan, lalu di sempurnakan sama cloud foam jeruk yang pulpy dan\ncacao nibs yang renyah, kasih sentuhan citrus pas yang bikin rasanya makin nendang.",
+		"foto": "foto/Mocha Mont Blanc.png"
+	},
+	{
+		"nama": "Choco Mont Blanc",
+		"kategori": "MONT BLANC SERIES",
+		"harga": 29000,
+		"deskripsi": "Pengalaman yang worth it buat dinikmati dalam sebuah cangkir, di mana cokelat premium \nlokal 100% ketemu susu creamy yang lembut, kasih rasa nyaman di tiap tegukan.\nDisempurnakan sama cloud foam jeruk yang pulpy dan cacao nibs yang kriuk, kasih \nsentuhan akhir yang segar dan nggak terduga, bikin momen nyoklat harianmu jadi makin\nworth it buat di nikmati",
+		"foto": "foto/Choco Mont Blanc.png"
+	},
+	{
+		"nama": "Master S.O.E - Americano",
+		"kategori": "MASTER S.O.E SERIES",
+		"harga": 28000,
+		"deskripsi": "Perpaduan sempurna antara kesegaran citrus yang cerah dan aroma floral khas melati, dilengkapi tekstur yang lembut serta manis karamel yang bertahan lama, menghadirkan pengalaman kopi yang elegan dan menyenangkan.",
+		"foto": "foto/Master S.O.E - Americano.png"
+	},
+	{
+		"nama": "Master S.O.E - Latte",
+		"kategori": "MASTER S.O.E SERIES",
+		"harga": 30000,
+		"deskripsi": "Latte yang lembut dan seimbang dengan karakter buttery dan nutty cookie yang manis, diakhiri tekstur creamy yang halus. Tersedia dengan TOMORO Master Milk, Oat Milk, atau Coconut Milk.",
+		"foto": "foto/Master S.O.E - Latte.png"
+	},
+	{
+		"nama": "Master S.O.E - Breve Latte",
+		"kategori": "MASTER S.O.E SERIES",
+		"harga": 35000,
+		"deskripsi": "Latte kaya rasa dengan profil yang seimbang, diracik menggunakan Single Origin Espresso hasil kurasi kami. Menghadirkan manis yang lebih menonjol, tekstur creamy yang lembut, serta akhir rasa yang halus, menampilkan aroma dan karakter unik dari espresso pilihan.",
+		"foto": "foto/Master S.O.E - Breve Latte.png"
+	},
+	{
+		"nama": "TOMORO Aren Latte",
+		"kategori": "TOMORO SIGNATURE",
+		"harga": 21000,
+		"deskripsi": "Kopi susu favorit kita hanya menggunakan 100% kopi arabika, gula aren lokal dan susu segar. Sudah pasti favorit semua orang.",
+		"foto": "foto/TOMORO Aren Latte.png"
+	},
+	{
+		"nama": "Matcha Latte",
+		"kategori": "TOMORO SIGNATURE",
+		"harga": 27000,
+		"deskripsi": "Kombinasi premium matcha yang wangi dan susu segar. ",
+		"foto": "foto/Matcha Latte.png"
+	},
+	{
+		"nama": "Caffe Latte",
+		"kategori": "TOMORO SIGNATURE",
+		"harga": 24000,
+		"deskripsi": "\"Latte\" di Italia berarti susu. Campuran antara kopi dan susu yang seimbang dengan busa susu yang tipis dan lembut di atasnya.",
+		"foto": "foto/Caffe Latte.png"
+	},
+	{
+		"nama": "Caffe Americano",
+		"kategori": "BLACK COFFEE",
+		"harga": 18000,
+		"deskripsi": "Rasa espresso yang kaya di tuangkan ke air panas, mempertahankan crema kopi sempurna di cangkir dengan cita rasa cokelat hazelnut dan gula merah.",
+		"foto": "foto/Caffe Americano.jpg"
+	},
+	{
+		"nama": "Strawberry Americano",
+		"kategori": "BLACK COFFEE",
+		"harga": 19000,
+		"deskripsi": "Perpaduan antara espresso dari TOMORO Blend dan Strawberry Purée asli, menghasilkan rasa manis yang menyegarkan.",
+		"foto": "foto/Strawberry Americano.png"
+	},
+	{
+		"nama": "Peach Americano",
+		"kategori": "BLACK COFFEE",
+		"harga": 19000,
+		"deskripsi": "Perpaduan antara espresso dari TOMORO Blend dan Peach Purée asli, menghasilkan rasa manis yang menyegarkan.",
+		"foto": "foto/Peach Americano.png"
+	},
+	{
+		"nama": "Kopi Susu Aren",
+		"kategori": "MILK BASED COFFEE",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/Kopi Susu Aren.png"
+	},
+	{
+		"nama": "TOMORO Coconut Latte",
+		"kategori": "MILK BASED COFFEE",
+		"harga": 23000,
+		"deskripsi": "#SeruputBuatHealing\nCoconut Latte Asli & Pertama di INDONESIA. Perpaduan 100% susu kelapa asli dan espresso dari TOMORO Blend menjadikan minuman ini lebih creamy & smooth.",
+		"foto": "foto/TOMORO Coconut Latte.png"
+	},
+	{
+		"nama": "TOMORO Oat Latte",
+		"kategori": "MILK BASED COFFEE",
+		"harga": 24000,
+		"deskripsi": "Minuman nge-hits kita, kini hadir dengan 'susu' oat yang sehat. Dijamin langsung jatuh cinta pada tegukan pertama. Percaya dehh!",
+		"foto": "foto/TOMORO Oat Latte.png"
+	},
+	{
+		"nama": "Caramel Macchiato",
+		"kategori": "MILK BASED COFFEE",
+		"harga": 26000,
+		"deskripsi": "Espresso yang kaya dicampurkan dengan sirup karamel sebelum ditambahkan ke dalam susu yang lembut.",
+		"foto": "foto/Caramel Macchiato.png"
+	},
+	{
+		"nama": "Caramel Macchiato Salted Cloud",
+		"kategori": "MILK BASED COFFEE",
+		"harga": 29000,
+		"deskripsi": "Perpaduan espresso, susu dan sirup caramel dengan tambahan vanilla cloud foam diatasnya",
+		"foto": "foto/Caramel Macchiato Salted Cloud.png"
+	},
+	{
+		"nama": "Caramel Cheese Latte",
+		"kategori": "MILK BASED COFFEE",
+		"harga": 26000,
+		"deskripsi": "[CHARACTER CUP NAILOONG AKAN DIBERIKAN SELAMA PERSEDIAAN MASIH ADA]\nPerpaduan antara TOMORO Blend Espresso, sirup caramel dan cheese milk yang creamy dan gurih",
+		"foto": "foto/Caramel Cheese Latte.png"
+	},
+	{
+		"nama": "Cappuccino",
+		"kategori": "MILK BASED COFFEE",
+		"harga": 24000,
+		"deskripsi": "Cappuccino membutuhkan keterampilan dari barista terbaik, perpaduan espresso yang sempurna dengan susu dan busa susu yang lebih tebal.",
+		"foto": "foto/Cappuccino.png"
+	},
+	{
+		"nama": "Caffe Mocha",
+		"kategori": "MILK BASED COFFEE",
+		"harga": 25000,
+		"deskripsi": "Espresso dan cokelat ganache  yang di kombinasi dengan susu hangat yang lembut.",
+		"foto": "foto/Caffe Mocha.png"
+	},
+	{
+		"nama": "Breve Latte",
+		"kategori": "MILK BASED COFFEE",
+		"harga": 30000,
+		"deskripsi": "Kami menggunakan half&half untuk membuat minuman kopi susu yang lembut dan lebih kental.",
+		"foto": "foto/Breve Latte.png"
+	},
+	{
+		"nama": "Spanish Latte",
+		"kategori": "MILK BASED COFFEE",
+		"harga": 25000,
+		"deskripsi": "Perpaduan antara TOMORO Blend espresso dan susu yang creamy dengan rasa manis pada setiap tegukan",
+		"foto": "foto/Spanish Latte.png"
+	},
+	{
+		"nama": "Spanish Aren Latte",
+		"kategori": "MILK BASED COFFEE",
+		"harga": 28000,
+		"deskripsi": "Perpaduan antara TOMORO Blend espresso, susu yang creamy dengan rasa manis dan sirup gula aren pada setiap tegukan",
+		"foto": "foto/Spanish Aren Latte.png"
+	},
+	{
+		"nama": "Coconut Aren Latte",
+		"kategori": "MILK BASED COFFEE",
+		"harga": 25000,
+		"deskripsi": "#SeruputBuatHealing\nA perfect blend of 100% Real Coconut Milk, Aren Syrup and Espresso from TOMORO Blend, create a sweet and creamy drinks.",
+		"foto": "foto/Coconut Aren Latte.png"
+	},
+	{
+		"nama": "Cheese Cloud Latte",
+		"kategori": "MILK BASED COFFEE",
+		"harga": 26000,
+		"deskripsi": "[CHARACTER CUP NAILOONG AKAN DIBERIKAN SELAMA PERSEDIAAN MASIH ADA]\nPerpaduan antara TOMORO Blend Espresso, susu yang creamy, dan cheese cloud foam yang manis gurih dan lembut",
+		"foto": "foto/Cheese Cloud Latte.png"
+	},
+	{
+		"nama": "Matcha Oat Latte",
+		"kategori": "FLAVOURED DRINKS",
+		"harga": 30000,
+		"deskripsi": "Susu oat yang luar biasa enak dengan cita rasa matcha yang khas, lahirlah matcha oat latte nya TOMORO.",
+		"foto": "foto/Matcha Oat Latte.png"
+	},
+	{
+		"nama": "Matcha Salted Cloud",
+		"kategori": "FLAVOURED DRINKS",
+		"harga": 30000,
+		"deskripsi": "Perpaduan Matcha dan Susu dengan tambahan sea salt cloud foam diatasnya",
+		"foto": "foto/Matcha Salted Cloud.png"
+	},
+	{
+		"nama": "Matcha Strawberry Latte",
+		"kategori": "FLAVOURED DRINKS",
+		"harga": 30000,
+		"deskripsi": "Harmoni tiga bahan pilihan, stroberi segar, matcha premium, dan susu lembut, hadir dalam satu minuman berlapis yang menyegarkan, lembut, dan menyenangkan, cocok untuk suasana apapun.",
+		"foto": "foto/Matcha Strawberry Latte.png"
+	},
+	{
+		"nama": "Matcha Jasmine Milk Tea",
+		"kategori": "FLAVOURED DRINKS",
+		"harga": 23000,
+		"deskripsi": "[CHARACTER CUP AKAN DIBERIKAN SELAMA PERSEDIAAN MASIH ADA] \nPerpaduan antara matcha aromatik dan teh melati yang lembut, dipadukan dengan susu creamy untuk menciptakan harmoni yang halus dan menyegarkan. Floral, segar, dan menenangkan di setiap tegukan.",
+		"foto": "foto/Matcha Jasmine Milk Tea.png"
+	},
+	{
+		"nama": "Chocolate Signature",
+		"kategori": "FLAVOURED DRINKS",
+		"harga": 24000,
+		"deskripsi": "Kombinasi cokelat premium dan susu segar, menghasilkan rasa yang kaya dan lembut.",
+		"foto": "foto/Chocolate Signature.png"
+	},
+	{
+		"nama": "Chocolate Oat Latte",
+		"kategori": "FLAVOURED DRINKS",
+		"harga": 27000,
+		"deskripsi": "Coklat dan susu oat, sudah pasti tidak akan salah buat kamu. Pilihan yang tepat  sekali untuk keseharianmu!",
+		"foto": "foto/Chocolate Oat Latte.png"
+	},
+	{
+		"nama": "Chocolate Cheese Cloud",
+		"kategori": "FLAVOURED DRINKS",
+		"harga": 27000,
+		"deskripsi": "Perpaduan antara TOMORO premium coklat, susu yang creamy, dan cheese cloud foam yang manis gurih dan lembut",
+		"foto": "foto/Chocolate Cheese Cloud.png"
+	},
+	{
+		"nama": "Chocolate Salted Cloud",
+		"kategori": "FLAVOURED DRINKS",
+		"harga": 27000,
+		"deskripsi": "Perpaduan coklat premium dan susu dengan sea salt cloud foam diatasnya",
+		"foto": "foto/Chocolate Salted Cloud.png"
+	},
+	{
+		"nama": "Chocolate Frappe",
+		"kategori": "FLAVOURED DRINKS",
+		"harga": 27000,
+		"deskripsi": "Cokelat premium yang di blend dengan susu & es.\nWhipped Cream pada gambar tidak termasuk.",
+		"foto": "foto/Chocolate Frappe.png"
+	},
+	{
+		"nama": "Peach Jasmine Tea",
+		"kategori": "TEA SERIES",
+		"harga": 19000,
+		"deskripsi": "Perpaduan sempurna dari rasa manis dari Peach Purée Asli dan wangi dari Jasmine Green Tea, menghasilkan rasa yang menyegarkan.",
+		"foto": "foto/Peach Jasmine Tea.png"
+	},
+	{
+		"nama": "Strawberry Jasmine Tea",
+		"kategori": "TEA SERIES",
+		"harga": 19000,
+		"deskripsi": "Perpaduan sempurna dari rasa manis dari Strawberry Purée Asli dan wangi dari Jasmine Green Tea, menghasilkan rasa yang menyegarkan.",
+		"foto": "foto/Strawberry Jasmine Tea.png"
+	},
+	{
+		"nama": "Hojicha Oat Latte",
+		"kategori": "TEA SERIES",
+		"harga": 30000,
+		"deskripsi": "Perpaduan rasa manis dengan teknik pemanggangan dari hojicha menghasilkan wangi yang khas, berbalut dengan tekstur creamy dari susu oat yang sehat. Cocok buat kalian yang menyukai rasa manis",
+		"foto": "foto/Hojicha Oat Latte.png"
+	},
+	{
+		"nama": "Peach Oolong Milk Tea",
+		"kategori": "TEA SERIES",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Peach Oolong Milk Tea.png"
+	},
+	{
+		"nama": "Strawberry Jasmine Smoothie",
+		"kategori": "FRAPPE",
+		"harga": 19000,
+		"deskripsi": "Perpaduan Jasmine Green Tea yang di blend dengan Strawberry Purée Asli, menghasikan minuman yang menyegarkan.\nWhipped Cream pada gambar tidak termasuk.",
+		"foto": "foto/Strawberry Jasmine Smoothie.png"
+	},
+	{
+		"nama": "Peach Coconut Frappe",
+		"kategori": "FRAPPE",
+		"harga": 19000,
+		"deskripsi": "Perpaduan Susu Kelapa Asli yang di blend dengan es, ditambahkan rasa manis dari Peach Purée Asli, menghasilkan rasa yang menyegarkan.",
+		"foto": "foto/Peach Coconut Frappe.png"
+	},
+	{
+		"nama": "Matcha Frappe",
+		"kategori": "FRAPPE",
+		"harga": 27000,
+		"deskripsi": "Matcha premium yang dicampur dengan susu segar & es.\nWhipped Cream pada gambar tidak termasuk.",
+		"foto": "foto/Matcha Frappe.png"
+	},
+	{
+		"nama": "1L TOMORO Aren Latte",
+		"kategori": "1L BOTTLE",
+		"harga": 90000,
+		"deskripsi": "",
+		"foto": "foto/1L TOMORO Aren Latte.png"
+	},
+	{
+		"nama": "1L Chocolate",
+		"kategori": "1L BOTTLE",
+		"harga": 90000,
+		"deskripsi": "",
+		"foto": "foto/1L Chocolate.png"
+	},
+	{
+		"nama": "1L Kopi Susu Aren",
+		"kategori": "1L BOTTLE",
+		"harga": 75000,
+		"deskripsi": "",
+		"foto": "foto/1L Kopi Susu Aren.png"
+	},
+	{
+		"nama": "1L Matcha Latte",
+		"kategori": "1L BOTTLE",
+		"harga": 100000,
+		"deskripsi": "",
+		"foto": "foto/1L Matcha Latte.png"
+	},
+	{
+		"nama": "Egg Tart",
+		"kategori": "FOOD",
+		"harga": 23000,
+		"deskripsi": "Egg tart dengan cangkang pastry yang renyah dan berlapis, dipadukan dengan isian custard telur yang lembut dan creamy",
+		"foto": "foto/Egg Tart.png"
+	},
+	{
+		"nama": "Butter Croissant",
+		"kategori": "FOOD",
+		"harga": 16000,
+		"deskripsi": "Butter croissant klasik dengan lapisan yang renyah dan aroma butter asli yang khas didalamnya.",
+		"foto": "foto/Butter Croissant.png"
+	},
+	{
+		"nama": "Choco Danish",
+		"kategori": "FOOD",
+		"harga": 18000,
+		"deskripsi": "Terinspirasi dari hidangan Perancis, pastry coklat memiliki kombinasi yang lembut dan sempurna antara susu cokelat dan lapisan pastry.",
+		"foto": "foto/Choco Danish.png"
+	},
+	{
+		"nama": "Cinnamon Roll",
+		"kategori": "FOOD",
+		"harga": 20000,
+		"deskripsi": "Hidangan pastry dengan isi kayu manis dan dan kismis.",
+		"foto": "foto/Cinnamon Roll.png"
+	},
+	{
+		"nama": "Cheese Danish",
+		"kategori": "FOOD",
+		"harga": 18000,
+		"deskripsi": "Perfect blend of flaky pastry and creamy cheese in every bite",
+		"foto": "foto/Cheese Danish.png"
+	},
+	{
+		"nama": "Cheese Bagel",
+		"kategori": "FOOD",
+		"harga": 22000,
+		"deskripsi": "Bagel keju dengan isian krim keju lembut, perpaduan gurih dan creamy yang pas di setiap gigitan",
+		"foto": "foto/Cheese Bagel.png"
+	},
+	{
+		"nama": "Blueberry & Cheese Sourdough",
+		"kategori": "FOOD",
+		"harga": 22000,
+		"deskripsi": "Sourdough lembut dengan isian blueberry manis dan krim keju, perpaduan rasa asam, manis, dan gurih yang seimbang",
+		"foto": "foto/Blueberry & Cheese Sourdough.png"
+	},
+	{
+		"nama": "Cheese Pizza Baguette",
+		"kategori": "FOOD",
+		"harga": 22000,
+		"deskripsi": "Baguette renyah dengan saus tomat yang kaya rasa dan keju leleh melimpah untuk camilan keju yang nikmat.",
+		"foto": "foto/Cheese Pizza Baguette.png"
+	},
+	{
+		"nama": "Beef Pizza Baguette",
+		"kategori": "FOOD",
+		"harga": 24000,
+		"deskripsi": "Baguette renyah dengan topping daging sapi cincang gurih, saus tomat yang kaya rasa, dan keju leleh untuk camilan sederhana yang mengenyangkan.",
+		"foto": "foto/Beef Pizza Baguette.png"
+	},
+	{
+		"nama": "Cheesy Beef Panini",
+		"kategori": "FOOD",
+		"harga": 26000,
+		"deskripsi": "Tekstur renyah panini, lelehan keju yang menggiurkan dikombinasikan dengan daging sapi.",
+		"foto": "foto/Cheesy Beef Panini.png"
+	},
+	{
+		"nama": "Beef Omelette Sandwich",
+		"kategori": "FOOD",
+		"harga": 26000,
+		"deskripsi": "Perpaduan antara roti yang lembut dengan isian daging sapi dan telur omelet",
+		"foto": "foto/Beef Omelette Sandwich.png"
+	},
+	{
+		"nama": "Smoked Chicken Onion Sandwich",
+		"kategori": "FOOD",
+		"harga": 26000,
+		"deskripsi": "Perpaduan antara roti yang lembut dengan isian smoked chicken, keju dan juga caramelized onion",
+		"foto": "foto/Smoked Chicken Onion Sandwich.png"
+	},
+	{
+		"nama": "Banana Muffin",
+		"kategori": "FOOD",
+		"harga": 22000,
+		"deskripsi": "A moist, tender muffin bursting with the natural sweetness of ripe bananas. With a golden-brown top and soft interior, it’s a comforting, wholesome treat",
+		"foto": "foto/Banana Muffin.png"
+	},
+	{
+		"nama": "Choco Muffin",
+		"kategori": "FOOD",
+		"harga": 22000,
+		"deskripsi": "A rich, fudgy muffin with a deep chocolate flavor. Moist and decadent, it's the perfect indulgence for any chocolate lover.",
+		"foto": "foto/Choco Muffin.png"
+	},
+	{
+		"nama": "Matcha Raspberry Bagel",
+		"kategori": "FOOD",
+		"harga": 24000,
+		"deskripsi": "Bagel matcha yang lembut dan kenyal, dengan isian raspberry cream cheese yang manis dan asam, serta topping crumble matcha yang renyah untuk keseimbangan rasa yang sempurna.",
+		"foto": "foto/Matcha Raspberry Bagel.png"
+	},
+	{
+		"nama": "Matcha Eclair",
+		"kategori": "FOOD",
+		"harga": 22000,
+		"deskripsi": "Éclair lembut dengan isian krim matcha yang creamy, dilapisi glaze matcha yang halus, dan ditaburi crumble matcha renyah untuk rasa matcha yang kaya di setiap gigitan.",
+		"foto": "foto/Matcha Eclair.png"
+	}
+]

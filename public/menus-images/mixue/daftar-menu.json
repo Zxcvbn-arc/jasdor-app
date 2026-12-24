@@ -1,0 +1,779 @@
+[
+	{
+		"nama": "SUNDAE FESTIVAL",
+		"kategori": "SUNDAE FESTIVAL",
+		"harga": 32000,
+		"deskripsi": "",
+		"foto": "foto/SUNDAE FESTIVAL.jpg"
+	},
+	{
+		"nama": "MIXUE Ice Cream (DENGAN Extra Cup & Spoon)",
+		"kategori": "Paket TikTok",
+		"harga": 10000,
+		"deskripsi": "",
+		"foto": "foto/MIXUE Ice Cream (DENGAN Extra Cup & Spoon).jpg"
+	},
+	{
+		"nama": "Strawberry Lucky Sundae + Milky Fruity Berry",
+		"kategori": "Paket TikTok",
+		"harga": 32000,
+		"deskripsi": "",
+		"foto": "foto/Strawberry Lucky Sundae + Milky Fruity Berry.jpg"
+	},
+	{
+		"nama": "Matcha Booyah Boba Milk + Matcha Booyah Boba Milk",
+		"kategori": "Paket TikTok",
+		"harga": 36000,
+		"deskripsi": "",
+		"foto": "foto/Matcha Booyah Boba Milk + Matcha Booyah Boba Milk.jpg"
+	},
+	{
+		"nama": "Blueberry Sundae + Blueberry Sundae",
+		"kategori": "Paket TikTok",
+		"harga": 32000,
+		"deskripsi": "",
+		"foto": "foto/Blueberry Sundae + Blueberry Sundae.jpg"
+	},
+	{
+		"nama": "[BUY 1 GET 1] Ice Cream Latte x2",
+		"kategori": "Paket TikTok",
+		"harga": 50000,
+		"deskripsi": "",
+		"foto": "foto/BUY 1 GET 1 Ice Cream Latte x2.jpg"
+	},
+	{
+		"nama": "[KHUSUS TikTok] SUNDAE FESTIVAL",
+		"kategori": "Paket TikTok",
+		"harga": 32000,
+		"deskripsi": "",
+		"foto": "foto/KHUSUS TikTok SUNDAE FESTIVAL.jpg"
+	},
+	{
+		"nama": "Matcha Booyah Cookies Sundae + Matcha Boba Milk",
+		"kategori": "Paket TikTok",
+		"harga": 36000,
+		"deskripsi": "",
+		"foto": "foto/Matcha Booyah Cookies Sundae + Matcha Boba Milk.jpg"
+	},
+	{
+		"nama": "Matcha Booyah Cookies Sundae 2X",
+		"kategori": "Paket TikTok",
+		"harga": 36000,
+		"deskripsi": "",
+		"foto": "foto/Matcha Booyah Cookies Sundae 2X.jpg"
+	},
+	{
+		"nama": "Ice Cream Latte 2x + Thermal Bag",
+		"kategori": "Paket TikTok",
+		"harga": 47000,
+		"deskripsi": "",
+		"foto": "foto/Ice Cream Latte 2x + Thermal Bag.jpg"
+	},
+	{
+		"nama": "Latte 2x + Thermal Bag",
+		"kategori": "Paket TikTok",
+		"harga": 39000,
+		"deskripsi": "",
+		"foto": "foto/Latte 2x + Thermal Bag.jpg"
+	},
+	{
+		"nama": "Brown Sugar Latte 2x + Thermal Bag",
+		"kategori": "Paket TikTok",
+		"harga": 43000,
+		"deskripsi": "",
+		"foto": "foto/Brown Sugar Latte 2x + Thermal Bag.jpg"
+	},
+	{
+		"nama": "Original Jasmine Tea + Original Black Tea",
+		"kategori": "Paket TikTok",
+		"harga": 20000,
+		"deskripsi": "",
+		"foto": "foto/Original Jasmine Tea + Original Black Tea.jpg"
+	},
+	{
+		"nama": "Triple Sundae Combo",
+		"kategori": "Paket TikTok",
+		"harga": 48000,
+		"deskripsi": "",
+		"foto": "foto/Triple Sundae Combo.jpg"
+	},
+	{
+		"nama": "O-Choco Lucky Sundae + Fresh Squeezed Lemonade",
+		"kategori": "Paket TikTok",
+		"harga": 26000,
+		"deskripsi": "",
+		"foto": "foto/O-Choco Lucky Sundae + Fresh Squeezed Lemonade.jpg"
+	},
+	{
+		"nama": "Boba Sundae + Boba Sundae",
+		"kategori": "Paket TikTok",
+		"harga": 32000,
+		"deskripsi": "",
+		"foto": "foto/Boba Sundae + Boba Sundae.jpg"
+	},
+	{
+		"nama": "Strawberry Peach Jasmine Tea + Vitamin C Kiwi Tea",
+		"kategori": "Paket TikTok",
+		"harga": 32000,
+		"deskripsi": "",
+		"foto": "foto/Strawberry Peach Jasmine Tea + Vitamin C Kiwi Tea.jpg"
+	},
+	{
+		"nama": "O-Choco Lucky Sundae + O-Choco Lucky Sundae",
+		"kategori": "Paket TikTok",
+		"harga": 32000,
+		"deskripsi": "",
+		"foto": "foto/O-Choco Lucky Sundae + O-Choco Lucky Sundae.jpg"
+	},
+	{
+		"nama": "Milky Fruity Berry + Milky Fruity Berry",
+		"kategori": "Paket TikTok",
+		"harga": 32000,
+		"deskripsi": "",
+		"foto": "foto/Milky Fruity Berry + Milky Fruity Berry.jpg"
+	},
+	{
+		"nama": "Fresh Squeezed Lemonade + Mixue Ice Cream",
+		"kategori": "Paket TikTok",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/Fresh Squeezed Lemonade + Mixue Ice Cream.jpg"
+	},
+	{
+		"nama": "[BUY 2 GET 1] Super-Triple Milk Tea",
+		"kategori": "Paket TikTok",
+		"harga": 66000,
+		"deskripsi": "",
+		"foto": "foto/BUY 2 GET 1 Super-Triple Milk Tea.jpg"
+	},
+	{
+		"nama": "2 Ice Cream Latte",
+		"kategori": "Flash Sale",
+		"harga": 50000,
+		"deskripsi": "",
+		"foto": "foto/2 Ice Cream Latte.jpg"
+	},
+	{
+		"nama": "Mixed Berry Ice Cream",
+		"kategori": "Mixed Berry Series",
+		"harga": 8000,
+		"deskripsi": "",
+		"foto": "foto/Mixed Berry Ice Cream.jpg"
+	},
+	{
+		"nama": "Mixed  Berry Sundae",
+		"kategori": "Mixed Berry Series",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Mixed Berry Sundae.jpg"
+	},
+	{
+		"nama": "Mixed Berry Milk",
+		"kategori": "Mixed Berry Series",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/Mixed Berry Milk.jpg"
+	},
+	{
+		"nama": "Mixed Berry Jasmine Tea",
+		"kategori": "Mixed Berry Series",
+		"harga": 20000,
+		"deskripsi": "",
+		"foto": "foto/Mixed Berry Jasmine Tea.jpg"
+	},
+	{
+		"nama": "Matcha Booyah Cookies Sundae",
+		"kategori": "Matcha Series",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/Matcha Booyah Cookies Sundae.jpg"
+	},
+	{
+		"nama": "Matcha Booyah Boba Milk",
+		"kategori": "Matcha Series",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/Matcha Booyah Boba Milk.jpg"
+	},
+	{
+		"nama": "Matcha Booyah Ice Cream",
+		"kategori": "Matcha Series",
+		"harga": 10000,
+		"deskripsi": "",
+		"foto": "foto/Matcha Booyah Ice Cream.jpg"
+	},
+	{
+		"nama": "Boba Sundae",
+		"kategori": "Fresh Ice Cream",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Boba Sundae.jpg"
+	},
+	{
+		"nama": "Mango Sundae",
+		"kategori": "Fresh Ice Cream",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Mango Sundae.jpg"
+	},
+	{
+		"nama": "Mixue Ice Cream",
+		"kategori": "Fresh Ice Cream",
+		"harga": 8000,
+		"deskripsi": "",
+		"foto": "foto/Mixue Ice Cream.jpg"
+	},
+	{
+		"nama": "Strawberry Lucky Sundae",
+		"kategori": "Fresh Ice Cream",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Strawberry Lucky Sundae.jpg"
+	},
+	{
+		"nama": "Chocolate Cookies Sundae",
+		"kategori": "Fresh Ice Cream",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Chocolate Cookies Sundae.jpg"
+	},
+	{
+		"nama": "O-Choco Lucky Sundae",
+		"kategori": "Fresh Ice Cream",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/O-Choco Lucky Sundae.jpg"
+	},
+	{
+		"nama": "Strawberry Ice Cream",
+		"kategori": "Fresh Ice Cream",
+		"harga": 8000,
+		"deskripsi": "",
+		"foto": "foto/Strawberry Ice Cream.jpg"
+	},
+	{
+		"nama": "Cookies Sundae-Strawberry",
+		"kategori": "Fresh Ice Cream",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Cookies Sundae-Strawberry.jpg"
+	},
+	{
+		"nama": "Blueberry Sundae",
+		"kategori": "Fresh Ice Cream",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Blueberry Sundae.jpg"
+	},
+	{
+		"nama": "Peach Sundae",
+		"kategori": "Fresh Ice Cream",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Peach Sundae.jpg"
+	},
+	{
+		"nama": "Yellow Peach Sundae",
+		"kategori": "Fresh Ice Cream",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Yellow Peach Sundae.jpg"
+	},
+	{
+		"nama": "Kiwi Sundae",
+		"kategori": "Fresh Ice Cream",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Kiwi Sundae.jpg"
+	},
+	{
+		"nama": "Strawberry Sundae",
+		"kategori": "Fresh Ice Cream",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Strawberry Sundae.jpg"
+	},
+	{
+		"nama": "Original Black Tea",
+		"kategori": "Original Tea",
+		"harga": 10000,
+		"deskripsi": "",
+		"foto": "foto/Original Black Tea.jpg"
+	},
+	{
+		"nama": "Original Jasmine Tea",
+		"kategori": "Original Tea",
+		"harga": 10000,
+		"deskripsi": "",
+		"foto": "foto/Original Jasmine Tea.jpg"
+	},
+	{
+		"nama": "Cookies Jasmine Milk Tea",
+		"kategori": "Light Milk Series",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Cookies Jasmine Milk Tea.jpg"
+	},
+	{
+		"nama": "Jasmine Milk Tea",
+		"kategori": "Light Milk Series",
+		"harga": 12000,
+		"deskripsi": "",
+		"foto": "foto/Jasmine Milk Tea.jpg"
+	},
+	{
+		"nama": "Brown Sugar Boba Milk Tea",
+		"kategori": "Milk Tea",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Brown Sugar Boba Milk Tea.jpg"
+	},
+	{
+		"nama": "O-Choco Milk Tea",
+		"kategori": "Milk Tea",
+		"harga": 20000,
+		"deskripsi": "",
+		"foto": "foto/O-Choco Milk Tea.jpg"
+	},
+	{
+		"nama": "Toffee Hazelnut Milk Tea",
+		"kategori": "Milk Tea",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Toffee Hazelnut Milk Tea.jpg"
+	},
+	{
+		"nama": "Classic Milk Tea - Brown Sugar Jelly",
+		"kategori": "Milk Tea",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Classic Milk Tea - Brown Sugar Jelly.jpg"
+	},
+	{
+		"nama": "Super-Triple Milk Tea",
+		"kategori": "Milk Tea",
+		"harga": 22000,
+		"deskripsi": "",
+		"foto": "foto/Super-Triple Milk Tea.jpg"
+	},
+	{
+		"nama": "Twin Toppings Milk Tea",
+		"kategori": "Milk Tea",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Twin Toppings Milk Tea.jpg"
+	},
+	{
+		"nama": "Classic Milk Tea - Coconut Jelly",
+		"kategori": "Milk Tea",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Classic Milk Tea - Coconut Jelly.jpg"
+	},
+	{
+		"nama": "Classic Milk Tea - Boba",
+		"kategori": "Milk Tea",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Classic Milk Tea - Boba.jpg"
+	},
+	{
+		"nama": "Creamy Mango Boba",
+		"kategori": "Milky Fruity Series",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Creamy Mango Boba.jpg"
+	},
+	{
+		"nama": "Milky Fruity Kiwi",
+		"kategori": "Milky Fruity Series",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Milky Fruity Kiwi.jpg"
+	},
+	{
+		"nama": "Milky Fruity Berry",
+		"kategori": "Milky Fruity Series",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Milky Fruity Berry.jpg"
+	},
+	{
+		"nama": "Creamy Blueberry",
+		"kategori": "Milky Fruity Series",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Creamy Blueberry.jpg"
+	},
+	{
+		"nama": "Fresh-Squeezed Lemonade",
+		"kategori": "Real Fruit Tea",
+		"harga": 10000,
+		"deskripsi": "",
+		"foto": "foto/Fresh-Squeezed Lemonade.jpg"
+	},
+	{
+		"nama": "Lemon Black Tea",
+		"kategori": "Real Fruit Tea",
+		"harga": 12000,
+		"deskripsi": "",
+		"foto": "foto/Lemon Black Tea.jpg"
+	},
+	{
+		"nama": "Lemon  Jasmine Tea",
+		"kategori": "Real Fruit Tea",
+		"harga": 12000,
+		"deskripsi": "",
+		"foto": "foto/Lemon Jasmine Tea.jpg"
+	},
+	{
+		"nama": "Peach Black Tea",
+		"kategori": "Real Fruit Tea",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Peach Black Tea.jpg"
+	},
+	{
+		"nama": "Peach Jasmine Tea",
+		"kategori": "Real Fruit Tea",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Peach Jasmine Tea.jpg"
+	},
+	{
+		"nama": "Vitamin C Kiwi Tea",
+		"kategori": "Real Fruit Tea",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Vitamin C Kiwi Tea.jpg"
+	},
+	{
+		"nama": "Strawberry Crystal Ball Tea",
+		"kategori": "Real Fruit Tea",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/Strawberry Crystal Ball Tea.jpg"
+	},
+	{
+		"nama": "Strawberry Peach Jasmine Tea",
+		"kategori": "Real Fruit Tea",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Strawberry Peach Jasmine Tea.jpg"
+	},
+	{
+		"nama": "Creamy Strawberry Peach",
+		"kategori": "Real Fruit Tea",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Creamy Strawberry Peach.jpg"
+	},
+	{
+		"nama": "Blueberry Jasmine Tea",
+		"kategori": "Real Fruit Tea",
+		"harga": 15000,
+		"deskripsi": "",
+		"foto": "foto/Blueberry Jasmine Tea.jpg"
+	},
+	{
+		"nama": "Ice Cream Latte",
+		"kategori": "Coffee",
+		"harga": 17000,
+		"deskripsi": "",
+		"foto": "foto/Ice Cream Latte.jpg"
+	},
+	{
+		"nama": "Ice Cream Toffee Hazelnut Latte",
+		"kategori": "Coffee",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Ice Cream Toffee Hazelnut Latte.jpg"
+	},
+	{
+		"nama": "Ice Cream Mocha",
+		"kategori": "Coffee",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Ice Cream Mocha.jpg"
+	},
+	{
+		"nama": "Brown Sugar Latte",
+		"kategori": "Coffee",
+		"harga": 17000,
+		"deskripsi": "",
+		"foto": "foto/Brown Sugar Latte.jpg"
+	},
+	{
+		"nama": "Lemon Americano",
+		"kategori": "Coffee",
+		"harga": 12000,
+		"deskripsi": "",
+		"foto": "foto/Lemon Americano.jpg"
+	},
+	{
+		"nama": "Latte",
+		"kategori": "Coffee",
+		"harga": 15000,
+		"deskripsi": "",
+		"foto": "foto/Latte.jpg"
+	},
+	{
+		"nama": "[New] Ice Cream Latte",
+		"kategori": "Coffee",
+		"harga": 22000,
+		"deskripsi": "",
+		"foto": "foto/New Ice Cream Latte.jpg"
+	},
+	{
+		"nama": "[New] Latte",
+		"kategori": "Coffee",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/New Latte.jpg"
+	},
+	{
+		"nama": "[New] Brown sugar latte",
+		"kategori": "Coffee",
+		"harga": 20000,
+		"deskripsi": "",
+		"foto": "foto/New Brown sugar latte.jpg"
+	},
+	{
+		"nama": "Americano",
+		"kategori": "Coffee",
+		"harga": 15000,
+		"deskripsi": "",
+		"foto": "foto/Americano.jpg"
+	},
+	{
+		"nama": "Black tea Latte",
+		"kategori": "Coffee",
+		"harga": 17000,
+		"deskripsi": "",
+		"foto": "foto/Black tea Latte.jpg"
+	},
+	{
+		"nama": "Konjak Cumi Pedas - Mala",
+		"kategori": "Snack",
+		"harga": 2000,
+		"deskripsi": "",
+		"foto": "foto/Konjak Cumi Pedas - Mala.jpg"
+	},
+	{
+		"nama": "Konjak Cumi Pedas - Pedas",
+		"kategori": "Snack",
+		"harga": 2000,
+		"deskripsi": "",
+		"foto": "foto/Konjak Cumi Pedas - Pedas.jpg"
+	},
+	{
+		"nama": "Kacang Campur",
+		"kategori": "Snack",
+		"harga": 2000,
+		"deskripsi": "",
+		"foto": "foto/Kacang Campur.jpg"
+	},
+	{
+		"nama": "Kacang & Buah Mix",
+		"kategori": "Snack",
+		"harga": 2000,
+		"deskripsi": "",
+		"foto": "foto/Kacang & Buah Mix.jpg"
+	},
+	{
+		"nama": "Ikan Teri Pedas",
+		"kategori": "Snack",
+		"harga": 2000,
+		"deskripsi": "",
+		"foto": "foto/Ikan Teri Pedas.jpg"
+	},
+	{
+		"nama": "Ikan Teri Madu",
+		"kategori": "Snack",
+		"harga": 2000,
+		"deskripsi": "",
+		"foto": "foto/Ikan Teri Madu.jpg"
+	},
+	{
+		"nama": "Hahamies-Sapi Panggang",
+		"kategori": "Snack",
+		"harga": 2000,
+		"deskripsi": "",
+		"foto": "foto/Hahamies-Sapi Panggang.jpg"
+	},
+	{
+		"nama": "Hahamies-Rumput Laut",
+		"kategori": "Snack",
+		"harga": 2000,
+		"deskripsi": "",
+		"foto": "foto/Hahamies-Rumput Laut.jpg"
+	},
+	{
+		"nama": "Vip Chips - Rumput Laut",
+		"kategori": "Snack",
+		"harga": 3000,
+		"deskripsi": "",
+		"foto": "foto/Vip Chips - Rumput Laut.jpg"
+	},
+	{
+		"nama": "Vip Chips - Sapi Panggang",
+		"kategori": "Snack",
+		"harga": 3000,
+		"deskripsi": "",
+		"foto": "foto/Vip Chips - Sapi Panggang.jpg"
+	},
+	{
+		"nama": "Konjak Cumi Pedas - Pedas 1 Box",
+		"kategori": "Snack Box",
+		"harga": 38000,
+		"deskripsi": "",
+		"foto": "foto/Konjak Cumi Pedas - Pedas 1 Box.jpg"
+	},
+	{
+		"nama": "Konjak Cumi Pedas - Mala 1 Box",
+		"kategori": "Snack Box",
+		"harga": 38000,
+		"deskripsi": "",
+		"foto": "foto/Konjak Cumi Pedas - Mala 1 Box.jpg"
+	},
+	{
+		"nama": "Ikan Teri Madu 1 Box",
+		"kategori": "Snack Box",
+		"harga": 38000,
+		"deskripsi": "",
+		"foto": "foto/Ikan Teri Madu 1 Box.jpg"
+	},
+	{
+		"nama": "Ikan Teri Pedas 1 Box",
+		"kategori": "Snack Box",
+		"harga": 38000,
+		"deskripsi": "",
+		"foto": "foto/Ikan Teri Pedas 1 Box.jpg"
+	},
+	{
+		"nama": "720ml SNOW KING LEMON STRAW CUP  Diskon 50%",
+		"kategori": "Merchandise",
+		"harga": 44000,
+		"deskripsi": "",
+		"foto": "foto/720ml SNOW KING LEMON STRAW CUP Diskon 50.jpg"
+	},
+	{
+		"nama": "SNOW KING FRUIT STIRRING CUP-ICE",
+		"kategori": "Merchandise",
+		"harga": 20000,
+		"deskripsi": "",
+		"foto": "foto/SNOW KING FRUIT STIRRING CUP-ICE.jpg"
+	},
+	{
+		"nama": "SNOW KING FRUIT STIRRING CUP-STRAWBERRY",
+		"kategori": "Merchandise",
+		"harga": 20000,
+		"deskripsi": "",
+		"foto": "foto/SNOW KING FRUIT STIRRING CUP-STRAWBERRY.jpg"
+	},
+	{
+		"nama": "SNOW KING FRUIT STIRRING CUP-ORANGE",
+		"kategori": "Merchandise",
+		"harga": 20000,
+		"deskripsi": "",
+		"foto": "foto/SNOW KING FRUIT STIRRING CUP-ORANGE.jpg"
+	},
+	{
+		"nama": "SNOW KING FRUIT STIRRING CUP-PEACH",
+		"kategori": "Merchandise",
+		"harga": 20000,
+		"deskripsi": "",
+		"foto": "foto/SNOW KING FRUIT STIRRING CUP-PEACH.jpg"
+	},
+	{
+		"nama": "SNOW KING LEMON SUNDAE CUP(BLUE)",
+		"kategori": "Merchandise",
+		"harga": 20000,
+		"deskripsi": "",
+		"foto": "foto/SNOW KING LEMON SUNDAE CUP(BLUE).jpg"
+	},
+	{
+		"nama": "SNOW KING PEACH SUNDAE CUP(PINK)",
+		"kategori": "Merchandise",
+		"harga": 20000,
+		"deskripsi": "",
+		"foto": "foto/SNOW KING PEACH SUNDAE CUP(PINK).jpg"
+	},
+	{
+		"nama": "SNOW KING WATER BOTTLE",
+		"kategori": "Merchandise",
+		"harga": 7000,
+		"deskripsi": "",
+		"foto": "foto/SNOW KING WATER BOTTLE.jpg"
+	},
+	{
+		"nama": "WATER BOTTLE 1400ML",
+		"kategori": "Merchandise",
+		"harga": 17000,
+		"deskripsi": "",
+		"foto": "foto/WATER BOTTLE 1400ML.jpg"
+	},
+	{
+		"nama": "Thermal Bag 2 cup",
+		"kategori": "Packaging",
+		"harga": 3000,
+		"deskripsi": "",
+		"foto": "foto/Thermal Bag 2 cup.jpg"
+	},
+	{
+		"nama": "Thermal Bag 4 cup",
+		"kategori": "Packaging",
+		"harga": 4000,
+		"deskripsi": "",
+		"foto": "foto/Thermal Bag 4 cup.jpg"
+	},
+	{
+		"nama": "PAKET SNACKY",
+		"kategori": "Matcha Series",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/PAKET SNACKY.jpg"
+	},
+	{
+		"nama": "PAKET BOOYAH 1",
+		"kategori": "Matcha Series",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/PAKET BOOYAH 1.jpg"
+	},
+	{
+		"nama": "PAKET BOOYAH 2",
+		"kategori": "Matcha Series",
+		"harga": 36000,
+		"deskripsi": "",
+		"foto": "foto/PAKET BOOYAH 2.jpg"
+	},
+	{
+		"nama": "Paket Booyah Extra",
+		"kategori": "Matcha Series",
+		"harga": 51000,
+		"deskripsi": "",
+		"foto": "foto/Paket Booyah Extra.jpg"
+	},
+	{
+		"nama": "Toffee Milk Tea Ice Cream",
+		"kategori": "Fresh Ice Cream",
+		"harga": 8000,
+		"deskripsi": "",
+		"foto": "foto/Toffee Milk Tea Ice Cream.jpg"
+	},
+	{
+		"nama": "Cone Packing Charge",
+		"kategori": "Cone Charge",
+		"harga": 2000,
+		"deskripsi": "",
+		"foto": "foto/Cone Packing Charge.png"
+	},
+	{
+		"nama": "Oreo Sundae",
+		"kategori": "Fresh Ice Cream",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Oreo Sundae.jpg"
+	}
+]

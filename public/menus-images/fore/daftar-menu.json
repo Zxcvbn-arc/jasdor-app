@@ -1,0 +1,688 @@
+[
+	{
+		"nama": "Berry Choco Cheese",
+		"kategori": "Cheesy Blast",
+		"harga": 33000,
+		"deskripsi": "Kombinasi coklat dengan sentuhan blueberi yang menyatu dengan krim keju gurih dan ditaburi coklat granule",
+		"foto": "foto/Berry Choco Cheese.jpg"
+	},
+	{
+		"nama": "Cheese Macchiato",
+		"kategori": "Cheesy Blast",
+		"harga": 31000,
+		"deskripsi": "Perpaduan kopi susu yang creamy dan lembut dengan krim keju yang gurih, dan ditaburi brown sugar",
+		"foto": "foto/Cheese Macchiato.jpg"
+	},
+	{
+		"nama": "Salted Spanish Latte",
+		"kategori": "Favorite Choice",
+		"harga": 27000,
+		"deskripsi": "Kopi susu Spanish dengan sentuhan gurih manis yang lembut di tiap tegukan.",
+		"foto": "foto/Salted Spanish Latte.jpg"
+	},
+	{
+		"nama": "Sunrise Mont-Black",
+		"kategori": "Favorite Choice",
+		"harga": 29000,
+		"deskripsi": "Americano dengan sentuhan rasa jeruk dilengkapi dengan krim yang lembut.",
+		"foto": "foto/Sunrise Mont-Black.jpg"
+	},
+	{
+		"nama": "Starrycano",
+		"kategori": "Favorite Choice",
+		"harga": 29000,
+		"deskripsi": "Kopi Americano yang bold bercampuran dengan belimbing dan apel, menambah rasa dan sensasi dinamis yang segar untuk si “Jiwa Petualang”",
+		"foto": "foto/Starrycano.jpg"
+	},
+	{
+		"nama": "Kopi Dari Tani",
+		"kategori": "Fore Signature",
+		"harga": 25000,
+		"deskripsi": "Paduan rasa dan aroma kopi Indonesia yang kuat bercampur dengan gula aren khas nusantara",
+		"foto": "foto/Kopi Dari Tani.jpg"
+	},
+	{
+		"nama": "Butterscotch Sea Salt Latte",
+		"kategori": "Fore Signature",
+		"harga": 33000,
+		"deskripsi": "Perpaduan butterscotch dan espresso house blend dengan topping cream sea salt yang lembut di atasnya",
+		"foto": "foto/Butterscotch Sea Salt Latte.jpg"
+	},
+	{
+		"nama": "Buttercream Latte",
+		"kategori": "Fore Signature",
+		"harga": 33000,
+		"deskripsi": "Nikmatnya Buttercream Coffee sebagai topping  kopi susu karamel",
+		"foto": "foto/Buttercream Latte.jpg"
+	},
+	{
+		"nama": "Aren Latte",
+		"kategori": "Fore Signature",
+		"harga": 29000,
+		"deskripsi": "Rasa alami gula aren berpadu sempurna dengan espresso premium. Menu terlaris Fore Coffee",
+		"foto": "foto/Aren Latte.jpg"
+	},
+	{
+		"nama": "Pandan Latte",
+		"kategori": "Fore Signature",
+		"harga": 29000,
+		"deskripsi": "Latte dengan rasa dan aroma unik dari ekstrak pandan alami khas Fore Coffee",
+		"foto": "foto/Pandan Latte.jpg"
+	},
+	{
+		"nama": "Dirty Matchapresso",
+		"kategori": "Coffee",
+		"harga": 31000,
+		"deskripsi": "Kombinasi matcha dan espresso yang bold, satukan dua dunia untuk bangkitkan semangatmu!",
+		"foto": "foto/Dirty Matchapresso.jpg"
+	},
+	{
+		"nama": "Malty Latte",
+		"kategori": "Coffee",
+		"harga": 27000,
+		"deskripsi": "Sang legenda Traditional Latte berpadu dengan manisnya karamel, menambah pengalaman rasa creamy dan nutty, yang berkesan di hati.",
+		"foto": "foto/Malty Latte.jpg"
+	},
+	{
+		"nama": "Bumi Latte",
+		"kategori": "Coffee",
+		"harga": 25000,
+		"deskripsi": "Sensasi lembut dan legit dari saus karamel dan butterscotch yang khas berpadu dengan kopi autentik Indonesia",
+		"foto": "foto/Bumi Latte.jpg"
+	},
+	{
+		"nama": "Cappuccino",
+		"kategori": "Coffee",
+		"harga": 29000,
+		"deskripsi": "Paduan Espresso, susu hangat, dan lapisan foam tebal di atasnya tanpa gula tambahan.",
+		"foto": "foto/Cappuccino.jpg"
+	},
+	{
+		"nama": "Double Iced Shaken Latte",
+		"kategori": "Coffee",
+		"harga": 33000,
+		"deskripsi": "Paduan klasik 2 shot espresso dengan susu dan krim",
+		"foto": "foto/Double Iced Shaken Latte.jpg"
+	},
+	{
+		"nama": "Café Latte",
+		"kategori": "Coffee",
+		"harga": 29000,
+		"deskripsi": "Paduan espresso dengan susu sapi pilihan dan sedikit foam tanpa gula tambahan.",
+		"foto": "foto/Café Latte.jpg"
+	},
+	{
+		"nama": "Nutty Oat Latte",
+		"kategori": "Coffee",
+		"harga": 39000,
+		"deskripsi": "Espresso dari biji kopi khas nusantara dipadukan susu oat gluten-free dan sensasi nutty dari hazelnut.",
+		"foto": "foto/Nutty Oat Latte.jpg"
+	},
+	{
+		"nama": "Buttercream Tiramisu Latte",
+		"kategori": "Coffee",
+		"harga": 34000,
+		"deskripsi": "Lembutnya Buttercream Tiramisu sebagai topping kopi susu praline",
+		"foto": "foto/Buttercream Tiramisu Latte.jpg"
+	},
+	{
+		"nama": "Espresso",
+		"kategori": "Coffee",
+		"harga": 21000,
+		"deskripsi": "Ekstrak biji kopi Arabika murni tanpa campuran",
+		"foto": "foto/Espresso.jpg"
+	},
+	{
+		"nama": "Caramel Praline Macchiato",
+		"kategori": "Coffee",
+		"harga": 34000,
+		"deskripsi": "Latte dengan saus Praline dan karamel dengan rasa dan aroma manis.",
+		"foto": "foto/Caramel Praline Macchiato.jpg"
+	},
+	{
+		"nama": "Americano",
+		"kategori": "Americano Series",
+		"harga": 23000,
+		"deskripsi": "Espresso shot yang dicampur dengan segelas air menghadirkan karakter, aroma, dan rasa yang ideal.",
+		"foto": "foto/Americano.jpg"
+	},
+	{
+		"nama": "Manuka Americano",
+		"kategori": "Americano Series",
+		"harga": 29000,
+		"deskripsi": "Americano dengan madu Manuka yang pas untuk jadi energy booster",
+		"foto": "foto/Manuka Americano.jpg"
+	},
+	{
+		"nama": "Triple Peach Americano",
+		"kategori": "Americano Series",
+		"harga": 29000,
+		"deskripsi": "Peach coffee perpaduan rasa kopi,  tiga jenis buah peach dan aroma elderflower yang menciptakan sensasi kopi yang segar dan harmonis.",
+		"foto": "foto/Triple Peach Americano.jpg"
+	},
+	{
+		"nama": "Berry Manuka Americano",
+		"kategori": "Americano Series",
+		"harga": 31000,
+		"deskripsi": "Perpaduan rasa Stroberi dan Manuka dengan Classic Blend Fore yang menyegarkan",
+		"foto": "foto/Berry Manuka Americano.jpg"
+	},
+	{
+		"nama": "Berry Choco Cheese 1L",
+		"kategori": "FOREveryone 1L",
+		"harga": 139000,
+		"deskripsi": "Kombinasi coklat dengan sentuhan blueberi dan krim keju yang gurih dalam ukuran 1L",
+		"foto": "foto/Berry Choco Cheese 1L.jpg"
+	},
+	{
+		"nama": "Cheese Macchiato 1L",
+		"kategori": "FOREveryone 1L",
+		"harga": 129000,
+		"deskripsi": "Perpaduan kopi susu dan krim keju yang gurih hadir dalam ukuran 1L!",
+		"foto": "foto/Cheese Macchiato 1L.jpg"
+	},
+	{
+		"nama": "Salted Spanish Latte 1L",
+		"kategori": "FOREveryone 1L",
+		"harga": 99000,
+		"deskripsi": "Kopi susu Spanish dengan sentuhan gurih manis yang lembut di tiap tegukan.",
+		"foto": "foto/Salted Spanish Latte 1L.jpg"
+	},
+	{
+		"nama": "Coco Peach Fusion 1L",
+		"kategori": "FOREveryone 1L",
+		"harga": 89000,
+		"deskripsi": "Rasa segar dari peach, lychee, orange citrus, dan air kelapa",
+		"foto": "foto/Coco Peach Fusion 1L.jpg"
+	},
+	{
+		"nama": "Kopi Dari Tani 1L",
+		"kategori": "FOREveryone 1L",
+		"harga": 89000,
+		"deskripsi": "Paduan rasa dan aroma kopi autentik Indonesia yang kuat dalan ukuran 1L.",
+		"foto": "foto/Kopi Dari Tani 1L.jpg"
+	},
+	{
+		"nama": "Bumi Latte 1L",
+		"kategori": "FOREveryone 1L",
+		"harga": 89000,
+		"deskripsi": "Sensasi lembut dan legit Bumi Latte hadir dalam ukuran 1L untuk sempurnakan kebersamaan!",
+		"foto": "foto/Bumi Latte 1L.jpg"
+	},
+	{
+		"nama": "Dark Chocolate 1L",
+		"kategori": "FOREveryone 1L",
+		"harga": 109000,
+		"deskripsi": "Dibuat dari 100% dark chocolate dan paduan susu yang nikmat",
+		"foto": "foto/Dark Chocolate 1L.jpg"
+	},
+	{
+		"nama": "Butterscotch Sea Salt Latte 1L",
+		"kategori": "FOREveryone 1L",
+		"harga": 129000,
+		"deskripsi": "Butterscotch Sea Salt Latte Fore Coffee yang disukai banyak orang hadir dalam botol 1L.",
+		"foto": "foto/Butterscotch Sea Salt Latte 1L.jpg"
+	},
+	{
+		"nama": "Aren Latte 1L",
+		"kategori": "FOREveryone 1L",
+		"harga": 99000,
+		"deskripsi": "Nikmatnya latte dengan gula aren khas Indonesia hadir dalam ukuran 1L.",
+		"foto": "foto/Aren Latte 1L.jpg"
+	},
+	{
+		"nama": "Caramel Praline Macchiato 1L",
+		"kategori": "FOREveryone 1L",
+		"harga": 109000,
+		"deskripsi": "Latte praline bercampur karamel dalam ukuran 1L.",
+		"foto": "foto/Caramel Praline Macchiato 1L.jpg"
+	},
+	{
+		"nama": "Pandan Latte 1L",
+		"kategori": "FOREveryone 1L",
+		"harga": 99000,
+		"deskripsi": "Latte dengan aroma dan rasa pandan yang istimewa dari Fore Coffee dalam ukuran 1L.",
+		"foto": "foto/Pandan Latte 1L.jpg"
+	},
+	{
+		"nama": "Café Latte 1L",
+		"kategori": "FOREveryone 1L",
+		"harga": 99000,
+		"deskripsi": "Latte tanpa gula dalam ukuran 1L yang pas untuk menemani momen kumpul bersama.",
+		"foto": "foto/Café Latte 1L.jpg"
+	},
+	{
+		"nama": "Nutty Oat Latte 1L",
+		"kategori": "FOREveryone 1L",
+		"harga": 139000,
+		"deskripsi": "Latte dengan susu oat yang nikmat dalam ukuran 1L.",
+		"foto": "foto/Nutty Oat Latte 1L.jpg"
+	},
+	{
+		"nama": "Almond Choco 1L",
+		"kategori": "FOREveryone 1L",
+		"harga": 139000,
+		"deskripsi": "Cokelat klasik dengan susu almond dalam ukuran 1L yang pas untuk dinikmati bersama keluarga!",
+		"foto": "foto/Almond Choco 1L.jpg"
+	},
+	{
+		"nama": "Matcha Green Tea 1L",
+		"kategori": "FOREveryone 1L",
+		"harga": 109000,
+		"deskripsi": "Nikmatnya teh hijau berkualitas yang dipadukan dengan susu creamy untuk persediaan di rumah!",
+		"foto": "foto/Matcha Green Tea 1L.jpg"
+	},
+	{
+		"nama": "Matcha Butter Salt Cream",
+		"kategori": "Non Coffee",
+		"harga": 31000,
+		"deskripsi": "Perpaduan matcha dengan krim Butter Salt yang populer dan memanjakan di setiap tegukan.",
+		"foto": "foto/Matcha Butter Salt Cream.jpg"
+	},
+	{
+		"nama": "Dark Chocolate",
+		"kategori": "Non Coffee",
+		"harga": 34000,
+		"deskripsi": "Dibuat dari 100% dark chocolate dan paduan susu yang nikmat",
+		"foto": "foto/Dark Chocolate.jpg"
+	},
+	{
+		"nama": "Almond Choco",
+		"kategori": "Non Coffee",
+		"harga": 39000,
+		"deskripsi": "Cokelat klasik dari Fore Coffee yang dipadu dengan susu almond. Sebuah definisi comfort drink yang sesungguhnya.",
+		"foto": "foto/Almond Choco.jpg"
+	},
+	{
+		"nama": "Matcha Green Tea",
+		"kategori": "Non Coffee",
+		"harga": 34000,
+		"deskripsi": "Bubuk matcha spesial Fore yang lembut dan creamy berpadu dengan susu segar",
+		"foto": "foto/Matcha Green Tea.jpg"
+	},
+	{
+		"nama": "Classic Milo",
+		"kategori": "Non Coffee",
+		"harga": 25000,
+		"deskripsi": "Minuman klasik cokelat dengan rasa malt dengan saus creamy dan susu creamy",
+		"foto": "foto/Classic Milo.jpg"
+	},
+	{
+		"nama": "Biscuit Milky Cheese",
+		"kategori": "Fore Junior",
+		"harga": 29000,
+		"deskripsi": "Perpaduan susu, aren dan krim keju yang gurih, makin lengkap denganremah biskuit yang renyah",
+		"foto": "foto/Biscuit Milky Cheese.jpg"
+	},
+	{
+		"nama": "Choco Cookie Shake",
+		"kategori": "Fore Junior",
+		"harga": 29000,
+		"deskripsi": "Rasa cokelat istimewa untuk momen manis dan penuh petualangan.",
+		"foto": "foto/Choco Cookie Shake.jpg"
+	},
+	{
+		"nama": "Butterscotch Milk Crumble",
+		"kategori": "Fore Junior",
+		"harga": 29000,
+		"deskripsi": "Butterscotch dengan paduan caramel, susu dengan sea salt cream dan caramel crumble sebagai topping.",
+		"foto": "foto/Butterscotch Milk Crumble.jpg"
+	},
+	{
+		"nama": "Vanilla O' Crumbs",
+		"kategori": "Fore Junior",
+		"harga": 29000,
+		"deskripsi": "Perpaduan vanilla, butterscotch dan susu dilengkapi dengan saus karamel juga topping oreo yang gurih diatasnya",
+		"foto": "foto/Vanilla O' Crumbs.jpg"
+	},
+	{
+		"nama": "Choco Caramel Cloud",
+		"kategori": "Fore Junior",
+		"harga": 29000,
+		"deskripsi": "Nikmatnya cream salted caramel dengan paduan dark chocolate yang cocok untuk ceriakan hari",
+		"foto": "foto/Choco Caramel Cloud.jpg"
+	},
+	{
+		"nama": "Caramel Praline Coffee Ice Blended",
+		"kategori": "Ice Blended",
+		"harga": 34000,
+		"deskripsi": "Ice blended latte dengan saus Praline dan karamel.",
+		"foto": "foto/Caramel Praline Coffee Ice Blended.jpg"
+	},
+	{
+		"nama": "Matcha Ice Blended",
+		"kategori": "Ice Blended",
+		"harga": 34000,
+		"deskripsi": "Paduan Creamy Matcha khas Fore Coffee, susu segar, dengan es, pas untuk menyejukkan harimu!",
+		"foto": "foto/Matcha Ice Blended.jpg"
+	},
+	{
+		"nama": "Strawberry Ice Blended",
+		"kategori": "Ice Blended",
+		"harga": 34000,
+		"deskripsi": "Manisnya strawberry bertemu dengan susu dan es dilapisi dengan strawberry puree.",
+		"foto": "foto/Strawberry Ice Blended.jpg"
+	},
+	{
+		"nama": "Chocolate Ice Blended",
+		"kategori": "Ice Blended",
+		"harga": 37000,
+		"deskripsi": "Ice blended cokelat spesial dengan susu pilihan",
+		"foto": "foto/Chocolate Ice Blended.jpg"
+	},
+	{
+		"nama": "Hibiscus Lychee Peach Yakult",
+		"kategori": "Refresher",
+		"harga": 29000,
+		"deskripsi": "Kebaikan buah berry, hibiscus, dan yakult yang memberi kesegaran sepanjang hari.",
+		"foto": "foto/Hibiscus Lychee Peach Yakult.jpg"
+	},
+	{
+		"nama": "Sunny Citrus Jasmine",
+		"kategori": "Refresher",
+		"harga": 31000,
+		"deskripsi": "Campuran spesial dari rasa buah tropikal, madu Manuka, dan teh jasmine yang menyegarkan sekaligus beraroma.",
+		"foto": "foto/Sunny Citrus Jasmine.jpg"
+	},
+	{
+		"nama": "Coco Peach Fusion",
+		"kategori": "Refresher",
+		"harga": 29000,
+		"deskripsi": "Rasa segar dari peach, lychee, orange citrus, dan air kelapa",
+		"foto": "foto/Coco Peach Fusion.jpg"
+	},
+	{
+		"nama": "English Breakfast",
+		"kategori": "Tea",
+		"harga": 29000,
+		"deskripsi": "Teh hitam klasik harum yang legendaris",
+		"foto": "foto/English Breakfast.jpg"
+	},
+	{
+		"nama": "Green Tea Jasmine",
+		"kategori": "Tea",
+		"harga": 29000,
+		"deskripsi": "Teh hijau dengan sentuhan rasa melati",
+		"foto": "foto/Green Tea Jasmine.jpg"
+	},
+	{
+		"nama": "Pure Chamomile",
+		"kategori": "Tea",
+		"harga": 29000,
+		"deskripsi": "Teh bunga chamomile memiliki aroma madu yang kaya dan menghasilkan warna emas",
+		"foto": "foto/Pure Chamomile.jpg"
+	},
+	{
+		"nama": "Green Tea Mint",
+		"kategori": "Tea",
+		"harga": 29000,
+		"deskripsi": "Teh merah halus dari Afrika Selatan dengan campuran rempah-rempah Perancis yang manis",
+		"foto": "foto/Green Tea Jasmine.jpg"
+	},
+	{
+		"nama": "Tumbler Silicone Boot - Charcoal",
+		"kategori": "Merchandise Accessories",
+		"harga": 59000,
+		"deskripsi": "Alas botol minum anti slip warna abu-abu gelap. Koleksi warnanya untuk tampilan botol lebih bergaya dan aman dari benturan!",
+		"foto": "foto/Tumbler Silicone Boot - Charcoal.jpg"
+	},
+	{
+		"nama": "Tumbler Silicone Boot - Teracotta",
+		"kategori": "Merchandise Accessories",
+		"harga": 59000,
+		"deskripsi": "Alas botol minum anti slip warna terakota. Koleksi warnanya untuk tampilan botol lebih bergaya dan aman dari benturan!",
+		"foto": "foto/Tumbler Silicone Boot - Teracotta.jpg"
+	},
+	{
+		"nama": "Tumbler Silicone Boot - Frosty Blue",
+		"kategori": "Merchandise Accessories",
+		"harga": 59000,
+		"deskripsi": "Alas botol minum anti slip warna biru muda. Koleksi warnanya untuk tampilan botol lebih bergaya dan aman dari benturan!",
+		"foto": "foto/Tumbler Silicone Boot - Frosty Blue.jpg"
+	},
+	{
+		"nama": "Tumbler Silicone Boot - Pecan",
+		"kategori": "Merchandise Accessories",
+		"harga": 59000,
+		"deskripsi": "Alas botol minum anti slip warna coklat muda. Koleksi warnanya untuk tampilan botol lebih bergaya dan aman dari benturan!",
+		"foto": "foto/Tumbler Silicone Boot - Pecan.jpg"
+	},
+	{
+		"nama": "Tumbler Silicone Boot - Dusty Rose",
+		"kategori": "Merchandise Accessories",
+		"harga": 59000,
+		"deskripsi": "Alas botol minum anti slip warna merah muda. Koleksi warnanya untuk tampilan botol lebih bergaya dan aman dari benturan!",
+		"foto": "foto/Tumbler Silicone Boot - Dusty Rose.jpg"
+	},
+	{
+		"nama": "Tumbler Silicone Boot - Light Teal",
+		"kategori": "Merchandise Accessories",
+		"harga": 59000,
+		"deskripsi": "Alas botol minum anti slip warna biru kehijauan. Koleksi warnanya untuk tampilan botol lebih bergaya dan aman dari benturan!",
+		"foto": "foto/Tumbler Silicone Boot - Light Teal.jpg"
+	},
+	{
+		"nama": "Tumbler Strap - Teracotta",
+		"kategori": "Merchandise Accessories",
+		"harga": 29000,
+		"deskripsi": "Tali botol minum berbahan nilon warna terakota. Koleksi warnanya untuk tampilan botol minummu yang lebih bergaya!",
+		"foto": "foto/Tumbler Strap - Teracotta.jpg"
+	},
+	{
+		"nama": "Tumbler Strap - Dusty Rose",
+		"kategori": "Merchandise Accessories",
+		"harga": 29000,
+		"deskripsi": "Tali botol minum berbahan nilon warna merah muda. Koleksi warnanya untuk tampilan botol minummu yang lebih bergaya!",
+		"foto": "foto/Tumbler Strap - Dusty Rose.jpg"
+	},
+	{
+		"nama": "Tumbler Strap - Pebble",
+		"kategori": "Merchandise Accessories",
+		"harga": 29000,
+		"deskripsi": "Tali botol minum berbahan nilon warna abu-abu. Koleksi warnanya untuk tampilan botol minummu yang lebih bergaya!",
+		"foto": "foto/Tumbler Strap - Pebble.jpg"
+	},
+	{
+		"nama": "Mineral Water",
+		"kategori": "Others",
+		"harga": 12000,
+		"deskripsi": "",
+		"foto": "foto/Mineral Water.jpg"
+	},
+	{
+		"nama": "Tumbler Silicone Boot - Butter",
+		"kategori": "Merchandise Accessories",
+		"harga": 59000,
+		"deskripsi": "Alas botol minum anti slip warna kuning lembut. Koleksi warnanya untuk tampilan botol lebih bergaya dan aman dari benturan!",
+		"foto": "foto/Tumbler Silicone Boot - Butter.jpg"
+	},
+	{
+		"nama": "Tumbler Silicone Boot - Dark Matcha",
+		"kategori": "Merchandise Accessories",
+		"harga": 59000,
+		"deskripsi": "Alas botol minum anti slip warna hijau muda. Koleksi warnanya untuk tampilan botol lebih bergaya dan aman dari benturan!",
+		"foto": "foto/Tumbler Silicone Boot - Dark Matcha.jpg"
+	},
+	{
+		"nama": "Tumbler Silicone Boot - Pebble",
+		"kategori": "Merchandise Accessories",
+		"harga": 59000,
+		"deskripsi": "Alas botol minum anti slip warna abu-abu. Koleksi warnanya untuk tampilan botol lebih bergaya dan aman dari benturan!",
+		"foto": "foto/Tumbler Silicone Boot - Pebble.jpg"
+	},
+	{
+		"nama": "Tumbler Strap - Charcoal",
+		"kategori": "Merchandise Accessories",
+		"harga": 29000,
+		"deskripsi": "Tali botol minum berbahan nilon warna abu-abu gelap. Koleksi warnanya untuk tampilan botol minummu yang lebih bergaya!",
+		"foto": "foto/Tumbler Strap - Charcoal.jpg"
+	},
+	{
+		"nama": "Tumbler Strap - Butter",
+		"kategori": "Merchandise Accessories",
+		"harga": 29000,
+		"deskripsi": "Tali botol minum berbahan nilon warna kuning lembut. Koleksi warnanya untuk tampilan botol minummu yang lebih bergaya!",
+		"foto": "foto/Tumbler Strap - Butter.jpg"
+	},
+	{
+		"nama": "Tumbler Strap - Frosty Blue",
+		"kategori": "Merchandise Accessories",
+		"harga": 29000,
+		"deskripsi": "Tali botol minum berbahan nilon warna biru muda. Koleksi warnanya untuk tampilan botol minummu yang lebih bergaya!",
+		"foto": "foto/Tumbler Strap - Frosty Blue.jpg"
+	},
+	{
+		"nama": "Tumbler Strap - Pecan",
+		"kategori": "Merchandise Accessories",
+		"harga": 29000,
+		"deskripsi": "Tali botol minum berbahan nilon warna coklat muda. Koleksi warnanya untuk tampilan botol minummu yang lebih bergaya!",
+		"foto": "foto/Tumbler Strap - Pecan.jpg"
+	},
+	{
+		"nama": "Tumbler Strap - Dark Matcha",
+		"kategori": "Merchandise Accessories",
+		"harga": 29000,
+		"deskripsi": "Tali botol minum berbahan nilon warna hijau lembut. Koleksi warnanya untuk tampilan botol minummu yang lebih bergaya!",
+		"foto": "foto/Tumbler Strap - Dark Matcha.jpg"
+	},
+	{
+		"nama": "Tumbler Strap - Light Teal",
+		"kategori": "Merchandise Accessories",
+		"harga": 29000,
+		"deskripsi": "Tali botol minum berbahan nilon warna biru kehijauan. Koleksi warnanya untuk tampilan botol minummu yang lebih bergaya!",
+		"foto": "foto/Tumbler Strap - Light Teal.jpg"
+	},
+	{
+		"nama": "Salt Bread",
+		"kategori": "Fore Deli",
+		"harga": 19000,
+		"deskripsi": "Salt bread gurih berpadu dengan tekstur lembut dan lelehan butter yang menggoda",
+		"foto": "foto/Salt Bread.jpg"
+	},
+	{
+		"nama": "Beef & Omelette Toast",
+		"kategori": "Fore Deli",
+		"harga": 36000,
+		"deskripsi": "Perpaduan smoked beef, telur omelet, dan keju cheddar dalam English muffin yang khas dan lembut",
+		"foto": "foto/Beef & Omelette Toast.jpg"
+	},
+	{
+		"nama": "Mushroom Truffle Sandwich",
+		"kategori": "Fore Deli",
+		"harga": 42000,
+		"deskripsi": "Sandwich dengan roti taburan parsley, jamur, saus truffle dan keju cheddar",
+		"foto": "foto/Mushroom Truffle Sandwich.jpg"
+	},
+	{
+		"nama": "Roll Cake Cheese Pandan",
+		"kategori": "Fore Deli",
+		"harga": 27000,
+		"deskripsi": "Bolu gulung pandan yang lembut dengan krim vanilla dan taburan keju parut",
+		"foto": "foto/Roll Cake Cheese Pandan.jpg"
+	},
+	{
+		"nama": "Roll Cake Peanut Butter & Jam",
+		"kategori": "Fore Deli",
+		"harga": 27000,
+		"deskripsi": "Bolu gulung vanila yang lembut dengan selai kacang dan selai stroberi",
+		"foto": "foto/Roll Cake Peanut Butter & Jam.jpg"
+	},
+	{
+		"nama": "Roll Cake Mocha",
+		"kategori": "Fore Deli",
+		"harga": 27000,
+		"deskripsi": "Bolu gulung coklat yang lembut dengan krim mocha dan taburan meses.",
+		"foto": "foto/Roll Cake Mocha.jpg"
+	},
+	{
+		"nama": "Beef Mentai Sandwich",
+		"kategori": "Fore Deli",
+		"harga": 39000,
+		"deskripsi": "Sandwich dengan potongan daging, saus mentai, keju cheddar merah, dan paprika merah",
+		"foto": "foto/Beef Mentai Sandwich.png"
+	},
+	{
+		"nama": "Cheesy Tuna Sandwich",
+		"kategori": "Fore Deli",
+		"harga": 39000,
+		"deskripsi": "Sandwich dengan roti taburan wijen hitam, tuna mayo, saus tartar, keju mozzarella, keju cheddar merah, bawang bombay dan paprika hijau.",
+		"foto": "foto/Cheesy Tuna Sandwich.png"
+	},
+	{
+		"nama": "Chicken Teriyaki Sandwich",
+		"kategori": "Fore Deli",
+		"harga": 39000,
+		"deskripsi": "Sandwich dengan roti taburan wijen putih, ayam bumbu teriyaki, mayonnaise teriyaki, keju cheddar, dan bawang bombay",
+		"foto": "foto/Chicken Teriyaki Sandwich.png"
+	},
+	{
+		"nama": "Smoked Beef & Cheese Sandwich",
+		"kategori": "Fore Deli",
+		"harga": 39000,
+		"deskripsi": "Sandwich dengan roti focaccia taburan parsley, smoked beef, keju mozzarella, keju red cheddar, mayonnaise dan bawang bombay.",
+		"foto": "foto/Smoked Beef & Cheese Sandwich.png"
+	},
+	{
+		"nama": "Blueberry Cheese Muffin",
+		"kategori": "Fore Deli",
+		"harga": 36000,
+		"deskripsi": "Bolu padat rasa vanilla dengan isian krim keju bluberi dan topping crumble",
+		"foto": "foto/Blueberry Cheese Muffin.png"
+	},
+	{
+		"nama": "Choco Melt Muffin",
+		"kategori": "Fore Deli",
+		"harga": 36000,
+		"deskripsi": "Bolu padat rasa coklat dengan isian coklat yang meleleh dan topping coklat chips",
+		"foto": "foto/Choco Melt Muffin.png"
+	},
+	{
+		"nama": "Triple Cheese Danish",
+		"kategori": "Fore Deli",
+		"harga": 36000,
+		"deskripsi": "Danish dengan isian krim keju",
+		"foto": "foto/Triple Cheese Danish.jpg"
+	},
+	{
+		"nama": "Almond Croissant",
+		"kategori": "Fore Deli",
+		"harga": 36000,
+		"deskripsi": "Croissant dengan taburan gula halus dan potongan almond",
+		"foto": "foto/Almond Croissant.jpg"
+	},
+	{
+		"nama": "Banana Chocolate Cake",
+		"kategori": "Fore Deli",
+		"harga": 27000,
+		"deskripsi": "Bolu dengan paduan pisang dan coklat",
+		"foto": "foto/Banana Chocolate Cake.jpg"
+	},
+	{
+		"nama": "Butter Croissant",
+		"kategori": "Fore Deli",
+		"harga": 24000,
+		"deskripsi": "Pastry dengan rasa dan aroma butter",
+		"foto": "foto/Butter Croissant.jpg"
+	},
+	{
+		"nama": "Pain au Chocolat",
+		"kategori": "Fore Deli",
+		"harga": 29000,
+		"deskripsi": "Pastry  dengan isi coklat di dalamnya",
+		"foto": "foto/Pain au Chocolat.jpg"
+	},
+	{
+		"nama": "Kouign-Amann",
+		"kategori": "Fore Deli",
+		"harga": 29000,
+		"deskripsi": "Pastry dengan lapisan karamel manis dan juga taburan kayu manis",
+		"foto": "foto/Kouign-Amann.jpg"
+	},
+	{
+		"nama": "Greeting Card",
+		"kategori": "Others",
+		"harga": 8000,
+		"deskripsi": "Jadikan kirimanmu lebih berkesan dengan kartu ucapan spesial dari Fore Coffee",
+		"foto": "foto/Greeting Card.jpg"
+	}
+]

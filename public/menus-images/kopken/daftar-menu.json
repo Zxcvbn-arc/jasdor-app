@@ -1,0 +1,1563 @@
+[
+	{
+		"nama": "Vanilla Cream Long Bread",
+		"kategori": "Baru!",
+		"harga": 13000,
+		"deskripsi": "",
+		"foto": "foto/Vanilla Cream Long Bread.jpg"
+	},
+	{
+		"nama": "Taro Cloud Latte",
+		"kategori": "Coffee",
+		"harga": 22000,
+		"deskripsi": "",
+		"foto": "foto/Taro Cloud Latte.jpg"
+	},
+	{
+		"nama": "OG Aren Speculoos Latte",
+		"kategori": "Coffee",
+		"harga": 21000,
+		"deskripsi": "",
+		"foto": "foto/OG Aren Speculoos Latte.jpg"
+	},
+	{
+		"nama": "Dua Shot OG Aren",
+		"kategori": "Coffee",
+		"harga": 25000,
+		"deskripsi": "",
+		"foto": "foto/Dua Shot OG Aren.jpg"
+	},
+	{
+		"nama": "Pistachio Aren Latte",
+		"kategori": "Coffee",
+		"harga": 20000,
+		"deskripsi": "",
+		"foto": "foto/Pistachio Aren Latte.jpg"
+	},
+	{
+		"nama": "Cafe Malt Latte",
+		"kategori": "Coffee",
+		"harga": 24000,
+		"deskripsi": "",
+		"foto": "foto/Cafe Malt Latte.jpg"
+	},
+	{
+		"nama": "Kopi Kenangan Mantan",
+		"kategori": "Coffee",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Kopi Kenangan Mantan.jpg"
+	},
+	{
+		"nama": "Caramel Latte",
+		"kategori": "Coffee",
+		"harga": 27000,
+		"deskripsi": "",
+		"foto": "foto/Caramel Latte.jpg"
+	},
+	{
+		"nama": "Dua Shot Iced Shaken",
+		"kategori": "Coffee",
+		"harga": 29000,
+		"deskripsi": "",
+		"foto": "foto/Dua Shot Iced Shaken.jpg"
+	},
+	{
+		"nama": "Caramel Macchiato",
+		"kategori": "Coffee",
+		"harga": 29000,
+		"deskripsi": "",
+		"foto": "foto/Caramel Macchiato.jpg"
+	},
+	{
+		"nama": "Hazelnut Latte",
+		"kategori": "Coffee",
+		"harga": 27000,
+		"deskripsi": "",
+		"foto": "foto/Hazelnut Latte.jpg"
+	},
+	{
+		"nama": "Kopi Susu Black Aren",
+		"kategori": "Coffee",
+		"harga": 22000,
+		"deskripsi": "",
+		"foto": "foto/Kopi Susu Black Aren.jpg"
+	},
+	{
+		"nama": "Matcha Espresso",
+		"kategori": "Coffee",
+		"harga": 27000,
+		"deskripsi": "",
+		"foto": "foto/Matcha Espresso.jpg"
+	},
+	{
+		"nama": "Mocha Latte",
+		"kategori": "Coffee",
+		"harga": 29000,
+		"deskripsi": "",
+		"foto": "foto/Mocha Latte.jpg"
+	},
+	{
+		"nama": "Vanilla Latte",
+		"kategori": "Coffee",
+		"harga": 27000,
+		"deskripsi": "",
+		"foto": "foto/Vanilla Latte.jpg"
+	},
+	{
+		"nama": "Avocado Coffee",
+		"kategori": "Coffee",
+		"harga": 29000,
+		"deskripsi": "",
+		"foto": "foto/Avocado Coffee.jpg"
+	},
+	{
+		"nama": "Spanish Latte",
+		"kategori": "Coffee",
+		"harga": 20000,
+		"deskripsi": "",
+		"foto": "foto/Spanish Latte.jpg"
+	},
+	{
+		"nama": "Creamy Aren Latte",
+		"kategori": "Coffee",
+		"harga": 23000,
+		"deskripsi": "",
+		"foto": "foto/Creamy Aren Latte.jpg"
+	},
+	{
+		"nama": "Butterscotch Aren Latte",
+		"kategori": "Coffee",
+		"harga": 21000,
+		"deskripsi": "",
+		"foto": "foto/Butterscotch Aren Latte.jpg"
+	},
+	{
+		"nama": "Butterscotch Sea Salt Latte",
+		"kategori": "Coffee",
+		"harga": 26000,
+		"deskripsi": "",
+		"foto": "foto/Butterscotch Sea Salt Latte.jpg"
+	},
+	{
+		"nama": "Americano",
+		"kategori": "Coffee",
+		"harga": 17000,
+		"deskripsi": "",
+		"foto": "foto/Americano.jpg"
+	},
+	{
+		"nama": "Cappuccino",
+		"kategori": "Coffee",
+		"harga": 23000,
+		"deskripsi": "",
+		"foto": "foto/Cappuccino.jpg"
+	},
+	{
+		"nama": "Latte",
+		"kategori": "Coffee",
+		"harga": 23000,
+		"deskripsi": "",
+		"foto": "foto/Latte.jpg"
+	},
+	{
+		"nama": "Oatside Latte",
+		"kategori": "Coffee",
+		"harga": 26000,
+		"deskripsi": "",
+		"foto": "foto/Oatside Latte.jpg"
+	},
+	{
+		"nama": "Oatside Kopi Kenangan Mantan",
+		"kategori": "Coffee",
+		"harga": 23000,
+		"deskripsi": "",
+		"foto": "foto/Oatside Kopi Kenangan Mantan.jpg"
+	},
+	{
+		"nama": "Seliter Kenangan - Americano",
+		"kategori": "Coffee",
+		"harga": 75000,
+		"deskripsi": "",
+		"foto": "foto/Seliter Kenangan - Americano.jpg"
+	},
+	{
+		"nama": "Seliter Kenangan - Kopi Kenangan Mantan",
+		"kategori": "Coffee",
+		"harga": 90000,
+		"deskripsi": "",
+		"foto": "foto/Seliter Kenangan - Kopi Kenangan Mantan.jpg"
+	},
+	{
+		"nama": "Seliter Kenangan - Latte",
+		"kategori": "Coffee",
+		"harga": 90000,
+		"deskripsi": "",
+		"foto": "foto/Seliter Kenangan - Latte.jpg"
+	},
+	{
+		"nama": "Seliter Kenangan - Caramel Macchiato",
+		"kategori": "Coffee",
+		"harga": 100000,
+		"deskripsi": "",
+		"foto": "foto/Seliter Kenangan - Caramel Macchiato.jpg"
+	},
+	{
+		"nama": "Seliter Kenangan - Kopi Susu Black Aren",
+		"kategori": "Coffee",
+		"harga": 95000,
+		"deskripsi": "",
+		"foto": "foto/Seliter Kenangan - Kopi Susu Black Aren.jpg"
+	},
+	{
+		"nama": "Chamomile Tea",
+		"kategori": "Non Coffee",
+		"harga": 17000,
+		"deskripsi": "",
+		"foto": "foto/Chamomile Tea.jpg"
+	},
+	{
+		"nama": "Earl Grey Tea",
+		"kategori": "Non Coffee",
+		"harga": 17000,
+		"deskripsi": "",
+		"foto": "foto/Earl Grey Tea.jpg"
+	},
+	{
+		"nama": "Jasmine Green Tea",
+		"kategori": "Non Coffee",
+		"harga": 17000,
+		"deskripsi": "",
+		"foto": "foto/Jasmine Green Tea.jpg"
+	},
+	{
+		"nama": "English Breakfast Tea",
+		"kategori": "Non Coffee",
+		"harga": 17000,
+		"deskripsi": "",
+		"foto": "foto/English Breakfast Tea.jpg"
+	},
+	{
+		"nama": "Taro Milk",
+		"kategori": "Non Coffee",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Taro Milk.jpg"
+	},
+	{
+		"nama": "Taro Cloud Milk Tea",
+		"kategori": "Non Coffee",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Taro Cloud Milk Tea.jpg"
+	},
+	{
+		"nama": "OG Thai Tea",
+		"kategori": "Non Coffee",
+		"harga": 20000,
+		"deskripsi": "",
+		"foto": "foto/OG Thai Tea.jpg"
+	},
+	{
+		"nama": "OG Aren Milky Speculoos",
+		"kategori": "Non Coffee",
+		"harga": 23000,
+		"deskripsi": "",
+		"foto": "foto/OG Aren Milky Speculoos.jpg"
+	},
+	{
+		"nama": "Butterscotch Sea Salt Crumble",
+		"kategori": "Non Coffee",
+		"harga": 23000,
+		"deskripsi": "",
+		"foto": "foto/Butterscotch Sea Salt Crumble.jpg"
+	},
+	{
+		"nama": "Milk Oreo Crumble",
+		"kategori": "Non Coffee",
+		"harga": 27000,
+		"deskripsi": "",
+		"foto": "foto/Milk Oreo Crumble.jpg"
+	},
+	{
+		"nama": "Babyccino",
+		"kategori": "Non Coffee",
+		"harga": 20000,
+		"deskripsi": "",
+		"foto": "foto/Babyccino.jpg"
+	},
+	{
+		"nama": "Hazelnut Choco Milk Tea",
+		"kategori": "Non Coffee",
+		"harga": 23000,
+		"deskripsi": "",
+		"foto": "foto/Hazelnut Choco Milk Tea.jpg"
+	},
+	{
+		"nama": "Avocado Caramel",
+		"kategori": "Non Coffee",
+		"harga": 29000,
+		"deskripsi": "",
+		"foto": "foto/Avocado Caramel.jpg"
+	},
+	{
+		"nama": "Avocado Milk",
+		"kategori": "Non Coffee",
+		"harga": 25000,
+		"deskripsi": "",
+		"foto": "foto/Avocado Milk.jpg"
+	},
+	{
+		"nama": "Caramel Dutch Choco",
+		"kategori": "Non Coffee",
+		"harga": 29000,
+		"deskripsi": "",
+		"foto": "foto/Caramel Dutch Choco.jpg"
+	},
+	{
+		"nama": "Dutch Chocolate",
+		"kategori": "Non Coffee",
+		"harga": 27000,
+		"deskripsi": "",
+		"foto": "foto/Dutch Chocolate.jpg"
+	},
+	{
+		"nama": "Hazelnut Dutch Choco",
+		"kategori": "Non Coffee",
+		"harga": 29000,
+		"deskripsi": "",
+		"foto": "foto/Hazelnut Dutch Choco.jpg"
+	},
+	{
+		"nama": "Lemon Black Tea",
+		"kategori": "Non Coffee",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/Lemon Black Tea.jpg"
+	},
+	{
+		"nama": "Kenangan Milk Tea",
+		"kategori": "Non Coffee",
+		"harga": 22000,
+		"deskripsi": "",
+		"foto": "foto/Kenangan Milk Tea.jpg"
+	},
+	{
+		"nama": "Milo Dinosaurus",
+		"kategori": "Non Coffee",
+		"harga": 24000,
+		"deskripsi": "",
+		"foto": "foto/Milo Dinosaurus.jpg"
+	},
+	{
+		"nama": "Oreo Shake",
+		"kategori": "Non Coffee",
+		"harga": 27000,
+		"deskripsi": "",
+		"foto": "foto/Oreo Shake.jpg"
+	},
+	{
+		"nama": "Raspberry Hibiscus",
+		"kategori": "Non Coffee",
+		"harga": 21000,
+		"deskripsi": "",
+		"foto": "foto/Raspberry Hibiscus.jpg"
+	},
+	{
+		"nama": "Susu Grass Jelly",
+		"kategori": "Non Coffee",
+		"harga": 25000,
+		"deskripsi": "",
+		"foto": "foto/Susu Grass Jelly.jpg"
+	},
+	{
+		"nama": "Matcha Latte",
+		"kategori": "Non Coffee",
+		"harga": 26000,
+		"deskripsi": "",
+		"foto": "foto/Matcha Latte.jpg"
+	},
+	{
+		"nama": "Oatside Matcha Latte",
+		"kategori": "Non Coffee",
+		"harga": 26000,
+		"deskripsi": "",
+		"foto": "foto/Oatside Matcha Latte.jpg"
+	},
+	{
+		"nama": "Seliter Kenangan - Thai Tea",
+		"kategori": "Non Coffee",
+		"harga": 85000,
+		"deskripsi": "",
+		"foto": "foto/Seliter Kenangan - Thai Tea.jpg"
+	},
+	{
+		"nama": "Air Mineral",
+		"kategori": "Non Coffee",
+		"harga": 10000,
+		"deskripsi": "",
+		"foto": "foto/Air Mineral.png"
+	},
+	{
+		"nama": "Butterscotch Kenangan Frappe",
+		"kategori": "Kenangan Frappe",
+		"harga": 31000,
+		"deskripsi": "",
+		"foto": "foto/Butterscotch Kenangan Frappe.jpg"
+	},
+	{
+		"nama": "Kopi Kenangan Mantan Frappe",
+		"kategori": "Kenangan Frappe",
+		"harga": 28000,
+		"deskripsi": "",
+		"foto": "foto/Kopi Kenangan Mantan Frappe.jpg"
+	},
+	{
+		"nama": "Vanilla Kenangan Frappe",
+		"kategori": "Kenangan Frappe",
+		"harga": 26000,
+		"deskripsi": "",
+		"foto": "foto/Vanilla Kenangan Frappe.jpg"
+	},
+	{
+		"nama": "Dutch Choco Kenangan Frappe",
+		"kategori": "Kenangan Frappe",
+		"harga": 30000,
+		"deskripsi": "",
+		"foto": "foto/Dutch Choco Kenangan Frappe.jpg"
+	},
+	{
+		"nama": "Bambang Choco Cheese Toast",
+		"kategori": "Kenangan Toast",
+		"harga": 17000,
+		"deskripsi": "",
+		"foto": "foto/Bambang Choco Cheese Toast.jpg"
+	},
+	{
+		"nama": "Adam Ayam Toast",
+		"kategori": "Kenangan Toast",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Adam Ayam Toast.jpg"
+	},
+	{
+		"nama": "Wahyu Sapi Toast",
+		"kategori": "Kenangan Toast",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Wahyu Sapi Toast.jpg"
+	},
+	{
+		"nama": "Beef & Cheese Jalapeño Bagel",
+		"kategori": "Food",
+		"harga": 20000,
+		"deskripsi": "",
+		"foto": "foto/Beef & Cheese Jalapeño Bagel.jpg"
+	},
+	{
+		"nama": "Triple Cheese Bagel",
+		"kategori": "Food",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/Triple Cheese Bagel.jpg"
+	},
+	{
+		"nama": "Double Choco Bagel",
+		"kategori": "Food",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/Double Choco Bagel.jpg"
+	},
+	{
+		"nama": "Chocolate Croissant",
+		"kategori": "Food",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Chocolate Croissant.jpg"
+	},
+	{
+		"nama": "Chocolate Donut",
+		"kategori": "Food",
+		"harga": 13000,
+		"deskripsi": "",
+		"foto": "foto/Chocolate Donut.jpg"
+	},
+	{
+		"nama": "Sugar Donut",
+		"kategori": "Food",
+		"harga": 10000,
+		"deskripsi": "",
+		"foto": "foto/Sugar Donut.jpg"
+	},
+	{
+		"nama": "Salt Bread Original",
+		"kategori": "Food",
+		"harga": 11000,
+		"deskripsi": "",
+		"foto": "foto/Salt Bread Original.jpg"
+	},
+	{
+		"nama": "Roti Coklat Klasik",
+		"kategori": "Food",
+		"harga": 9000,
+		"deskripsi": "",
+		"foto": "foto/Roti Coklat Klasik.jpg"
+	},
+	{
+		"nama": "Roti Susu Manis",
+		"kategori": "Food",
+		"harga": 10000,
+		"deskripsi": "",
+		"foto": "foto/Roti Susu Manis.jpg"
+	},
+	{
+		"nama": "Roti Keju Manis",
+		"kategori": "Food",
+		"harga": 13000,
+		"deskripsi": "",
+		"foto": "foto/Roti Keju Manis.jpg"
+	},
+	{
+		"nama": "Choco Chip Cookies",
+		"kategori": "Food",
+		"harga": 14000,
+		"deskripsi": "",
+		"foto": "foto/Choco Chip Cookies.jpg"
+	},
+	{
+		"nama": "Friend Chip Cookie",
+		"kategori": "Food",
+		"harga": 17000,
+		"deskripsi": "",
+		"foto": "foto/Friend Chip Cookie.jpg"
+	},
+	{
+		"nama": "Steep Coffee (Brewed)",
+		"kategori": "Manual Brew",
+		"harga": 20000,
+		"deskripsi": "",
+		"foto": "foto/Steep Coffee (Brewed).png"
+	},
+	{
+		"nama": "Steep Coffee Bag (Box)",
+		"kategori": "Kenangan at Home",
+		"harga": 65000,
+		"deskripsi": "",
+		"foto": "foto/Steep Coffee Bag (Box).png"
+	},
+	{
+		"nama": "Steep Coffee Bag (Sachet)",
+		"kategori": "Kenangan at Home",
+		"harga": 15000,
+		"deskripsi": "",
+		"foto": "foto/Steep Coffee Bag (Sachet).png"
+	},
+	{
+		"nama": "Kenangan Plushie - Fishy Society",
+		"kategori": "Special Merchandise",
+		"harga": 69000,
+		"deskripsi": "",
+		"foto": "foto/Kenangan Plushie - Fishy Society.jpg"
+	},
+	{
+		"nama": "Straw Tumbler",
+		"kategori": "Special Merchandise",
+		"harga": 189000,
+		"deskripsi": "",
+		"foto": "foto/Straw Tumbler.jpg"
+	},
+	{
+		"nama": "Flip Tumbler",
+		"kategori": "Special Merchandise",
+		"harga": 199000,
+		"deskripsi": "",
+		"foto": "foto/Flip Tumbler.jpg"
+	},
+	{
+		"nama": "Jug Tumbler",
+		"kategori": "Special Merchandise",
+		"harga": 189000,
+		"deskripsi": "",
+		"foto": "foto/Jug Tumbler.jpg"
+	},
+	{
+		"nama": "Twist Tumbler",
+		"kategori": "Special Merchandise",
+		"harga": 219000,
+		"deskripsi": "",
+		"foto": "foto/Twist Tumbler.jpg"
+	},
+	{
+		"nama": "Loop Tumbler",
+		"kategori": "Special Merchandise",
+		"harga": 179000,
+		"deskripsi": "",
+		"foto": "foto/Loop Tumbler.jpg"
+	},
+	{
+		"nama": "Cuddly Pals",
+		"kategori": "Special Merchandise",
+		"harga": 59000,
+		"deskripsi": "",
+		"foto": "foto/Cuddly Pals.jpg"
+	},
+	{
+		"nama": "Everyday Collection",
+		"kategori": "Special Merchandise",
+		"harga": 179000,
+		"deskripsi": "",
+		"foto": "foto/Everyday Collection.jpg"
+	},
+	{
+		"nama": "Little Sunshine Friends",
+		"kategori": "Special Merchandise",
+		"harga": 49000,
+		"deskripsi": "",
+		"foto": "foto/Little Sunshine Friends.jpg"
+	},
+	{
+		"nama": "OG Aren Cup Holder",
+		"kategori": "Special Merchandise",
+		"harga": 17000,
+		"deskripsi": "",
+		"foto": "foto/OG Aren Cup Holder.jpg"
+	},
+	{
+		"nama": "Creamy Cheesecake Latte",
+		"kategori": "Baru!",
+		"harga": 22000,
+		"deskripsi": "",
+		"foto": "foto/Creamy Cheesecake Latte.jpg"
+	},
+	{
+		"nama": "Taro Cloud Matcha",
+		"kategori": "Non Coffee",
+		"harga": 22000,
+		"deskripsi": "",
+		"foto": "foto/Taro Cloud Matcha.jpg"
+	},
+	{
+		"nama": "Classic Peanut Butter Panini",
+		"kategori": "Food",
+		"harga": 17000,
+		"deskripsi": "",
+		"foto": "foto/Classic Peanut Butter Panini.jpg"
+	},
+	{
+		"nama": "Choco Peanut Butter Panini",
+		"kategori": "Food",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Choco Peanut Butter Panini.jpg"
+	},
+	{
+		"nama": "Strawberry Peanut Butter Panini",
+		"kategori": "Food",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Strawberry Peanut Butter Panini.jpg"
+	},
+	{
+		"nama": "Butter Croissant",
+		"kategori": "Food",
+		"harga": 15000,
+		"deskripsi": "",
+		"foto": "foto/Butter Croissant.jpg"
+	},
+	{
+		"nama": "Bananachoco Soft Baked Cookie",
+		"kategori": "Food",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/Bananachoco Soft Baked Cookie.jpg"
+	},
+	{
+		"nama": "Sweet Honey Soft Baked Cookie",
+		"kategori": "Food",
+		"harga": 17000,
+		"deskripsi": "",
+		"foto": "foto/Sweet Honey Soft Baked Cookie.jpg"
+	},
+	{
+		"nama": "Oatmeal Raisin Soft Baked Cookie",
+		"kategori": "Food",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/Oatmeal Raisin Soft Baked Cookie.jpg"
+	},
+	{
+		"nama": "Roti Srikaya",
+		"kategori": "Food",
+		"harga": 15000,
+		"deskripsi": "",
+		"foto": "foto/Roti Srikaya.jpg"
+	},
+	{
+		"nama": "Drip Bag Coffee (Box)",
+		"kategori": "Kenangan at Home",
+		"harga": 65000,
+		"deskripsi": "",
+		"foto": "foto/Drip Bag Coffee (Box).jpg"
+	},
+	{
+		"nama": "Sigma Slim Bottle",
+		"kategori": "Special Merchandise",
+		"harga": 209000,
+		"deskripsi": "",
+		"foto": "foto/Sigma Slim Bottle.jpg"
+	},
+	{
+		"nama": "Sigma Neck Tumbler",
+		"kategori": "Special Merchandise",
+		"harga": 179000,
+		"deskripsi": "",
+		"foto": "foto/Sigma Neck Tumbler.jpg"
+	},
+	{
+		"nama": "Sigma Tall Cup",
+		"kategori": "Special Merchandise",
+		"harga": 189000,
+		"deskripsi": "",
+		"foto": "foto/Sigma Tall Cup.jpg"
+	},
+	{
+		"nama": "Sigma Sip Cup",
+		"kategori": "Special Merchandise",
+		"harga": 169000,
+		"deskripsi": "",
+		"foto": "foto/Sigma Sip Cup.jpg"
+	},
+	{
+		"nama": "Playsonality Classic Cup",
+		"kategori": "Special Merchandise",
+		"harga": 169000,
+		"deskripsi": "",
+		"foto": "foto/Playsonality Classic Cup.jpg"
+	},
+	{
+		"nama": "Strawberry Cheesecake Frappe",
+		"kategori": "Baru!",
+		"harga": 45000,
+		"deskripsi": "",
+		"foto": "foto/Strawberry Cheesecake Frappe.jpg"
+	},
+	{
+		"nama": "Blueberry Cheesecake Frappe",
+		"kategori": "Baru!",
+		"harga": 45000,
+		"deskripsi": "",
+		"foto": "foto/Blueberry Cheesecake Frappe.jpg"
+	},
+	{
+		"nama": "Blueberry Twist Americano",
+		"kategori": "Baru!",
+		"harga": 38000,
+		"deskripsi": "",
+		"foto": "foto/Blueberry Twist Americano.jpg"
+	},
+	{
+		"nama": "Strawberry Twist Americano",
+		"kategori": "Baru!",
+		"harga": 38000,
+		"deskripsi": "",
+		"foto": "foto/Strawberry Twist Americano.jpg"
+	},
+	{
+		"nama": "Cheesecake Velvet Latte",
+		"kategori": "Baru!",
+		"harga": 41000,
+		"deskripsi": "",
+		"foto": "foto/Cheesecake Velvet Latte.jpg"
+	},
+	{
+		"nama": "Strawberry Cheesycake",
+		"kategori": "Baru!",
+		"harga": 23000,
+		"deskripsi": "",
+		"foto": "foto/Strawberry Cheesycake.jpg"
+	},
+	{
+		"nama": "Cookies n Cream Cheesycake",
+		"kategori": "Baru!",
+		"harga": 23000,
+		"deskripsi": "",
+		"foto": "foto/Cookies n Cream Cheesycake.jpg"
+	},
+	{
+		"nama": "Cheese Cream Long Bread",
+		"kategori": "Baru!",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/Cheese Cream Long Bread.jpg"
+	},
+	{
+		"nama": "Choco Cream Long Bread",
+		"kategori": "Baru!",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/Choco Cream Long Bread.jpg"
+	},
+	{
+		"nama": "Chocolate Caramel Frappe",
+		"kategori": "Kenangan Frappe",
+		"harga": 51000,
+		"deskripsi": "",
+		"foto": "foto/Chocolate Caramel Frappe.jpg"
+	},
+	{
+		"nama": "French Vanilla Frappe",
+		"kategori": "Kenangan Frappe",
+		"harga": 48000,
+		"deskripsi": "",
+		"foto": "foto/French Vanilla Frappe.jpg"
+	},
+	{
+		"nama": "Classic Chocolate Frappe",
+		"kategori": "Kenangan Frappe",
+		"harga": 48000,
+		"deskripsi": "",
+		"foto": "foto/Classic Chocolate Frappe.jpg"
+	},
+	{
+		"nama": "Gula Melaka Frappe",
+		"kategori": "Kenangan Frappe",
+		"harga": 45000,
+		"deskripsi": "",
+		"foto": "foto/Gula Melaka Frappe.jpg"
+	},
+	{
+		"nama": "Salt Bread Choco Butter",
+		"kategori": "Food",
+		"harga": 15000,
+		"deskripsi": "",
+		"foto": "foto/Salt Bread Choco Butter.jpg"
+	},
+	{
+		"nama": "Triple Cheese",
+		"kategori": "Boulangerie",
+		"harga": 32000,
+		"deskripsi": "",
+		"foto": "foto/Triple Cheese.jpg"
+	},
+	{
+		"nama": "Beef Teriyaki",
+		"kategori": "Boulangerie",
+		"harga": 35000,
+		"deskripsi": "",
+		"foto": "foto/Beef Teriyaki.jpg"
+	},
+	{
+		"nama": "Bolognese Twist",
+		"kategori": "Boulangerie",
+		"harga": 35000,
+		"deskripsi": "",
+		"foto": "foto/Bolognese Twist.jpg"
+	},
+	{
+		"nama": "Smoked Beef Melt",
+		"kategori": "Boulangerie",
+		"harga": 35000,
+		"deskripsi": "",
+		"foto": "foto/Smoked Beef Melt.jpg"
+	},
+	{
+		"nama": "Nutella Swirl",
+		"kategori": "Boulangerie",
+		"harga": 32000,
+		"deskripsi": "",
+		"foto": "foto/Nutella Swirl.jpg"
+	},
+	{
+		"nama": "Ovomaltine Ribbon",
+		"kategori": "Boulangerie",
+		"harga": 32000,
+		"deskripsi": "",
+		"foto": "foto/Ovomaltine Ribbon.jpg"
+	},
+	{
+		"nama": "Pain au Chocolat",
+		"kategori": "Boulangerie",
+		"harga": 27000,
+		"deskripsi": "",
+		"foto": "foto/Pain au Chocolat.jpg"
+	},
+	{
+		"nama": "Vanilla Bombolone",
+		"kategori": "Boulangerie",
+		"harga": 22000,
+		"deskripsi": "",
+		"foto": "foto/Vanilla Bombolone.jpg"
+	},
+	{
+		"nama": "Coffee Bombolone",
+		"kategori": "Boulangerie",
+		"harga": 22000,
+		"deskripsi": "",
+		"foto": "foto/Coffee Bombolone.jpg"
+	},
+	{
+		"nama": "Cream Cheese Bombolone",
+		"kategori": "Boulangerie",
+		"harga": 22000,
+		"deskripsi": "",
+		"foto": "foto/Cream Cheese Bombolone.jpg"
+	},
+	{
+		"nama": "Double Shot Melaka Crumble Latte",
+		"kategori": "Coffee",
+		"harga": 36000,
+		"deskripsi": "",
+		"foto": "foto/Double Shot Melaka Crumble Latte.jpg"
+	},
+	{
+		"nama": "Chocolate Mocha Caramel",
+		"kategori": "Coffee",
+		"harga": 44000,
+		"deskripsi": "",
+		"foto": "foto/Chocolate Mocha Caramel.jpg"
+	},
+	{
+		"nama": "Gula Melaka Americano",
+		"kategori": "Coffee",
+		"harga": 34000,
+		"deskripsi": "",
+		"foto": "foto/Gula Melaka Americano.jpg"
+	},
+	{
+		"nama": "Creamy Kenangan Latte",
+		"kategori": "Coffee",
+		"harga": 44000,
+		"deskripsi": "",
+		"foto": "foto/Creamy Kenangan Latte.jpg"
+	},
+	{
+		"nama": "Creamy Latte",
+		"kategori": "Coffee",
+		"harga": 42000,
+		"deskripsi": "",
+		"foto": "foto/Creamy Latte.jpg"
+	},
+	{
+		"nama": "Oreo Latte",
+		"kategori": "Coffee",
+		"harga": 48000,
+		"deskripsi": "",
+		"foto": "foto/Oreo Latte.jpg"
+	},
+	{
+		"nama": "Kenangan Latte",
+		"kategori": "Coffee",
+		"harga": 35000,
+		"deskripsi": "",
+		"foto": "foto/Kenangan Latte.jpg"
+	},
+	{
+		"nama": "French Vanilla Latte",
+		"kategori": "Coffee",
+		"harga": 42000,
+		"deskripsi": "",
+		"foto": "foto/French Vanilla Latte.jpg"
+	},
+	{
+		"nama": "Mid-Autumn Hazelnut Latte",
+		"kategori": "Coffee",
+		"harga": 42000,
+		"deskripsi": "",
+		"foto": "foto/Mid-Autumn Hazelnut Latte.jpg"
+	},
+	{
+		"nama": "Caffe Mocha Latte",
+		"kategori": "Coffee",
+		"harga": 42000,
+		"deskripsi": "",
+		"foto": "foto/Caffe Mocha Latte.jpg"
+	},
+	{
+		"nama": "Slow Cooked Caramel Latte",
+		"kategori": "Coffee",
+		"harga": 42000,
+		"deskripsi": "",
+		"foto": "foto/Slow Cooked Caramel Latte.jpg"
+	},
+	{
+		"nama": "Iced Shaken Espresso",
+		"kategori": "Coffee",
+		"harga": 36000,
+		"deskripsi": "",
+		"foto": "foto/Iced Shaken Espresso.jpg"
+	},
+	{
+		"nama": "Uji Matcha Espresso",
+		"kategori": "Coffee",
+		"harga": 46000,
+		"deskripsi": "",
+		"foto": "foto/Uji Matcha Espresso.jpg"
+	},
+	{
+		"nama": "Piccolo",
+		"kategori": "Coffee",
+		"harga": 31000,
+		"deskripsi": "",
+		"foto": "foto/Piccolo.jpg"
+	},
+	{
+		"nama": "Velvet Cream Spanish Latte",
+		"kategori": "Coffee",
+		"harga": 42000,
+		"deskripsi": "",
+		"foto": "foto/Velvet Cream Spanish Latte.jpg"
+	},
+	{
+		"nama": "Butterscotch Sea Salt Melaka Latte",
+		"kategori": "Coffee",
+		"harga": 44000,
+		"deskripsi": "",
+		"foto": "foto/Butterscotch Sea Salt Melaka Latte.png"
+	},
+	{
+		"nama": "Golden Melaka Americano",
+		"kategori": "Coffee",
+		"harga": 32000,
+		"deskripsi": "",
+		"foto": "foto/Golden Melaka Americano.jpg"
+	},
+	{
+		"nama": "Royale Thai Tea",
+		"kategori": "Non Coffee",
+		"harga": 39000,
+		"deskripsi": "",
+		"foto": "foto/Royale Thai Tea.jpg"
+	},
+	{
+		"nama": "Chocolate Caramel Milk",
+		"kategori": "Non Coffee",
+		"harga": 37000,
+		"deskripsi": "",
+		"foto": "foto/Chocolate Caramel Milk.jpg"
+	},
+	{
+		"nama": "Teh Tarik",
+		"kategori": "Non Coffee",
+		"harga": 35000,
+		"deskripsi": "",
+		"foto": "foto/Teh Tarik.jpg"
+	},
+	{
+		"nama": "Oreo Blast",
+		"kategori": "Non Coffee",
+		"harga": 41000,
+		"deskripsi": "",
+		"foto": "foto/Oreo Blast.jpg"
+	},
+	{
+		"nama": "Classic Homemade Chocolate",
+		"kategori": "Non Coffee",
+		"harga": 35000,
+		"deskripsi": "",
+		"foto": "foto/Classic Homemade Chocolate.jpg"
+	},
+	{
+		"nama": "Lemon Blossom Tea",
+		"kategori": "Non Coffee",
+		"harga": 42000,
+		"deskripsi": "",
+		"foto": "foto/Lemon Blossom Tea.jpg"
+	},
+	{
+		"nama": "Raspberry Hibiscus Refresher",
+		"kategori": "Non Coffee",
+		"harga": 42000,
+		"deskripsi": "",
+		"foto": "foto/Raspberry Hibiscus Refresher.jpg"
+	},
+	{
+		"nama": "Dirty Blanc",
+		"kategori": "Mixologist Signature",
+		"harga": 40000,
+		"deskripsi": "",
+		"foto": "foto/Dirty Blanc.jpg"
+	},
+	{
+		"nama": "Espresso",
+		"kategori": "Espresso",
+		"harga": 28000,
+		"deskripsi": "",
+		"foto": "foto/Espresso.jpg"
+	},
+	{
+		"nama": "Con Panna",
+		"kategori": "Espresso",
+		"harga": 40000,
+		"deskripsi": "",
+		"foto": "foto/Con Panna.jpg"
+	},
+	{
+		"nama": "Caffe Strapazzato",
+		"kategori": "Espresso",
+		"harga": 30000,
+		"deskripsi": "",
+		"foto": "foto/Caffe Strapazzato.jpg"
+	},
+	{
+		"nama": "Happy Summer Days",
+		"kategori": "Craft Tea",
+		"harga": 44000,
+		"deskripsi": "",
+		"foto": "foto/Happy Summer Days.jpg"
+	},
+	{
+		"nama": "Island Cordial",
+		"kategori": "Craft Tea",
+		"harga": 44000,
+		"deskripsi": "",
+		"foto": "foto/Island Cordial.jpg"
+	},
+	{
+		"nama": "Red Ruby Skies",
+		"kategori": "Craft Tea",
+		"harga": 44000,
+		"deskripsi": "",
+		"foto": "foto/Red Ruby Skies.jpg"
+	},
+	{
+		"nama": "Calming Chamomile",
+		"kategori": "Craft Tea",
+		"harga": 44000,
+		"deskripsi": "",
+		"foto": "foto/Calming Chamomile.jpg"
+	},
+	{
+		"nama": "Drip Bag Coffee (Brewed)",
+		"kategori": "Manual Brew",
+		"harga": 30000,
+		"deskripsi": "",
+		"foto": "foto/Drip Bag Coffee (Brewed).jpg"
+	},
+	{
+		"nama": "Drip Bag Coffee (Sachet)",
+		"kategori": "Kenangan at Home",
+		"harga": 15000,
+		"deskripsi": "",
+		"foto": "foto/Drip Bag Coffee (Sachet).jpg"
+	},
+	{
+		"nama": "Playsonality Bottle",
+		"kategori": "Special Merchandise",
+		"harga": 199000,
+		"deskripsi": "",
+		"foto": "foto/Playsonality Bottle.jpg"
+	},
+	{
+		"nama": "Playsonality Grip Tumbler",
+		"kategori": "Special Merchandise",
+		"harga": 179000,
+		"deskripsi": "",
+		"foto": "foto/Playsonality Grip Tumbler.jpg"
+	},
+	{
+		"nama": "Playsonality Press Tumbler",
+		"kategori": "Special Merchandise",
+		"harga": 159000,
+		"deskripsi": "",
+		"foto": "foto/Playsonality Press Tumbler.jpg"
+	},
+	{
+		"nama": "ColorPop Twins Cup",
+		"kategori": "Special Merchandise",
+		"harga": 169000,
+		"deskripsi": "",
+		"foto": "foto/ColorPop Twins Cup.jpg"
+	},
+	{
+		"nama": "ColorPop Sip Tumbler",
+		"kategori": "Special Merchandise",
+		"harga": 177650,
+		"deskripsi": "",
+		"foto": "foto/ColorPop Sip Tumbler.jpg"
+	},
+	{
+		"nama": "Thai Tea Loaded",
+		"kategori": "Non Coffee",
+		"harga": 29000,
+		"deskripsi": "",
+		"foto": "foto/Thai Tea Loaded.jpg"
+	},
+	{
+		"nama": "Fresh Lemonade",
+		"kategori": "Non Coffee",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Fresh Lemonade.jpg"
+	},
+	{
+		"nama": "Choco Caramel Frappe",
+		"kategori": "Kenangan Frappe",
+		"harga": 28000,
+		"deskripsi": "",
+		"foto": "foto/Choco Caramel Frappe.jpg"
+	},
+	{
+		"nama": "Matcha Kenangan Frappe",
+		"kategori": "Kenangan Frappe",
+		"harga": 33000,
+		"deskripsi": "",
+		"foto": "foto/Matcha Kenangan Frappe.jpg"
+	},
+	{
+		"nama": "Little Joy Collection",
+		"kategori": "Special Merchandise",
+		"harga": 59000,
+		"deskripsi": "",
+		"foto": "foto/Little Joy Collection.jpg"
+	},
+	{
+		"nama": "Tumbler Replacement Lid",
+		"kategori": "Special Merchandise",
+		"harga": 59000,
+		"deskripsi": "",
+		"foto": "foto/Tumbler Replacement Lid.jpg"
+	},
+	{
+		"nama": "Mocha Caramel",
+		"kategori": "Coffee",
+		"harga": 26000,
+		"deskripsi": "",
+		"foto": "foto/Mocha Caramel.jpg"
+	},
+	{
+		"nama": "Chocolate Choux Puff",
+		"kategori": "Food",
+		"harga": 12000,
+		"deskripsi": "",
+		"foto": "foto/Chocolate Choux Puff.jpg"
+	},
+	{
+		"nama": "Golden Sling Tumbler",
+		"kategori": "Special Merchandise",
+		"harga": 219000,
+		"deskripsi": "",
+		"foto": "foto/Golden Sling Tumbler.jpg"
+	},
+	{
+		"nama": "Sandwich Smoked Beef and Cheese",
+		"kategori": "Food",
+		"harga": 25000,
+		"deskripsi": "",
+		"foto": "foto/Sandwich Smoked Beef and Cheese.jpg"
+	},
+	{
+		"nama": "Gochu Macaroni Chicken",
+		"kategori": "Food",
+		"harga": 26000,
+		"deskripsi": "",
+		"foto": "foto/Gochu Macaroni Chicken.jpg"
+	},
+	{
+		"nama": "Rose Spaghetti Sausage",
+		"kategori": "Food",
+		"harga": 26000,
+		"deskripsi": "",
+		"foto": "foto/Rose Spaghetti Sausage.jpg"
+	},
+	{
+		"nama": "Thai Chicken Spaghetti",
+		"kategori": "Food",
+		"harga": 26000,
+		"deskripsi": "",
+		"foto": "foto/Thai Chicken Spaghetti.jpg"
+	},
+	{
+		"nama": "Spaghetti Tuna Aglio Olio",
+		"kategori": "Food",
+		"harga": 28000,
+		"deskripsi": "",
+		"foto": "foto/Spaghetti Tuna Aglio Olio.jpg"
+	},
+	{
+		"nama": "Vanilla Choux Puff",
+		"kategori": "Food",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Vanilla Choux Puff.jpg"
+	},
+	{
+		"nama": "Strawberry Choux Puff",
+		"kategori": "Food",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Strawberry Choux Puff.jpg"
+	},
+	{
+		"nama": "Pasta Mentai",
+		"kategori": "Food",
+		"harga": 28000,
+		"deskripsi": "",
+		"foto": "foto/Pasta Mentai.jpg"
+	},
+	{
+		"nama": "ColorPop Bubble Tumbler",
+		"kategori": "Special Merchandise",
+		"harga": 169150,
+		"deskripsi": "",
+		"foto": "foto/ColorPop Bubble Tumbler.jpg"
+	},
+	{
+		"nama": "BTS Tumbler",
+		"kategori": "Special Merchandise",
+		"harga": 349500,
+		"deskripsi": "",
+		"foto": "foto/BTS Tumbler.jpg"
+	},
+	{
+		"nama": "ColorPop Twins Tumbler",
+		"kategori": "Special Merchandise",
+		"harga": 179000,
+		"deskripsi": "",
+		"foto": "foto/ColorPop Twins Tumbler.jpg"
+	},
+	{
+		"nama": "Capybara",
+		"kategori": "Special Merchandise",
+		"harga": 59000,
+		"deskripsi": "",
+		"foto": "foto/Capybara.jpg"
+	},
+	{
+		"nama": "Bluebericano",
+		"kategori": "Baru!",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Bluebericano.jpg"
+	},
+	{
+		"nama": "Strawbericano",
+		"kategori": "Baru!",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Strawbericano.jpg"
+	},
+	{
+		"nama": "ColorPop Bottle",
+		"kategori": "Special Merchandise",
+		"harga": 143650,
+		"deskripsi": "",
+		"foto": "foto/ColorPop Bottle.jpg"
+	},
+	{
+		"nama": "Merlion Blue",
+		"kategori": "Special Merchandise",
+		"harga": 143650,
+		"deskripsi": "",
+		"foto": "foto/Merlion Blue.jpg"
+	},
+	{
+		"nama": "Unbreakable Momo Bottle",
+		"kategori": "Special Merchandise",
+		"harga": 143650,
+		"deskripsi": "",
+		"foto": "foto/Unbreakable Momo Bottle.jpg"
+	},
+	{
+		"nama": "Foldable Totebag",
+		"kategori": "Special Merchandise",
+		"harga": 80000,
+		"deskripsi": "",
+		"foto": "foto/Foldable Totebag.jpg"
+	},
+	{
+		"nama": "Bling It On Tumbler",
+		"kategori": "Special Merchandise",
+		"harga": 169150,
+		"deskripsi": "",
+		"foto": "foto/Bling It On Tumbler.jpg"
+	},
+	{
+		"nama": "Bling It On Handle Tumbler",
+		"kategori": "Special Merchandise",
+		"harga": 152150,
+		"deskripsi": "",
+		"foto": "foto/Bling It On Handle Tumbler.jpg"
+	},
+	{
+		"nama": "Bundle Everyday Collection + Lid Tumbler",
+		"kategori": "Promo & Combo",
+		"harga": 228000,
+		"deskripsi": "Bundle Everyday Collection + Lid Tumbler",
+		"foto": "foto/Bundle Everyday Collection + Lid Tumbler.jpg"
+	},
+	{
+		"nama": "Salt Bread Abon",
+		"kategori": "Food",
+		"harga": 16000,
+		"deskripsi": "",
+		"foto": "foto/Salt Bread Abon.jpg"
+	},
+	{
+		"nama": "Rumah Bumi Phone Strap",
+		"kategori": "Special Merchandise",
+		"harga": 38250,
+		"deskripsi": "",
+		"foto": "foto/Rumah Bumi Phone Strap.jpg"
+	},
+	{
+		"nama": "Korean Banana Latte",
+		"kategori": "Coffee",
+		"harga": 23000,
+		"deskripsi": "",
+		"foto": "foto/Korean Banana Latte.jpg"
+	},
+	{
+		"nama": "Banana Americano",
+		"kategori": "Coffee",
+		"harga": 19000,
+		"deskripsi": "",
+		"foto": "foto/Banana Americano.jpg"
+	},
+	{
+		"nama": "Banana Choco",
+		"kategori": "Non Coffee",
+		"harga": 24000,
+		"deskripsi": "",
+		"foto": "foto/Banana Choco.jpg"
+	},
+	{
+		"nama": "Donut Almond",
+		"kategori": "Food",
+		"harga": 17000,
+		"deskripsi": "",
+		"foto": "foto/Donut Almond.jpg"
+	},
+	{
+		"nama": "Join the Dark Side Cookie",
+		"kategori": "Food",
+		"harga": 25000,
+		"deskripsi": "",
+		"foto": "foto/Join the Dark Side Cookie.jpg"
+	},
+	{
+		"nama": "Boneless Chicken Truffle Mushroom",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 22000,
+		"deskripsi": "",
+		"foto": "foto/Boneless Chicken Truffle Mushroom.jpg"
+	},
+	{
+		"nama": "Chicken Spaghetti Truffle Mushroom",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 17000,
+		"deskripsi": "",
+		"foto": "foto/Chicken Spaghetti Truffle Mushroom.jpg"
+	},
+	{
+		"nama": "Chicken Burger Truffle Mushroom Sauce",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 18000,
+		"deskripsi": "",
+		"foto": "foto/Chicken Burger Truffle Mushroom Sauce.jpg"
+	},
+	{
+		"nama": "Mini Bungeoppang Coklat",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 11000,
+		"deskripsi": "",
+		"foto": "foto/Mini Bungeoppang Coklat.jpg"
+	},
+	{
+		"nama": "Mini Bungeoppang Keju",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 11000,
+		"deskripsi": "",
+		"foto": "foto/Mini Bungeoppang Keju.jpg"
+	},
+	{
+		"nama": "Mini Bungeoppang Kacang Merah",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 11000,
+		"deskripsi": "",
+		"foto": "foto/Mini Bungeoppang Kacang Merah.jpg"
+	},
+	{
+		"nama": "Mie Judes Kremes",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 10500,
+		"deskripsi": "",
+		"foto": "foto/Mie Judes Kremes.jpg"
+	},
+	{
+		"nama": "Chicken Ring Nugget",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 10000,
+		"deskripsi": "",
+		"foto": "foto/Chicken Ring Nugget.jpg"
+	},
+	{
+		"nama": "Saudi Spicy Kenangan Fried Chicken",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 11500,
+		"deskripsi": "",
+		"foto": "foto/Saudi Spicy Kenangan Fried Chicken.jpg"
+	},
+	{
+		"nama": "Satu Kenangan Fried Chicken",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 9500,
+		"deskripsi": "",
+		"foto": "foto/Satu Kenangan Fried Chicken.jpg"
+	},
+	{
+		"nama": "Chicken Nugget",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 8000,
+		"deskripsi": "",
+		"foto": "foto/Chicken Nugget.jpg"
+	},
+	{
+		"nama": "Spaghetti Imut",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 11000,
+		"deskripsi": "",
+		"foto": "foto/Spaghetti Imut.jpg"
+	},
+	{
+		"nama": "French Fries",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 12000,
+		"deskripsi": "",
+		"foto": "foto/French Fries.jpg"
+	},
+	{
+		"nama": "Nasi",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 5000,
+		"deskripsi": "",
+		"foto": "foto/Nasi.jpg"
+	},
+	{
+		"nama": "Additional",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 3000,
+		"deskripsi": "",
+		"foto": "foto/Additional.jpg"
+	},
+	{
+		"nama": "Paket Ayam-ayaman Spicy (Kecil)",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 16000,
+		"deskripsi": "Nasi putih, ayam goreng spicy bagian paha bawah/sayap dengan rempah khas timur tengah ",
+		"foto": "foto/Paket Ayam-ayaman Spicy (Kecil).jpg"
+	},
+	{
+		"nama": "Paket Judes Spicy (Kecil)",
+		"kategori": "Fried Chicken Kenangan",
+		"harga": 18500,
+		"deskripsi": "Nasi putih, ayam goreng spicy bagian paha bawah/sayap rempah khas timur tengah dan sambal",
+		"foto": "foto/Paket Judes Spicy (Kecil).jpg"
+	},
+	{
+		"nama": "ColorPop Cup",
+		"kategori": "Special Merchandise",
+		"harga": 109650,
+		"deskripsi": "",
+		"foto": "foto/ColorPop Cup.jpg"
+	}
+]

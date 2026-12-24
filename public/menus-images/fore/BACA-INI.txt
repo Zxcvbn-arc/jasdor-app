@@ -1,0 +1,10 @@
+Foto menu Fore Coffee (2026-12-19)
+
+foto/            foto asli ukuran penuh, nama filenya = nama menu
+daftar-menu.csv  nama, kategori, harga, deskripsi + file fotonya (buka di Excel)
+daftar-menu.json isinya sama, buat dipake program
+
+- Taro fotonya di hosting kamu sendiri. Foto yang dipasang langsung dari server kami ga bakal muncul.
+- Harga = contoh dari satu outlet, tiap outlet bisa beda. Harga + stok yang selalu baru ada di API menu
+  (halaman Foto & API Menu di Store).
+- Foto, nama menu, dan logo punya merchant masing-masing.

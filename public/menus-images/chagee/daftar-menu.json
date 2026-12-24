@@ -1,0 +1,527 @@
+[
+	{
+		"nama": "Tea’ramisu Da Hong Pao Milk Tea",
+		"kategori": "Seasonal Drinks",
+		"harga": 50000,
+		"deskripsi": "",
+		"foto": "foto/Tea'ramisu Da Hong Pao Milk Tea.jpg"
+	},
+	{
+		"nama": "Tea’ramisu Da Hong Pao Milk Tea with Cap",
+		"kategori": "Seasonal Drinks",
+		"harga": 54000,
+		"deskripsi": "",
+		"foto": "foto/Tea'ramisu Da Hong Pao Milk Tea with Cap.jpg"
+	},
+	{
+		"nama": "Tea’ramisu Matcha Latte",
+		"kategori": "Seasonal Drinks",
+		"harga": 59000,
+		"deskripsi": "",
+		"foto": "foto/Tea'ramisu Matcha Latte.jpg"
+	},
+	{
+		"nama": "Lime Cheese Matcha Latte",
+		"kategori": "Matcha Series",
+		"harga": 58000,
+		"deskripsi": "",
+		"foto": "foto/Lime Cheese Matcha Latte.jpg"
+	},
+	{
+		"nama": "Jasmine Matcha Pure Tea",
+		"kategori": "Matcha Series",
+		"harga": 34000,
+		"deskripsi": "",
+		"foto": "foto/Jasmine Matcha Pure Tea.jpg"
+	},
+	{
+		"nama": "Signature Matcha Latte",
+		"kategori": "Matcha Series",
+		"harga": 53000,
+		"deskripsi": "",
+		"foto": "foto/Signature Matcha Latte.jpg"
+	},
+	{
+		"nama": "Lime Cheese Cap Matcha Latte",
+		"kategori": "Matcha Series",
+		"harga": 63000,
+		"deskripsi": "",
+		"foto": "foto/Lime Cheese Cap Matcha Latte.jpg"
+	},
+	{
+		"nama": "Chocolate Cookie Matcha Frappe",
+		"kategori": "Matcha Series",
+		"harga": 68000,
+		"deskripsi": "",
+		"foto": "foto/Chocolate Cookie Matcha Frappe.jpg"
+	},
+	{
+		"nama": "Pandan Coco Glutinous Green Milk Tea",
+		"kategori": "Fresh Milk Tea Series",
+		"harga": 49000,
+		"deskripsi": "",
+		"foto": "foto/Pandan Coco Glutinous Green Milk Tea.jpg"
+	},
+	{
+		"nama": "BO.YA Jasmine Green Milk Tea",
+		"kategori": "Fresh Milk Tea Series",
+		"harga": 46000,
+		"deskripsi": "",
+		"foto": "foto/BO.YA Jasmine Green Milk Tea.jpg"
+	},
+	{
+		"nama": "Peach Oolong Milk Tea",
+		"kategori": "Fresh Milk Tea Series",
+		"harga": 47000,
+		"deskripsi": "",
+		"foto": "foto/Peach Oolong Milk Tea.jpg"
+	},
+	{
+		"nama": "Da Hong Pao Milk Tea",
+		"kategori": "Fresh Milk Tea Series",
+		"harga": 47000,
+		"deskripsi": "",
+		"foto": "foto/Da Hong Pao Milk Tea.jpg"
+	},
+	{
+		"nama": "Osmanthus Oolong Milk Tea",
+		"kategori": "Fresh Milk Tea Series",
+		"harga": 47000,
+		"deskripsi": "",
+		"foto": "foto/Osmanthus Oolong Milk Tea.jpg"
+	},
+	{
+		"nama": "Tie Guan Yin Milk Tea",
+		"kategori": "Fresh Milk Tea Series",
+		"harga": 47000,
+		"deskripsi": "",
+		"foto": "foto/Tie Guan Yin Milk Tea.jpg"
+	},
+	{
+		"nama": "Glutinous Green Milk Tea",
+		"kategori": "Fresh Milk Tea Series",
+		"harga": 43000,
+		"deskripsi": "",
+		"foto": "foto/Glutinous Green Milk Tea.jpg"
+	},
+	{
+		"nama": "Lapsang Souchong Black Milk Tea",
+		"kategori": "Fresh Milk Tea Series",
+		"harga": 49000,
+		"deskripsi": "",
+		"foto": "foto/Lapsang Souchong Black Milk Tea.jpg"
+	},
+	{
+		"nama": "Hojicha Genmai Milk Tea",
+		"kategori": "Fresh Milk Tea Series",
+		"harga": 49000,
+		"deskripsi": "",
+		"foto": "foto/Hojicha Genmai Milk Tea.jpg"
+	},
+	{
+		"nama": "Lychee Jasmine Green Milk Tea",
+		"kategori": "Fresh Milk Tea Series",
+		"harga": 47000,
+		"deskripsi": "",
+		"foto": "foto/Lychee Jasmine Green Milk Tea.jpg"
+	},
+	{
+		"nama": "Apple English Breakfast Milk Tea",
+		"kategori": "Fresh Milk Tea Series",
+		"harga": 49000,
+		"deskripsi": "",
+		"foto": "foto/Apple English Breakfast Milk Tea.jpg"
+	},
+	{
+		"nama": "Da Hong Pao Milk Tea - Retail Summit & Expo at Swissotel",
+		"kategori": "Fresh Milk Tea Series",
+		"harga": 49000,
+		"deskripsi": "",
+		"foto": "foto/Da Hong Pao Milk Tea - Retail Summit & Expo at Swissotel.jpg"
+	},
+	{
+		"nama": "Lemon Da Hong Pao Fruit Tea",
+		"kategori": "Fruit Tea Series",
+		"harga": 40000,
+		"deskripsi": "",
+		"foto": "foto/Lemon Da Hong Pao Fruit Tea.jpg"
+	},
+	{
+		"nama": "Lemon Glutinous Fruit Tea",
+		"kategori": "Fruit Tea Series",
+		"harga": 40000,
+		"deskripsi": "",
+		"foto": "foto/Lemon Glutinous Fruit Tea.jpg"
+	},
+	{
+		"nama": "Lemon Jasmine Green Fruit Tea",
+		"kategori": "Fruit Tea Series",
+		"harga": 40000,
+		"deskripsi": "",
+		"foto": "foto/Lemon Jasmine Green Fruit Tea.jpg"
+	},
+	{
+		"nama": "Lemon Cheese Cake",
+		"kategori": "Food",
+		"harga": 46000,
+		"deskripsi": "",
+		"foto": "foto/Lemon Cheese Cake.jpg"
+	},
+	{
+		"nama": "Jasmine Tea Cake",
+		"kategori": "Food",
+		"harga": 44000,
+		"deskripsi": "",
+		"foto": "foto/Jasmine Tea Cake.jpg"
+	},
+	{
+		"nama": "Earl Grey Cake",
+		"kategori": "Food",
+		"harga": 46000,
+		"deskripsi": "",
+		"foto": "foto/Earl Grey Cake.jpg"
+	},
+	{
+		"nama": "Chocolate Cake",
+		"kategori": "Food",
+		"harga": 44000,
+		"deskripsi": "",
+		"foto": "foto/Chocolate Cake.jpg"
+	},
+	{
+		"nama": "CHAGEE Classic Tiramisu",
+		"kategori": "Food",
+		"harga": 59000,
+		"deskripsi": "",
+		"foto": "foto/CHAGEE Classic Tiramisu.jpg"
+	},
+	{
+		"nama": "Peach Oolong Cake",
+		"kategori": "Food",
+		"harga": 46000,
+		"deskripsi": "",
+		"foto": "foto/Peach Oolong Cake.jpg"
+	},
+	{
+		"nama": "Pandan Coco Palm Cake",
+		"kategori": "Food",
+		"harga": 46000,
+		"deskripsi": "",
+		"foto": "foto/Pandan Coco Palm Cake.png"
+	},
+	{
+		"nama": "Osmanthus Choux",
+		"kategori": "Food",
+		"harga": 44000,
+		"deskripsi": "",
+		"foto": "foto/Osmanthus Choux.png"
+	},
+	{
+		"nama": "Jasmine Oolong Cookie",
+		"kategori": "Food",
+		"harga": 32000,
+		"deskripsi": "",
+		"foto": "foto/Jasmine Oolong Cookie.png"
+	},
+	{
+		"nama": "Tea'ramisu Matcha Layered Cake",
+		"kategori": "Food",
+		"harga": 56000,
+		"deskripsi": "",
+		"foto": "foto/Tea'ramisu Matcha Layered Cake.jpg"
+	},
+	{
+		"nama": "Cocoa Da Hong Pao Layered Cake",
+		"kategori": "Food",
+		"harga": 56000,
+		"deskripsi": "",
+		"foto": "foto/Cocoa Da Hong Pao Layered Cake.jpg"
+	},
+	{
+		"nama": "Chocolate Cookie Lapsang Souchong Teaspresso Frappe",
+		"kategori": "Teaspresso • Tea Frappe",
+		"harga": 67000,
+		"deskripsi": "",
+		"foto": "foto/Chocolate Cookie Lapsang Souchong Teaspresso Frappe.jpg"
+	},
+	{
+		"nama": "Caramel Da Hong Pao Teaspresso Frappe",
+		"kategori": "Teaspresso • Tea Frappe",
+		"harga": 67000,
+		"deskripsi": "",
+		"foto": "foto/Caramel Da Hong Pao Teaspresso Frappe.jpg"
+	},
+	{
+		"nama": "Peach Oolong Brewed Tea",
+		"kategori": "Brewed Tea Series",
+		"harga": 38000,
+		"deskripsi": "",
+		"foto": "foto/Peach Oolong Brewed Tea.jpg"
+	},
+	{
+		"nama": "Osmanthus Oolong Brewed Tea",
+		"kategori": "Brewed Tea Series",
+		"harga": 33000,
+		"deskripsi": "",
+		"foto": "foto/Osmanthus Oolong Brewed Tea.jpg"
+	},
+	{
+		"nama": "Glutinous Green Brewed Tea",
+		"kategori": "Brewed Tea Series",
+		"harga": 33000,
+		"deskripsi": "",
+		"foto": "foto/Glutinous Green Brewed Tea.jpg"
+	},
+	{
+		"nama": "Da Hong Pao Brewed Tea",
+		"kategori": "Brewed Tea Series",
+		"harga": 38000,
+		"deskripsi": "",
+		"foto": "foto/Da Hong Pao Brewed Tea.jpg"
+	},
+	{
+		"nama": "Tie Guan Yin Brewed Tea",
+		"kategori": "Brewed Tea Series",
+		"harga": 38000,
+		"deskripsi": "",
+		"foto": "foto/Tie Guan Yin Brewed Tea.jpg"
+	},
+	{
+		"nama": "Da Hong Pao Teaspresso Latte",
+		"kategori": "Teaspresso • Tea Latte",
+		"harga": 52000,
+		"deskripsi": "",
+		"foto": "foto/Da Hong Pao Teaspresso Latte.jpg"
+	},
+	{
+		"nama": "Lapsang Souchong Teaspresso Latte",
+		"kategori": "Teaspresso • Tea Latte",
+		"harga": 52000,
+		"deskripsi": "",
+		"foto": "foto/Lapsang Souchong Teaspresso Latte.jpg"
+	},
+	{
+		"nama": "Da Hong Pao Snow Cap Milk Tea",
+		"kategori": "Snow Cap Milk Tea Series",
+		"harga": 60000,
+		"deskripsi": "",
+		"foto": "foto/Da Hong Pao Snow Cap Milk Tea.jpg"
+	},
+	{
+		"nama": "Osmanthus Oolong Snow Cap Milk Tea",
+		"kategori": "Snow Cap Milk Tea Series",
+		"harga": 60000,
+		"deskripsi": "",
+		"foto": "foto/Osmanthus Oolong Snow Cap Milk Tea.jpg"
+	},
+	{
+		"nama": "CHAGEE Aurora Series Tumbler 550ml",
+		"kategori": "Merchandise",
+		"harga": 359000,
+		"deskripsi": "",
+		"foto": "foto/CHAGEE Aurora Series Tumbler 550ml.jpg"
+	},
+	{
+		"nama": "CHAGEE Aurora Series Tumbler 830ml",
+		"kategori": "Merchandise",
+		"harga": 389000,
+		"deskripsi": "",
+		"foto": "foto/CHAGEE Aurora Series Tumbler 830ml.jpg"
+	},
+	{
+		"nama": "CHAGEE Aurora Series Tumbler 1200ml",
+		"kategori": "Merchandise",
+		"harga": 399000,
+		"deskripsi": "",
+		"foto": "foto/CHAGEE Aurora Series Tumbler 1200ml.jpg"
+	},
+	{
+		"nama": "CHAGEE Eclipse Series Tumbler 540ml",
+		"kategori": "Merchandise",
+		"harga": 359000,
+		"deskripsi": "",
+		"foto": "foto/CHAGEE Eclipse Series Tumbler 540ml.jpg"
+	},
+	{
+		"nama": "CHAGEE Eclipse Series Tumbler 600ml",
+		"kategori": "Merchandise",
+		"harga": 379000,
+		"deskripsi": "",
+		"foto": "foto/CHAGEE Eclipse Series Tumbler 600ml.jpg"
+	},
+	{
+		"nama": "CHAGEE Eclipse Series Tumbler 660ml",
+		"kategori": "Merchandise",
+		"harga": 389000,
+		"deskripsi": "",
+		"foto": "foto/CHAGEE Eclipse Series Tumbler 660ml.jpg"
+	},
+	{
+		"nama": "Pop Up - Blue Corgi Tumbler",
+		"kategori": "Merchandise",
+		"harga": 329000,
+		"deskripsi": "",
+		"foto": "foto/Pop Up - Blue Corgi Tumbler.jpg"
+	},
+	{
+		"nama": "Pop Up - CHAGEE Red Tumbler",
+		"kategori": "Merchandise",
+		"harga": 399000,
+		"deskripsi": "",
+		"foto": "foto/Pop Up - CHAGEE Red Tumbler.jpg"
+	},
+	{
+		"nama": "Pop Up - CHAGEE Constellation Notebook",
+		"kategori": "Merchandise",
+		"harga": 119000,
+		"deskripsi": "",
+		"foto": "foto/Pop Up - CHAGEE Constellation Notebook.jpg"
+	},
+	{
+		"nama": "Pop Up - CHAGEE Constellation Tote Bag",
+		"kategori": "Merchandise",
+		"harga": 250000,
+		"deskripsi": "",
+		"foto": "foto/Pop Up - CHAGEE Constellation Tote Bag.jpg"
+	},
+	{
+		"nama": "Pop Up - CHAGEE Blue Tumbler",
+		"kategori": "Merchandise",
+		"harga": 359000,
+		"deskripsi": "",
+		"foto": "foto/Pop Up - CHAGEE Blue Tumbler.jpg"
+	},
+	{
+		"nama": "Pop Up - CHAGEE Constellation Tumbler",
+		"kategori": "Merchandise",
+		"harga": 369000,
+		"deskripsi": "",
+		"foto": "foto/Pop Up - CHAGEE Constellation Tumbler.jpg"
+	},
+	{
+		"nama": "Yuzu Jasmine Green Milk Tea",
+		"kategori": "Fresh Milk Tea Series",
+		"harga": 43000,
+		"deskripsi": "",
+		"foto": "foto/Yuzu Jasmine Green Milk Tea.png"
+	},
+	{
+		"nama": "Lychee Jasmine Green Fruit Tea",
+		"kategori": "Fruit Tea Series",
+		"harga": 37000,
+		"deskripsi": "",
+		"foto": "foto/Lychee Jasmine Green Fruit Tea.jpg"
+	},
+	{
+		"nama": "Yuzu Jasmine Green Fruit Tea",
+		"kategori": "Fruit Tea Series",
+		"harga": 37000,
+		"deskripsi": "",
+		"foto": "foto/Yuzu Jasmine Green Fruit Tea.jpg"
+	},
+	{
+		"nama": "CHAGEE Constellation Tote Bag",
+		"kategori": "Merchandise",
+		"harga": 250000,
+		"deskripsi": "",
+		"foto": "foto/CHAGEE Constellation Tote Bag.jpg"
+	},
+	{
+		"nama": "CHAGEE Constellation Card Holder",
+		"kategori": "Merchandise",
+		"harga": 109000,
+		"deskripsi": "",
+		"foto": "foto/CHAGEE Constellation Card Holder.jpg"
+	},
+	{
+		"nama": "CHAGEE Constellation Notebook",
+		"kategori": "Merchandise",
+		"harga": 95000,
+		"deskripsi": "",
+		"foto": "foto/CHAGEE Constellation Notebook.jpg"
+	},
+	{
+		"nama": "CHAGEE Blue Tumbler",
+		"kategori": "Merchandise",
+		"harga": 359000,
+		"deskripsi": "",
+		"foto": "foto/CHAGEE Blue Tumbler.jpg"
+	},
+	{
+		"nama": "CHAGEE Fruity Breeze Tumbler",
+		"kategori": "Merchandise",
+		"harga": 450000,
+		"deskripsi": "",
+		"foto": "foto/CHAGEE Fruity Breeze Tumbler.jpg"
+	},
+	{
+		"nama": "CHAGEE Gift Card",
+		"kategori": "Gift Season Deals",
+		"harga": 188000,
+		"deskripsi": "",
+		"foto": "foto/CHAGEE Gift Card.png"
+	},
+	{
+		"nama": "BO•YA Mango Jasmine Green Milk Tea",
+		"kategori": "Fresh Milk Tea Series",
+		"harga": 45000,
+		"deskripsi": "",
+		"foto": "foto/BO YA Mango Jasmine Green Milk Tea.png"
+	},
+	{
+		"nama": "BO•YA Mango Jasmine Green Brewed Tea",
+		"kategori": "Brewed Tea Series",
+		"harga": 35000,
+		"deskripsi": "",
+		"foto": "foto/BO YA Mango Jasmine Green Brewed Tea.png"
+	},
+	{
+		"nama": "9th Anniversary Spinning Magnet",
+		"kategori": "Merchandise",
+		"harga": 112000,
+		"deskripsi": "",
+		"foto": "foto/9th Anniversary Spinning Magnet.png"
+	},
+	{
+		"nama": "9th Anniversary Everyday Carryall",
+		"kategori": "Merchandise",
+		"harga": 182000,
+		"deskripsi": "",
+		"foto": "foto/9th Anniversary Everyday Carryall.jpg"
+	},
+	{
+		"nama": "9th Anniversary Teadore Plush Charm",
+		"kategori": "Merchandise",
+		"harga": 202000,
+		"deskripsi": "",
+		"foto": "foto/9th Anniversary Teadore Plush Charm.png"
+	},
+	{
+		"nama": "9th Anniversary Teadore PVC Keychain",
+		"kategori": "Merchandise",
+		"harga": 132000,
+		"deskripsi": "",
+		"foto": "foto/9th Anniversary Teadore PVC Keychain.png"
+	},
+	{
+		"nama": "9th Anniversary Wrist Cushion",
+		"kategori": "Merchandise",
+		"harga": 152000,
+		"deskripsi": "",
+		"foto": "foto/9th Anniversary Wrist Cushion.jpg"
+	},
+	{
+		"nama": "Pithe Naya Twilly Scarf",
+		"kategori": "Merchandise",
+		"harga": 149000,
+		"deskripsi": "",
+		"foto": "foto/Pithe Naya Twilly Scarf.jpg"
+	},
+	{
+		"nama": "CHAGEE Red Tumbler",
+		"kategori": "Merchandise",
+		"harga": 399000,
+		"deskripsi": "",
+		"foto": "foto/CHAGEE Red Tumbler.jpg"
+	}
+]

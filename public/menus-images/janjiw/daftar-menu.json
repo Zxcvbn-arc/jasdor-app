@@ -1,0 +1,688 @@
+[
+	{
+		"nama": "Jasmine Infused Latte",
+		"kategori": "Blooming Holiday Series",
+		"harga": 28000,
+		"deskripsi": "An aromatic coffee experience with a smooth mix of jasmine-infused milk, coffee, and authentic aren sweetness.",
+		"foto": "foto/Jasmine Infused Latte.webp"
+	},
+	{
+		"nama": "Jasmine Infused Milk Tea",
+		"kategori": "Blooming Holiday Series",
+		"harga": 25000,
+		"deskripsi": "A unique blend of Indonesian tea and jasmine-infused milk sensation, with a touch of authentic aren sweetness and creamy oat notes.",
+		"foto": "foto/Jasmine Infused Milk Tea.webp"
+	},
+	{
+		"nama": "Baby Royale Milo",
+		"kategori": "Kiddos' Pick",
+		"harga": 15000,
+		"deskripsi": "A playful blend of chocolatey richness and malty goodness, creating a deliciously creamy treat for little taste buds",
+		"foto": "foto/Baby Royale Milo.webp"
+	},
+	{
+		"nama": "Baby Classic Chocolate",
+		"kategori": "Kiddos' Pick",
+		"harga": 15000,
+		"deskripsi": "All the chocolatey goodness little ones love, wrapped in a smooth and creamy treat that's simply delightful",
+		"foto": "foto/Baby Classic Chocolate.webp"
+	},
+	{
+		"nama": "Americano",
+		"kategori": "Coffee",
+		"harga": 16000,
+		"deskripsi": "A smooth, no-fuss mix of premium espresso and water",
+		"foto": "foto/Americano.webp"
+	},
+	{
+		"nama": "Signature Kopi Susu",
+		"kategori": "Coffee",
+		"harga": 20000,
+		"deskripsi": "Premium espresso meets fresh milk and irresistible aren sugar.",
+		"foto": "foto/Signature Kopi Susu.webp"
+	},
+	{
+		"nama": "Caramel Macchiato",
+		"kategori": "Coffee",
+		"harga": 30000,
+		"deskripsi": "A perfectly balanced indulgence of premium espresso, fresh milk, rich caramel, and thick macchiato cream.",
+		"foto": "foto/Caramel Macchiato.webp"
+	},
+	{
+		"nama": "Iced Double Shaken Espresso",
+		"kategori": "Coffee",
+		"harga": 29000,
+		"deskripsi": "A refreshing double shot of premium espresso iced shaken with fresh milk, served in a 10oz glass.",
+		"foto": "foto/Iced Double Shaken Espresso.webp"
+	},
+	{
+		"nama": "Latte X",
+		"kategori": "Coffee",
+		"harga": 24000,
+		"deskripsi": "A creamy-smooth latte with a bold coffee edge, the perfect start to your X moment.",
+		"foto": "foto/Latte X.webp"
+	},
+	{
+		"nama": "Mocha",
+		"kategori": "Coffee",
+		"harga": 29000,
+		"deskripsi": "A silky swirl of chocolate, premium espresso, and fresh milk with a comforting aftertaste.",
+		"foto": "foto/Mocha.webp"
+	},
+	{
+		"nama": "Milo Mocha Macchiato",
+		"kategori": "Coffee",
+		"harga": 30000,
+		"deskripsi": "Premium espresso layered with fresh milk and the malty, chocolatey comfort of Milo.",
+		"foto": "foto/Milo Mocha Macchiato.webp"
+	},
+	{
+		"nama": "Latte",
+		"kategori": "Coffee",
+		"harga": 21000,
+		"deskripsi": "A comforting classic of premium espresso wrapped in fresh milk.",
+		"foto": "foto/Latte.webp"
+	},
+	{
+		"nama": "Vanilla Latte",
+		"kategori": "Coffee",
+		"harga": 28000,
+		"deskripsi": "Vanilla-flavored smooth latte.",
+		"foto": "foto/Vanilla Latte.webp"
+	},
+	{
+		"nama": "Hazelnut Latte",
+		"kategori": "Coffee",
+		"harga": 28000,
+		"deskripsi": "Hazelnut-flavored smooth latte.",
+		"foto": "foto/Hazelnut Latte.webp"
+	},
+	{
+		"nama": "Caramel Latte",
+		"kategori": "Coffee",
+		"harga": 28000,
+		"deskripsi": "A smooth latte with just the right touch of caramel comfort.",
+		"foto": "foto/Caramel Latte.webp"
+	},
+	{
+		"nama": "Sahabat Latte",
+		"kategori": "Sahabat Series",
+		"harga": 17000,
+		"deskripsi": "Our signature Sahabat Blend. No caption needed.",
+		"foto": "foto/Sahabat Latte.webp"
+	},
+	{
+		"nama": "Sahabat Vanilla Latte",
+		"kategori": "Sahabat Series",
+		"harga": 18000,
+		"deskripsi": "Our signature Sahabat blend with smooth vanilla flavor for a creamy twist.",
+		"foto": "foto/Sahabat Vanilla Latte.webp"
+	},
+	{
+		"nama": "Sahabat Caramel Latte",
+		"kategori": "Sahabat Series",
+		"harga": 18000,
+		"deskripsi": "Our signature Sahabat Blend with caramel flavor and thick macchiato.",
+		"foto": "foto/Sahabat Caramel Latte.webp"
+	},
+	{
+		"nama": "Sahabat Hazelnut Latte",
+		"kategori": "Sahabat Series",
+		"harga": 18000,
+		"deskripsi": "Our signature Sahabat Blend with a hint of hazelnut flavor.",
+		"foto": "foto/Sahabat Hazelnut Latte.webp"
+	},
+	{
+		"nama": "Mango Americano",
+		"kategori": "Flavored Americano",
+		"harga": 28000,
+		"deskripsi": "A refreshing iced Americano with a twist of mango and a hint of tangy tamarind flavor.",
+		"foto": "foto/Mango Americano.webp"
+	},
+	{
+		"nama": "Mont Blanc",
+		"kategori": "Flavored Americano",
+		"harga": 28000,
+		"deskripsi": "A smooth kick of iced Americano topped with a sweet foam, a hint of orange zest, and warm nutty aroma",
+		"foto": "foto/Mont Blanc.webp"
+	},
+	{
+		"nama": "Pear Shaken Americano",
+		"kategori": "Flavored Americano",
+		"harga": 28000,
+		"deskripsi": "A refreshing pear-flavored premium americano.",
+		"foto": "foto/Pear Shaken Americano.webp"
+	},
+	{
+		"nama": "Black Forest Americano",
+		"kategori": "Flavored Americano",
+		"harga": 28000,
+		"deskripsi": "An iced Americano swirled with buttery sweetness and creamy foam on top.",
+		"foto": "foto/Black Forest Americano.webp"
+	},
+	{
+		"nama": "Berry Brew",
+		"kategori": "Flavored Americano",
+		"harga": 25000,
+		"deskripsi": "A mix of strawberry flavor with a hint of mango and coconut water, finished with a light americano. Smooth and easy to enjoy, with a gentle coffee finish.",
+		"foto": "foto/Berry Brew.png"
+	},
+	{
+		"nama": "Peach Tea With Coco Jelly",
+		"kategori": "Tea-Based",
+		"harga": 26000,
+		"deskripsi": "A refreshing peach-flavored tea and coconut jelly.",
+		"foto": "foto/Peach Tea With Coco Jelly.webp"
+	},
+	{
+		"nama": "Lychee Tea With Coco Jelly",
+		"kategori": "Tea-Based",
+		"harga": 26000,
+		"deskripsi": "A soothing lychee-flavored tea and coconut jelly.",
+		"foto": "foto/Lychee Tea With Coco Jelly.webp"
+	},
+	{
+		"nama": "Earl Grey Tea",
+		"kategori": "Tea-Based",
+		"harga": 20000,
+		"deskripsi": "Classic black Earl Grey tea",
+		"foto": "foto/Earl Grey Tea.webp"
+	},
+	{
+		"nama": "Thai Milk Tea",
+		"kategori": "Tea-Based",
+		"harga": 28000,
+		"deskripsi": "Thai-styled milk tea.",
+		"foto": "foto/Thai Milk Tea.webp"
+	},
+	{
+		"nama": "Lemon Tea With Coco Jelly",
+		"kategori": "Tea-Based",
+		"harga": 26000,
+		"deskripsi": "A zesty lemon-flavored tea with a juicy citrus kick and coconut jelly.",
+		"foto": "foto/Lemon Tea With Coco Jelly.webp"
+	},
+	{
+		"nama": "Earl Grey Milk Tea",
+		"kategori": "Tea-Based",
+		"harga": 28000,
+		"deskripsi": "A creamy twist of black Earl Grey tea with fresh milk and brown sugar.",
+		"foto": "foto/Earl Grey Milk Tea.webp"
+	},
+	{
+		"nama": "Ube Matcha",
+		"kategori": "Non-Coffee",
+		"harga": 27000,
+		"deskripsi": "A playful mix of earthy matcha, creamy ube, and a salty twist that never feels boring.",
+		"foto": "foto/Ube Matcha.webp"
+	},
+	{
+		"nama": "Ube Coconut Cloud",
+		"kategori": "Non-Coffee",
+		"harga": 27000,
+		"deskripsi": "A Creamy ube cloud melts into fresh coconut water, creating a smooth and refreshing contrast in every sip.",
+		"foto": "foto/Ube Coconut Cloud.png"
+	},
+	{
+		"nama": "Matcha Latte",
+		"kategori": "Non-Coffee",
+		"harga": 33000,
+		"deskripsi": "A calming blend of fresh milk and bold matcha, made to refresh your senses.",
+		"foto": "foto/Matcha Latte.webp"
+	},
+	{
+		"nama": "Hazelnut Choco",
+		"kategori": "Non-Coffee",
+		"harga": 28000,
+		"deskripsi": "Velvety chocolate layered with a subtle warmth of hazelnut. Sweet, soft, and satisfying.",
+		"foto": "foto/Hazelnut Choco.webp"
+	},
+	{
+		"nama": "Classic Chocolate",
+		"kategori": "Non-Coffee",
+		"harga": 25000,
+		"deskripsi": "A timeless chocolate experience you’ll keep coming back to.",
+		"foto": "foto/Classic Chocolate.webp"
+	},
+	{
+		"nama": "Royale Milo",
+		"kategori": "Non-Coffee",
+		"harga": 30000,
+		"deskripsi": "A pure guilty pleasure. Creamy Classic Milo loaded with extra Milo on top.",
+		"foto": "foto/Royale Milo.webp"
+	},
+	{
+		"nama": "Milo Macchiato",
+		"kategori": "Non-Coffee",
+		"harga": 30000,
+		"deskripsi": "The Classic Milo layered with irresistible thick macchiato.",
+		"foto": "foto/Milo Macchiato.webp"
+	},
+	{
+		"nama": "Creamy Berry Pop",
+		"kategori": "Non-Coffee",
+		"harga": 25000,
+		"deskripsi": "A creamy strawberry base with a hint of mango, coconut water, oat milk, and fresh milk. Rich, smooth, and gently refreshing.",
+		"foto": "foto/Creamy Berry Pop.png"
+	},
+	{
+		"nama": "Black Pepper Beef - Lite Toast",
+		"kategori": "Lite Toast",
+		"harga": 25000,
+		"deskripsi": "Small-sized toasted bread with beef rashers, scrambled eggs, sautéed onions, black pepper sauce, and parsley sprinkles.",
+		"foto": "foto/Black Pepper Beef - Lite Toast.webp"
+	},
+	{
+		"nama": "Beef Teriyaki - Lite Toast",
+		"kategori": "Lite Toast",
+		"harga": 25000,
+		"deskripsi": "Small-sized toast dengan beef patty juicy, scrambled eggs, sauteed onion, saus teriyaki, dan Japanese Mayonnaise",
+		"foto": "foto/Beef Teriyaki - Lite Toast.webp"
+	},
+	{
+		"nama": "Crispy Spicy Chicken",
+		"kategori": "Jiwa Toast",
+		"harga": 36000,
+		"deskripsi": "Toasted bread loaded with crispy-spicy chicken fillet and Jiwa Toast’s signature sauce.",
+		"foto": "foto/Crispy Spicy Chicken.webp"
+	},
+	{
+		"nama": "Spicy Buldak Chicken",
+		"kategori": "Jiwa Toast",
+		"harga": 35000,
+		"deskripsi": "Crispy and soft toasted bread filled with spicy and savory flavors in every bite. Juicy chicken with spicy buldak sauce, balanced with creamy mayo, fresh lettuce, and coleslaw",
+		"foto": "foto/Spicy Buldak Chicken.webp"
+	},
+	{
+		"nama": "Menchi Beef Katsu Toast",
+		"kategori": "Jiwa Toast",
+		"harga": 37000,
+		"deskripsi": "Toasted bread filled with crispy beef katsu, fresh cabbage, creamy mustard mayo, and a tangy sweet-savory Japanese-style sauce.",
+		"foto": "foto/Menchi Beef Katsu Toast.webp"
+	},
+	{
+		"nama": "Honey Gochujang Chicken",
+		"kategori": "Jiwa Toast",
+		"harga": 30000,
+		"deskripsi": "Crispy and soft toasted bread filled with sweet, savory, and mildly spicy flavors in every bite. Juicy chicken coated in bold honey gochujang sauce, balanced with creamy mayo, fresh lettuce, and coleslaw.",
+		"foto": "foto/Honey Gochujang Chicken.png"
+	},
+	{
+		"nama": "Goma Chicken Toast",
+		"kategori": "Jiwa Toast",
+		"harga": 37000,
+		"deskripsi": "Toasted bread layered with Japanese-inspired fillings of crispy spicy chicken, fresh cabbage, creamy mayonnaise, nutty sesame dressing, and fragrant fried garlic.",
+		"foto": "foto/Goma Chicken Toast.webp"
+	},
+	{
+		"nama": "Egg n Cheese",
+		"kategori": "Jiwa Toast",
+		"harga": 30000,
+		"deskripsi": "Toasted bread with omelette and cheese, served with Jiwa Toast’s signature sauce.",
+		"foto": "foto/Egg n Cheese.webp"
+	},
+	{
+		"nama": "Creamy Egg Truffle",
+		"kategori": "Jiwa Toast",
+		"harga": 36000,
+		"deskripsi": "Toasted bread topped with scrambled eggs, sauteed champignon mushrooms, truffle sauce, cheese sauce, and parsley sprinkles.",
+		"foto": "foto/Creamy Egg Truffle.webp"
+	},
+	{
+		"nama": "Crispy Chicken Mentai",
+		"kategori": "Jiwa Toast",
+		"harga": 36000,
+		"deskripsi": "Toasted bread with crispy chicken, coleslaw, cheese slice, and mentai sauce.",
+		"foto": "foto/Crispy Chicken Mentai.webp"
+	},
+	{
+		"nama": "Cheezy Crispy Chicken Mentai",
+		"kategori": "Jiwa Toast",
+		"harga": 36000,
+		"deskripsi": "Toasted bread with crispy chicken, coleslaw, omelette, mentai sauce, and cheese sauce.",
+		"foto": "foto/Cheezy Crispy Chicken Mentai.webp"
+	},
+	{
+		"nama": "Ultimate Cheesy Beef",
+		"kategori": "Jiwa Toast",
+		"harga": 37000,
+		"deskripsi": "Toasted bread with beef, coleslaw, omelette, cheese, and cheese sauce on top.",
+		"foto": "foto/Ultimate Cheesy Beef.webp"
+	},
+	{
+		"nama": "Smoked Beef n Cheese",
+		"kategori": "Jiwa Toast",
+		"harga": 37000,
+		"deskripsi": "Toasted bread with smoked beef, coleslaw, omelette, cheese, and Jiwa Toast’s signature sauce",
+		"foto": "foto/Smoked Beef n Cheese.webp"
+	},
+	{
+		"nama": "Spicy Bulgogi",
+		"kategori": "Jiwa Toast",
+		"harga": 37000,
+		"deskripsi": "Toasted bread filled with beef, coleslaw, omelette, cheese, and spicy bulgogi sauce",
+		"foto": "foto/Spicy Bulgogi.webp"
+	},
+	{
+		"nama": "Beef Truffle Mayo",
+		"kategori": "Jiwa Toast",
+		"harga": 37000,
+		"deskripsi": "Toasted bread with beef, omelette, cheese, garlic flakes, and truffle mayo",
+		"foto": "foto/Beef Truffle Mayo.webp"
+	},
+	{
+		"nama": "Salted Egg Chicken - Lite Toast",
+		"kategori": "Jiwa Toast",
+		"harga": 26000,
+		"deskripsi": "Small-sized toasted bread with crispy, juicy chicken, layered with creamy salted egg sauce for a rich and savory bite.",
+		"foto": "foto/Salted Egg Chicken - Lite Toast.webp"
+	},
+	{
+		"nama": "Salted Egg Chicken Toast",
+		"kategori": "Jiwa Toast",
+		"harga": 38000,
+		"deskripsi": "Toasted bread with crispy, juicy chicken, layered with creamy salted egg sauce for a rich and savory bite",
+		"foto": "foto/Salted Egg Chicken Toast.webp"
+	},
+	{
+		"nama": "Crunchy Choco",
+		"kategori": "Jiwa Toast",
+		"harga": 37000,
+		"deskripsi": "Toasted bread spread with crunchy chocolate and topped with crispy corn flakes.",
+		"foto": "foto/Crunchy Choco.webp"
+	},
+	{
+		"nama": "Plain Toast With Kaya Spread",
+		"kategori": "Jiwa Toast",
+		"harga": 24000,
+		"deskripsi": "Plain Toast With Kaya Spread",
+		"foto": "foto/Plain Toast With Kaya Spread.webp"
+	},
+	{
+		"nama": "Plain Toast With Nastar Spread",
+		"kategori": "Jiwa Toast",
+		"harga": 26000,
+		"deskripsi": "Plain Toast With Nastar Spread",
+		"foto": "foto/Plain Toast With Nastar Spread.webp"
+	},
+	{
+		"nama": "Plain Toast With Blueberry Spread",
+		"kategori": "Jiwa Toast",
+		"harga": 24000,
+		"deskripsi": "Plain Toast With Blueberry Spread",
+		"foto": "foto/Plain Toast With Blueberry Spread.webp"
+	},
+	{
+		"nama": "Plain Toast With Strawberry Spread",
+		"kategori": "Jiwa Toast",
+		"harga": 24000,
+		"deskripsi": "Plain Toast With Strawberry Spread",
+		"foto": "foto/Plain Toast With Strawberry Spread.webp"
+	},
+	{
+		"nama": "Plain Toast With Choco Crunchy Spread",
+		"kategori": "Jiwa Toast",
+		"harga": 26000,
+		"deskripsi": "Plain Toast With Choco Crunchy Spread",
+		"foto": "foto/Plain Toast With Choco Crunchy Spread.webp"
+	},
+	{
+		"nama": "Plain Toast With Peanut Butter Spread",
+		"kategori": "Jiwa Toast",
+		"harga": 26000,
+		"deskripsi": "Plain Toast With Peanut Butter Spread",
+		"foto": "foto/Plain Toast With Peanut Butter Spread.webp"
+	},
+	{
+		"nama": "French Fries",
+		"kategori": "Bites",
+		"harga": 25000,
+		"deskripsi": "Original french fries.",
+		"foto": "foto/French Fries.webp"
+	},
+	{
+		"nama": "Crispy Chicken Nugget",
+		"kategori": "Bites",
+		"harga": 25000,
+		"deskripsi": "5 pieces of crispy chicken nuggets.",
+		"foto": "foto/Crispy Chicken Nugget.webp"
+	},
+	{
+		"nama": "Walik Tofu Fritters",
+		"kategori": "Bites",
+		"harga": 25000,
+		"deskripsi": "Crispy walik tofu served with sweet & spicy sauce.",
+		"foto": "foto/Walik Tofu Fritters.webp"
+	},
+	{
+		"nama": "Sundanese Cireng",
+		"kategori": "Bites",
+		"harga": 25000,
+		"deskripsi": "Crispy Sundanese-style cireng served with sweet and spicy dipping sauce.",
+		"foto": "foto/Sundanese Cireng.webp"
+	},
+	{
+		"nama": "Fusion Snack Platter - Nugget",
+		"kategori": "Bites",
+		"harga": 50000,
+		"deskripsi": "A fun combination of gochujang-glazed chicken nugget, tahu walik, and sweet potato fries.",
+		"foto": "foto/Fusion Snack Platter - Nugget.webp"
+	},
+	{
+		"nama": "Fusion Snack Platter - Pop",
+		"kategori": "Bites",
+		"harga": 50000,
+		"deskripsi": "A fun combination of gochujang-glazed chicken pop, tahu walik, and sweet potato fries.",
+		"foto": "foto/Fusion Snack Platter - Pop.webp"
+	},
+	{
+		"nama": "Savory Snack Platter",
+		"kategori": "Bites",
+		"harga": 50000,
+		"deskripsi": "A satisfying mix of crispy chicken nuggets, cireng, tahu walik, and French fries. Perfect for sharing and enjoying after iftar.",
+		"foto": "foto/Savory Snack Platter.webp"
+	},
+	{
+		"nama": "Mineral Water",
+		"kategori": "Ready to Drink",
+		"harga": 9000,
+		"deskripsi": "Mineral Water 330 ml",
+		"foto": "foto/Mineral Water.webp"
+	},
+	{
+		"nama": "Hazelnut Choco 1L",
+		"kategori": "Bottled",
+		"harga": 100000,
+		"deskripsi": "Hazelnut Choco 1L",
+		"foto": "foto/Hazelnut Choco 1L.webp"
+	},
+	{
+		"nama": "Classic Chocolate 1L",
+		"kategori": "Bottled",
+		"harga": 100000,
+		"deskripsi": "Classic Chocolate 1L",
+		"foto": "foto/Classic Chocolate 1L.webp"
+	},
+	{
+		"nama": "Mango Americano 1L",
+		"kategori": "Bottled",
+		"harga": 98000,
+		"deskripsi": "Mango Americano 1L",
+		"foto": "foto/Mango Americano 1L.webp"
+	},
+	{
+		"nama": "Sahabat Caramel Latte 1L",
+		"kategori": "Bottled",
+		"harga": 100000,
+		"deskripsi": "Sahabat Caramel Latte 1L",
+		"foto": "foto/Sahabat Caramel Latte 1L.webp"
+	},
+	{
+		"nama": "Sahabat Hazelnut Latte 1L",
+		"kategori": "Bottled",
+		"harga": 90000,
+		"deskripsi": "Sahabat Hazelnut Latte 1L",
+		"foto": "foto/Sahabat Hazelnut Latte 1L.webp"
+	},
+	{
+		"nama": "Americano 1L",
+		"kategori": "Bottled",
+		"harga": 75000,
+		"deskripsi": "Americano 1L",
+		"foto": "foto/Americano 1L.webp"
+	},
+	{
+		"nama": "Latte 1L",
+		"kategori": "Bottled",
+		"harga": 90000,
+		"deskripsi": "Latte 1L",
+		"foto": "foto/Latte 1L.webp"
+	},
+	{
+		"nama": "Sahabat Latte 1L",
+		"kategori": "Bottled",
+		"harga": 85000,
+		"deskripsi": "Sahabat Latte 1L",
+		"foto": "foto/Sahabat Latte 1L.webp"
+	},
+	{
+		"nama": "Vanilla Latte 1L",
+		"kategori": "Bottled",
+		"harga": 100000,
+		"deskripsi": "Vanilla Latte 1L",
+		"foto": "foto/Vanilla Latte 1L.webp"
+	},
+	{
+		"nama": "Signature Kopi Susu 1L",
+		"kategori": "Bottled",
+		"harga": 100000,
+		"deskripsi": "Signature Kopi Susu 1L",
+		"foto": "foto/Signature Kopi Susu 1L.webp"
+	},
+	{
+		"nama": "Hazelnut Latte 1L",
+		"kategori": "Bottled",
+		"harga": 100000,
+		"deskripsi": "Hazelnut Latte 1L",
+		"foto": "foto/Hazelnut Latte 1L.webp"
+	},
+	{
+		"nama": "Caramel Latte 1L",
+		"kategori": "Bottled",
+		"harga": 100000,
+		"deskripsi": "Caramel Latte 1L",
+		"foto": "foto/Caramel Latte 1L.webp"
+	},
+	{
+		"nama": "Egg Salad Salt Bread",
+		"kategori": "Pastry",
+		"harga": 25000,
+		"deskripsi": "Soft and savory salt bread filled with a creamy, flavorful egg salad. The perfect balance of texture and taste.",
+		"foto": "foto/Egg Salad Salt Bread.webp"
+	},
+	{
+		"nama": "Mentaiko Salt Bread",
+		"kategori": "Pastry",
+		"harga": 25000,
+		"deskripsi": "Lightly toasted salt bread with a rich Mentaiko spread, delivering a punch of umami in every bite.",
+		"foto": "foto/Mentaiko Salt Bread.webp"
+	},
+	{
+		"nama": "Pistachio Kunafa Charcoal Salt Bread",
+		"kategori": "Pastry",
+		"harga": 28000,
+		"deskripsi": "Charcoal salt bread paired with sweet, nutty Pistachio Kunafa filling, offering a unique twist on a classic dessert flavor",
+		"foto": "foto/Pistachio Kunafa Charcoal Salt Bread.webp"
+	},
+	{
+		"nama": "Salted Egg Charcoal Salt Bread",
+		"kategori": "Pastry",
+		"harga": 25000,
+		"deskripsi": "A mix of savory and sweet flavors in every bite of this charcoal salt",
+		"foto": "foto/Salted Egg Charcoal Salt Bread.webp"
+	},
+	{
+		"nama": "Matcha Charcoal Salt Bread",
+		"kategori": "Pastry",
+		"harga": 25000,
+		"deskripsi": "Charcoal salt bread filled with a thick matcha lava",
+		"foto": "foto/Matcha Charcoal Salt Bread.webp"
+	},
+	{
+		"nama": "Original Salt Bread",
+		"kategori": "Pastry",
+		"harga": 18000,
+		"deskripsi": "Buttery-salty comfort in every bite",
+		"foto": "foto/Original Salt Bread.png"
+	},
+	{
+		"nama": "Garlic Salt Bread",
+		"kategori": "Pastry",
+		"harga": 22000,
+		"deskripsi": "Savory, garlicky, and perfectly toasted",
+		"foto": "foto/Garlic Salt Bread.png"
+	},
+	{
+		"nama": "Butter Croissant",
+		"kategori": "Pastry",
+		"harga": 25000,
+		"deskripsi": "All-butter, flaky and timeless",
+		"foto": "foto/Butter Croissant.png"
+	},
+	{
+		"nama": "Banana Bread",
+		"kategori": "Pastry",
+		"harga": 26000,
+		"deskripsi": "Soft, moist, and loaded with banana flavor",
+		"foto": "foto/Banana Bread.png"
+	},
+	{
+		"nama": "Almond Croissant",
+		"kategori": "Pastry",
+		"harga": 36000,
+		"deskripsi": "Flaky on the outside, nutty in the middle",
+		"foto": "foto/Almond Croissant.png"
+	},
+	{
+		"nama": "Sticker Pack BT Society Series",
+		"kategori": "Merchandise",
+		"harga": 10000,
+		"deskripsi": "Sticker Pack BT Society Series",
+		"foto": "foto/Sticker Pack BT Society Series.webp"
+	},
+	{
+		"nama": "Sticker Pack BT Playhouse Series",
+		"kategori": "Merchandise",
+		"harga": 10000,
+		"deskripsi": "Sticker Pack BT Playhouse Series",
+		"foto": "foto/Sticker Pack BT Playhouse Series.webp"
+	},
+	{
+		"nama": "Sticker Pack Good Vibes Clash Series",
+		"kategori": "Merchandise",
+		"harga": 10000,
+		"deskripsi": "Sticker Pack Good Vibes Clash Series",
+		"foto": "foto/Sticker Pack Good Vibes Clash Series.jpg"
+	},
+	{
+		"nama": "Sticker Pack Tribe Series",
+		"kategori": "Merchandise",
+		"harga": 10000,
+		"deskripsi": "Sticker Pack Tribe Series",
+		"foto": "foto/Sticker Pack Tribe Series.jpg"
+	},
+	{
+		"nama": "Sticker Pack Charcoal Pastry Series",
+		"kategori": "Merchandise",
+		"harga": 10000,
+		"deskripsi": "Sticker Pack Charcoal Pastry Series",
+		"foto": "foto/Sticker Pack Charcoal Pastry Series.jpg"
+	},
+	{
+		"nama": "Sticker Pack Good Vibes Market Series",
+		"kategori": "Merchandise",
+		"harga": 10000,
+		"deskripsi": "Sticker Pack Good Vibes Market Series",
+		"foto": "foto/Sticker Pack Good Vibes Market Series.jpg"
+	}
+]
