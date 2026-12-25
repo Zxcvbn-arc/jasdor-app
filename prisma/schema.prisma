@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -42,8 +42,8 @@ model Admin {
   name         String         @db.VarChar(120)
   passwordHash String         @map("password_hash") @db.VarChar(255)
   isActive     Boolean        @default(true) @map("is_active")
-  createdAt    DateTime       @default(now()) @map("created_at") @db.DateTime(3)
-  updatedAt    DateTime       @updatedAt @map("updated_at") @db.DateTime(3)
+  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamp(3)
+  updatedAt    DateTime       @updatedAt @map("updated_at") @db.Timestamp(3)
 
   sessions     AdminSession[]
   settings     Setting[]
@@ -60,9 +60,9 @@ model AdminSession {
   csrfSecret String    @map("csrf_secret") @db.Char(64)
   ipAddress  String?   @map("ip_address") @db.VarChar(45)
   userAgent  String?   @map("user_agent") @db.VarChar(255)
-  expiresAt  DateTime  @map("expires_at") @db.DateTime(3)
-  revokedAt  DateTime? @map("revoked_at") @db.DateTime(3)
-  createdAt  DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+  expiresAt  DateTime  @map("expires_at") @db.Timestamp(3)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamp(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamp(3)
 
   admin      Admin     @relation(fields: [adminId], references: [id], onDelete: Cascade)
 
@@ -74,8 +74,8 @@ model Customer {
   id        BigInt   @id @default(autoincrement())
   name      String   @db.VarChar(120)
   whatsapp  String   @unique @db.VarChar(24)
-  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
-  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(3)
 
   orders    Order[]
   reviews   Review[]
@@ -87,7 +87,7 @@ model Setting {
   settingKey   String   @id @map("setting_key") @db.VarChar(64)
   settingValue String   @map("setting_value") @db.VarChar(255)
   updatedBy    BigInt?  @map("updated_by")
-  updatedAt    DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamp(3)
 
   admin        Admin?   @relation(fields: [updatedBy], references: [id], onDelete: SetNull)
 
@@ -106,7 +106,7 @@ model Order {
   outletId           String               @map("outlet_id") @db.VarChar(64)
   outletName         String               @map("outlet_name") @db.VarChar(191)
   status             OrderStatus          @default(MENUNGGU_PEMBAYARAN)
-  markupPercent      Int                  @map("markup_percent") @db.UnsignedInt
+  markupPercent      Int                  @map("markup_percent") @db.Integer
   totalCostIdr       BigInt               @map("total_cost_idr")
   totalSellIdr       BigInt               @map("total_sell_idr")
   actualCostIdr      BigInt?              @map("actual_cost_idr")
@@ -116,11 +116,11 @@ model Order {
   kopsuReceiptJson   Json?                @map("kopsu_receipt_json")
   kopsuErrorCode     String?              @map("kopsu_error_code") @db.VarChar(64)
   kopsuErrorMessage  String?              @map("kopsu_error_message") @db.VarChar(255)
-  kopsuBillExpiresAt DateTime?            @map("kopsu_bill_expires_at") @db.DateTime(3)
+  kopsuBillExpiresAt DateTime?            @map("kopsu_bill_expires_at") @db.Timestamp(3)
   outletAck          Boolean              @default(false) @map("outlet_ack")
-  expiresAt          DateTime             @map("expires_at") @db.DateTime(3)
-  createdAt          DateTime             @default(now()) @map("created_at") @db.DateTime(3)
-  updatedAt          DateTime             @updatedAt @map("updated_at") @db.DateTime(3)
+  expiresAt          DateTime             @map("expires_at") @db.Timestamp(3)
+  createdAt          DateTime             @default(now()) @map("created_at") @db.Timestamp(3)
+  updatedAt          DateTime             @updatedAt @map("updated_at") @db.Timestamp(3)
 
   customer           Customer             @relation(fields: [customerId], references: [id], onDelete: Restrict)
   items              OrderItem[]
@@ -142,7 +142,7 @@ model OrderItem {
   productName String  @map("product_name") @db.VarChar(191)
   optionsJson Json    @map("options_json")
   note        String? @db.VarChar(255)
-  qty         Int     @db.UnsignedInt
+  qty         Int     @db.Integer
   unitCostIdr BigInt  @map("unit_cost_idr")
   unitSellIdr BigInt  @map("unit_sell_idr")
 
@@ -165,10 +165,10 @@ model Payment {
   gatewayFeeIsEstimate  Boolean        @default(true) @map("gateway_fee_is_estimate")
   paymentType           String?        @map("payment_type") @db.VarChar(64)
   status                String         @default("pending") @db.VarChar(32)
-  paidAt                DateTime?      @map("paid_at") @db.DateTime(3)
-  expiresAt             DateTime       @map("expires_at") @db.DateTime(3)
-  createdAt             DateTime       @default(now()) @map("created_at") @db.DateTime(3)
-  updatedAt             DateTime       @updatedAt @map("updated_at") @db.DateTime(3)
+  paidAt                DateTime?      @map("paid_at") @db.Timestamp(3)
+  expiresAt             DateTime       @map("expires_at") @db.Timestamp(3)
+  createdAt             DateTime       @default(now()) @map("created_at") @db.Timestamp(3)
+  updatedAt             DateTime       @updatedAt @map("updated_at") @db.Timestamp(3)
 
   order                 Order          @relation(fields: [orderId], references: [id], onDelete: Restrict)
   events                PaymentEvent[]
@@ -186,7 +186,7 @@ model PaymentEvent {
   fraudStatus       String?  @map("fraud_status") @db.VarChar(32)
   payloadJson       Json     @map("payload_json")
   processed         Boolean  @default(false)
-  createdAt         DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamp(3)
 
   payment           Payment? @relation(fields: [paymentId], references: [id], onDelete: SetNull)
 
@@ -202,7 +202,7 @@ model OrderStatusHistory {
   actorType  ActorType @map("actor_type")
   actorId    String?   @map("actor_id") @db.VarChar(64)
   note       String?   @db.VarChar(255)
-  createdAt  DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamp(3)
 
   order      Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
 
@@ -218,9 +218,9 @@ model Refund {
   status         RefundStatus @default(MENUNGGU)
   proofUrlOrNote String?      @map("proof_url_or_note") @db.Text
   processedBy    BigInt?      @map("processed_by")
-  processedAt    DateTime?    @map("processed_at") @db.DateTime(3)
-  createdAt      DateTime     @default(now()) @map("created_at") @db.DateTime(3)
-  updatedAt      DateTime     @updatedAt @map("updated_at") @db.DateTime(3)
+  processedAt    DateTime?    @map("processed_at") @db.Timestamp(3)
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamp(3)
+  updatedAt      DateTime     @updatedAt @map("updated_at") @db.Timestamp(3)
 
   order          Order        @relation(fields: [orderId], references: [id], onDelete: Restrict)
   admin          Admin?       @relation(fields: [processedBy], references: [id], onDelete: SetNull)
@@ -233,11 +233,11 @@ model Review {
   id         BigInt   @id @default(autoincrement())
   orderId    BigInt   @unique @map("order_id")
   customerId BigInt   @map("customer_id")
-  rating     Int      @db.UnsignedTinyInt
+  rating     Int      @db.SmallInt
   comment    String?  @db.Text
   isVisible  Boolean  @default(true) @map("is_visible")
-  createdAt  DateTime @default(now()) @map("created_at") @db.DateTime(3)
-  updatedAt  DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamp(3)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamp(3)
 
   order      Order    @relation(fields: [orderId], references: [id], onDelete: Restrict)
   customer   Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
@@ -254,7 +254,7 @@ model AuditLog {
   targetId   String?  @map("target_id") @db.VarChar(64)
   metaJson   Json?    @map("meta_json")
   ipAddress  String?  @map("ip_address") @db.VarChar(45)
-  createdAt  DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamp(3)
 
   admin      Admin?   @relation(fields: [adminId], references: [id], onDelete: SetNull)
 

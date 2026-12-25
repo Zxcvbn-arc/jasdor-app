@@ -81,6 +81,7 @@ function extractQuoteTotal(quoteData: unknown): bigint | null {
 }
 
 export async function POST(request: Request) {
+  console.log("[checkout] POST request received");
   let body: Record<string, unknown>;
   try {
     body = await request.json();
