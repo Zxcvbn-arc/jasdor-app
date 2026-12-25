@@ -152,6 +152,9 @@ export default function CartPage() {
                         <MapPin size={14} className="shrink-0 text-[#08775c]" />
                         <span className="truncate">{selectedOutlet.name}</span>
                       </div>
+                      <span className="block whitespace-normal text-[10px] leading-relaxed text-[#53756c]">
+                        {selectedOutlet.address}
+                      </span>
                     </div>
                     <Link
                       href="/outlet"

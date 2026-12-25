@@ -352,6 +352,7 @@ export default function HomePage() {
             >
               {BRAND_LOGOS[brand.id] ? (
                 <Image
+                  loading="eager"
                   src={BRAND_LOGOS[brand.id]}
                   alt={`Logo ${brand.name}`}
                   width={74}

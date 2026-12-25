@@ -198,6 +198,9 @@ export default function KirimPage() {
                   OUTLET
                 </span>
                 <span className="font-bold text-[#0f3b30]">{selectedOutlet?.name ?? "-"}</span>
+                <span className="block whitespace-normal text-[10px] leading-relaxed text-[#53756c]">
+                  {selectedOutlet?.address ?? "-"}
+                </span>
               </div>
               <div>
                 <span className="mb-0.5 block text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#065844]">

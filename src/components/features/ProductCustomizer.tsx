@@ -101,9 +101,9 @@ export function ProductCustomizer({
   };
 
   const content = (
-    <div className="flex min-h-[90vh] w-full  flex-col overflow-hidden rounded-[24px] bg-[#f2fcf8] shadow-2xl lg:grid lg:max-w-[920px] lg:grid-cols-[340px_1fr]">
+    <div className="flex h-[98vh] w-full  flex-col overflow-hidden rounded-[24px] bg-[#f2fcf8] shadow-2xl lg:grid lg:grid-cols-[340px_1fr]">
       {/* Left Hero */}
-      <div className="flex flex-col justify-between  p-5">
+      <div className="flex flex-col justify-between p-5">
         <div className="flex items-center justify-between">
           <button
             type="button"
