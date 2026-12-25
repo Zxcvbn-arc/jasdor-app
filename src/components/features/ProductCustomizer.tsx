@@ -96,7 +96,7 @@ export function ProductCustomizer({
   };
 
   const content = (
-    <div className="flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-[24px] bg-[#f2fcf8] shadow-2xl lg:grid lg:max-w-[920px] lg:grid-cols-[340px_1fr]">
+    <div className="flex min-h-[90vh] w-full  flex-col overflow-hidden rounded-[24px] bg-[#f2fcf8] shadow-2xl lg:grid lg:max-w-[920px] lg:grid-cols-[340px_1fr]">
       {/* Left Hero */}
       <div className="flex flex-col justify-between bg-[#dbefe8] p-5">
         <div className="flex items-center justify-between">
@@ -112,7 +112,7 @@ export function ProductCustomizer({
             {mode === "page" ? "UBAH PESANAN" : "TAMBAH KE KERANJANG"}
           </span>
         </div>
-        <div className="my-5 grid h-48 place-items-center overflow-hidden rounded-[18px] bg-white shadow-sm">
+        <div className="my-5 grid h-60 place-items-center overflow-hidden rounded-[18px] bg-white shadow-sm">
           <MenuImage
             brandId={item.brandId}
             name={item.name}
@@ -247,7 +247,7 @@ export function ProductCustomizer({
           </div>
         </div>
 
-        <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#dbefe8] pt-4">
+        <div className="flex bottom-0 mt-auto items-center justify-between gap-3 border-t border-[#dbefe8] pt-4">
           <QuantityStepper
             quantity={quantity}
             onIncrement={() => setQuantity((q) => q + 1)}

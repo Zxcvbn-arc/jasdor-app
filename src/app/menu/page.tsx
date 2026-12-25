@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Search, ShoppingBag, X } from "lucide-react";
+import { CreditCardCheckIcon, CreditCardMinus, Search, ShoppingBag, X } from "lucide-react";
 import { toast } from "sonner";
 import { StoreShell } from "@/components/layout/StoreShell";
 import { Headbar } from "@/components/layout/Headbar";
@@ -284,8 +284,8 @@ export default function MenuPage() {
             href="/cart"
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#08775c] px-4 py-[11px] text-[14px] font-extrabold text-white no-underline shadow-[0_2px_10px_rgba(15,59,48,0.08)] transition hover:bg-[#07664f] active:scale-[0.97]"
           >
-            <ShoppingBag size={16} />
-            Keranjang
+            Lanjut Pembayaran
+            <CreditCardCheckIcon size={16} />
           </Link>
         </div>
       )}
