@@ -189,16 +189,196 @@ export async function createMidtransSnapTransaction(params: {
   return { token: data.token, redirectUrl: data.redirect_url };
 }
 
+export interface MidtransRefundEntry {
+  refund_chargeback_id?: number | string;
+  refund_amount?: string;
+  reason?: string;
+  refund_key?: string;
+  created_at?: string;
+  bank_confirmed_at?: string;
+  refund_method?: string;
+  [key: string]: unknown;
+}
+
 export interface MidtransStatusResponse {
   order_id: string;
   transaction_id?: string;
   transaction_status: string;
   fraud_status?: string;
   status_code: string;
+  status_message?: string;
   gross_amount: string;
   payment_type?: string;
+  acquirer?: string;
   settlement_time?: string;
+  refund_amount?: string;
+  refunds?: MidtransRefundEntry[];
   [key: string]: unknown;
+}
+
+export type MidtransRefundOutcome =
+  | "accepted"
+  | "rejected"
+  | "duplicate"
+  | "invalid_state"
+  | "invalid_amount"
+  | "unknown"
+  | "failed";
+
+export interface MidtransRefundResult {
+  ok: boolean;
+  outcome: MidtransRefundOutcome;
+  httpStatus: number;
+  statusCode: string;
+  statusMessage: string;
+  transactionStatus?: string;
+  refundChargebackId?: string | null;
+  refundKey?: string | null;
+  bankConfirmedAt?: string | null;
+  raw?: Record<string, unknown> | null;
+}
+
+/**
+ * Computes a deterministic webhook deduplication hash that differentiates
+ * refund notifications before and after `bank_confirmed_at` is populated.
+ */
+export function computeMidtransEventHash(status: MidtransStatusResponse): string {
+  const normalizedRefunds = Array.isArray(status.refunds)
+    ? status.refunds
+        .map((r) => ({
+          refund_key: r.refund_key ?? "",
+          refund_chargeback_id: r.refund_chargeback_id != null ? String(r.refund_chargeback_id) : "",
+          refund_amount: r.refund_amount ?? "",
+          bank_confirmed_at: r.bank_confirmed_at ?? "",
+        }))
+        .sort((a, b) =>
+          `${a.refund_key}|${a.refund_chargeback_id}|${a.bank_confirmed_at}`.localeCompare(
+            `${b.refund_key}|${b.refund_chargeback_id}|${b.bank_confirmed_at}`
+          )
+        )
+    : [];
+
+  return createHash("sha256")
+    .update(
+      JSON.stringify({
+        order_id: status.order_id,
+        transaction_id: status.transaction_id ?? "",
+        transaction_status: status.transaction_status,
+        fraud_status: status.fraud_status ?? "",
+        gross_amount: status.gross_amount,
+        status_code: status.status_code,
+        refund_amount: status.refund_amount ?? "",
+        refunds: normalizedRefunds,
+      })
+    )
+    .digest("hex");
+}
+
+/**
+ * Parses Midtrans timestamp strings ("YYYY-MM-DD HH:MM:SS") interpreted as WIB (+07:00)
+ * or ISO-8601 strings into a UTC Date.
+ */
+export function parseMidtransTimestamp(raw: unknown): Date | null {
+  if (typeof raw !== "string") return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(trimmed)) {
+    const parsed = new Date(`${trimmed.replace(" ", "T")}+07:00`);
+    return Number.isNaN(parsed.getTime()) ? null : parsed;
+  }
+  const parsed = new Date(trimmed);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+/**
+ * Classifies Midtrans refund response based on body `status_code` (not just HTTP status).
+ */
+export function classifyMidtransRefundStatusCode(
+  bodyStatusCode: string,
+  httpStatus: number
+): MidtransRefundOutcome {
+  if (httpStatus === 0 || httpStatus >= 500) return "unknown";
+  if (bodyStatusCode === "200") return "accepted";
+  if (bodyStatusCode === "202") return "rejected";
+  if (bodyStatusCode === "406") return "duplicate";
+  if (bodyStatusCode === "412") return "invalid_state";
+  if (bodyStatusCode === "414") return "invalid_amount";
+  if (!bodyStatusCode && httpStatus >= 200 && httpStatus < 300) return "accepted";
+  return "failed";
+}
+
+export async function requestMidtransRefund(params: {
+  transactionOrOrderId: string;
+  channel: "MIDTRANS_DIRECT" | "MIDTRANS_STANDARD";
+  refundKey: string;
+  amountIdr: bigint;
+  reason: string;
+}): Promise<MidtransRefundResult> {
+  const cfg = getMidtransConfig();
+  const path =
+    params.channel === "MIDTRANS_DIRECT"
+      ? `/v2/${encodeURIComponent(params.transactionOrOrderId)}/refund/online/direct`
+      : `/v2/${encodeURIComponent(params.transactionOrOrderId)}/refund`;
+
+  let res: Response;
+  try {
+    res = await fetch(`${cfg.apiBaseUrl}${path}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Authorization: basicAuthHeader(cfg.serverKey),
+      },
+      body: JSON.stringify({
+        refund_key: params.refundKey,
+        amount: Number(params.amountIdr),
+        reason: params.reason.slice(0, 200),
+      }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(20000),
+    });
+  } catch (err) {
+    return {
+      ok: false,
+      outcome: "unknown",
+      httpStatus: 0,
+      statusCode: "0",
+      statusMessage: err instanceof Error ? err.message.slice(0, 255) : "Koneksi/timeout ke Midtrans.",
+    };
+  }
+
+  const data = (await res.json().catch(() => null)) as Record<string, unknown> | null;
+  const bodyStatusCode =
+    typeof data?.status_code === "string"
+      ? data.status_code.trim()
+      : typeof data?.status_code === "number"
+        ? String(data.status_code)
+        : "";
+  const statusMessage =
+    typeof data?.status_message === "string"
+      ? data.status_message.slice(0, 255)
+      : `HTTP ${res.status}`;
+  const outcome = classifyMidtransRefundStatusCode(bodyStatusCode, res.status);
+  const transactionStatus =
+    typeof data?.transaction_status === "string" ? data.transaction_status : undefined;
+  const refundChargebackId =
+    data?.refund_chargeback_id != null ? String(data.refund_chargeback_id) : null;
+  const refundKey = typeof data?.refund_key === "string" ? data.refund_key : null;
+  const bankConfirmedAt =
+    typeof data?.bank_confirmed_at === "string" ? data.bank_confirmed_at : null;
+
+  return {
+    ok: outcome === "accepted",
+    outcome,
+    httpStatus: res.status,
+    statusCode: bodyStatusCode || String(res.status),
+    statusMessage,
+    transactionStatus,
+    refundChargebackId,
+    refundKey,
+    bankConfirmedAt,
+    raw: data,
+  };
 }
 
 export async function getMidtransTransactionStatus(

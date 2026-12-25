@@ -65,7 +65,47 @@ interface AdminOrderDetail {
   customer: { name: string; whatsapp: string };
   items: Array<{ id: string; productName: string; qty: number; unitCostIdr: number; unitSellIdr: number; note: string | null }>;
   history: Array<{ id: string; fromStatus: string | null; toStatus: string; actorType: string; note: string | null; createdAt: string }>;
-  refund: { status: string; amountIdr: number; reason: string; proofUrlOrNote: string | null } | null;
+  payment?: {
+    midtransOrderId: string;
+    midtransTransactionId: string | null;
+    status: string;
+    paymentType: string | null;
+    acquirer: string | null;
+    settlementTime: string | null;
+    amountIdr: number;
+    paidAt: string | null;
+  } | null;
+  refundEligibility?: {
+    allowed: boolean;
+    canUseApi: boolean;
+    channel: "MIDTRANS_DIRECT" | "MIDTRANS_STANDARD" | "MANUAL";
+    blockedReason: string | null;
+    requiresPaidKopsuConfirm: boolean;
+    requiresKopsuCancelFirst: boolean;
+    windowDays: number | null;
+    windowRemainingDays: number | null;
+    windowLabel: string;
+    isWindowExpired: boolean;
+    isShopeePayMaintenance: boolean;
+    warnings: string[];
+  };
+  refund: {
+    status: string;
+    channel?: string | null;
+    refundKey?: string | null;
+    amountIdr: number;
+    reason: string;
+    midtransStatusCode?: string | null;
+    midtransMessage?: string | null;
+    chargebackId?: string | null;
+    attempts?: number;
+    firstAttemptAt?: string | null;
+    bankConfirmedAt?: string | null;
+    manualReference?: string | null;
+    needsReview?: boolean;
+    proofUrlOrNote: string | null;
+    processedAt?: string | null;
+  } | null;
 }
 
 interface CustomerRow {
@@ -109,6 +149,117 @@ function readCsrfCookie(): string {
   return m ? decodeURIComponent(m[1]) : "";
 }
 
+function formatOrderActionNotice(
+  orderCode: string,
+  action: string,
+  data: Record<string, unknown>
+): { text: string; tone: "success" | "warning" } {
+  const result =
+    data.result && typeof data.result === "object"
+      ? (data.result as Record<string, unknown>)
+      : null;
+
+  if (action === "sync_kopsu") {
+    const status = typeof result?.status === "string" ? result.status : "tidak diketahui";
+    if (status === "unchanged") {
+      return {
+        text: `Sinkron Kopsu ${orderCode}: status tidak berubah.`,
+        tone: "warning",
+      };
+    }
+    return {
+      text: `Sinkron Kopsu ${orderCode}: status order sekarang ${status}.`,
+      tone: "success",
+    };
+  }
+
+  if (action === "resend_kopsu") {
+    const claimed = result?.claimed === true;
+    const status = typeof result?.status === "string" ? result.status : "tidak diketahui";
+    const note = typeof result?.note === "string" ? result.note : "";
+    const kopsuOrderId = typeof result?.kopsuOrderId === "string" ? result.kopsuOrderId : "";
+    if (!claimed) {
+      return {
+        text: `Order ${orderCode} tidak dikirim ulang ke Kopsu: ${note || "order sudah diklaim."}`,
+        tone: "warning",
+      };
+    }
+    if (note === "in_doubt") {
+      return {
+        text: `Pengiriman ulang ${orderCode} ke Kopsu belum pasti (in_doubt). Sinkronkan beberapa saat lagi.`,
+        tone: "warning",
+      };
+    }
+    return {
+      text: `Order ${orderCode} dikirim ke Kopsu (status: ${status}${kopsuOrderId ? `, ID: ${kopsuOrderId}` : ""}).`,
+      tone: "success",
+    };
+  }
+
+  if (action === "mark_ready") {
+    return { text: `Order ${orderCode} ditandai Siap Diambil (SIAP_DIAMBIL).`, tone: "success" };
+  }
+  if (action === "mark_done") {
+    return { text: `Order ${orderCode} ditandai Selesai (SELESAI).`, tone: "success" };
+  }
+  if (action === "cancel_unpaid") {
+    return { text: `Order ${orderCode} dibatalkan (DIBATALKAN).`, tone: "success" };
+  }
+  if (action === "mark_need_refund") {
+    return {
+      text: `Order ${orderCode} dipindahkan ke antrean Perlu Refund (PERLU_REFUND).`,
+      tone: "success",
+    };
+  }
+
+  if (action === "refund_check") {
+    const midtransStatus =
+      typeof data.midtransStatus === "string" ? data.midtransStatus : "tidak diketahui";
+    const refundStatus = typeof data.status === "string" ? data.status : "-";
+    const orderStatus = typeof data.orderStatus === "string" ? data.orderStatus : "-";
+    const confirmed = Boolean(data.bankConfirmedAt);
+    return {
+      text: `Cek refund ${orderCode}: Midtrans "${midtransStatus}", status refund ${refundStatus}${confirmed ? " (terkonfirmasi bank)" : ""}, status order ${orderStatus}.`,
+      tone: refundStatus === "TIDAK_PASTI" || refundStatus === "GAGAL" ? "warning" : "success",
+    };
+  }
+
+  if (action === "refund") {
+    const refundStatus = typeof data.refundStatus === "string" ? data.refundStatus : "-";
+    const orderStatus = typeof data.orderStatus === "string" ? data.orderStatus : "-";
+    const statusCode = typeof data.statusCode === "string" ? data.statusCode : "";
+    const msg = typeof data.message === "string" ? data.message : "";
+    if (data.alreadyRefunded === true) {
+      return {
+        text: `Order ${orderCode} sudah di-refund sebelumnya di Midtrans (status order: ${orderStatus}).`,
+        tone: "warning",
+      };
+    }
+    if (data.ok === true) {
+      return {
+        text: `Refund Midtrans ${orderCode} diterima${statusCode ? ` (${statusCode})` : ""} — refund ${refundStatus}, order ${orderStatus}.`,
+        tone: "success",
+      };
+    }
+    return {
+      text: `Refund Midtrans ${orderCode} belum berhasil${statusCode ? ` (${statusCode})` : ""}: ${msg || "periksa status."} (status refund: ${refundStatus}).`,
+      tone: "warning",
+    };
+  }
+
+  if (action === "refund_manual" || action === "complete_refund") {
+    return {
+      text: `Refund manual ${orderCode} berhasil dicatat dan order ditandai Direfund (DIREFUND).`,
+      tone: "success",
+    };
+  }
+
+  if (typeof data.message === "string" && data.message.trim()) {
+    return { text: `${orderCode}: ${data.message.trim()}`, tone: "success" };
+  }
+  return { text: `Aksi "${action}" untuk order ${orderCode} selesai.`, tone: "success" };
+}
+
 export function AdminDashboard({ adminName, adminEmail }: { adminName: string; adminEmail: string }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("ringkasan");
@@ -116,11 +267,17 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
   const [statusFilter, setStatusFilter] = useState("");
   const [query, setQuery] = useState("");
   const [notice, setNotice] = useState("");
+  const [noticeTone, setNoticeTone] = useState<"success" | "warning" | "error">("success");
 
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
   const [orders, setOrders] = useState<AdminOrderRow[]>([]);
   const [selectedOrder, setSelectedOrder] = useState<AdminOrderDetail | null>(null);
   const [refundProof, setRefundProof] = useState("");
+  const [refundReason, setRefundReason] = useState("");
+  const [refundConfirmCode, setRefundConfirmCode] = useState("");
+  const [refundConfirmPaidKopsu, setRefundConfirmPaidKopsu] = useState(false);
+  const [refundMode, setRefundMode] = useState<"none" | "api" | "manual">("none");
+  const [refundBusy, setRefundBusy] = useState(false);
   const [customers, setCustomers] = useState<CustomerRow[]>([]);
   const [reviews, setReviews] = useState<ReviewRow[]>([]);
   const [settings, setSettings] = useState<SettingsData | null>(null);
@@ -187,25 +344,47 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
     if (res.ok) {
       setSelectedOrder(await res.json());
       setRefundProof("");
+      setRefundReason("");
+      setRefundConfirmCode("");
+      setRefundConfirmPaidKopsu(false);
+      setRefundMode("none");
     }
   };
 
-  const runOrderAction = async (id: string, action: string, extra?: Record<string, string>) => {
-    const res = await fetch(`/api/admin/orders/${id}/action`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-csrf-token": readCsrfCookie(),
-      },
-      body: JSON.stringify({ action, ...(extra ?? {}) }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      setNotice(data?.error?.message || "Aksi gagal.");
-      return;
+  const runOrderAction = async (
+    id: string,
+    action: string,
+    extra?: Record<string, unknown>
+  ) => {
+    setRefundBusy(true);
+    try {
+      const res = await fetch(`/api/admin/orders/${id}/action`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-csrf-token": readCsrfCookie(),
+        },
+        body: JSON.stringify({ action, ...(extra ?? {}) }),
+      });
+      const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+      if (!res.ok) {
+        const errMsg =
+          data.error && typeof data.error === "object"
+            ? (data.error as { message?: string }).message
+            : undefined;
+        setNoticeTone("error");
+        setNotice(errMsg || `Aksi "${action}" gagal.`);
+        return;
+      }
+      const orderCode =
+        selectedOrder && selectedOrder.id === id ? selectedOrder.code : `#${id}`;
+      const feedback = formatOrderActionNotice(orderCode, action, data);
+      setNoticeTone(feedback.tone);
+      setNotice(feedback.text);
+      await Promise.all([openOrderDetail(id), loadOrders(), loadDashboard()]);
+    } finally {
+      setRefundBusy(false);
     }
-    setNotice("Aksi berhasil dijalankan.");
-    await Promise.all([openOrderDetail(id), loadOrders(), loadDashboard()]);
   };
 
   const toggleReview = async (id: string, isVisible: boolean) => {
@@ -218,7 +397,8 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
       body: JSON.stringify({ isVisible }),
     });
     if (res.ok) {
-      setNotice("Status review diperbarui.");
+      setNoticeTone("success");
+      setNotice(isVisible ? "Review ditampilkan kembali di storefront." : "Review disembunyikan dari storefront.");
       loadReviews();
     }
   };
@@ -238,11 +418,13 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
+      setNoticeTone("error");
       setNotice(data?.error?.message || "Gagal menyimpan pengaturan.");
       return;
     }
     setSettings(data as SettingsData);
-    setNotice("Pengaturan markup berhasil disimpan.");
+    setNoticeTone("success");
+    setNotice(`Pengaturan disimpan: markup ${data.markupPercent}%, biaya gateway ${data.qrisFeeBps} bps.`);
   };
 
   const logout = async () => {
@@ -298,7 +480,15 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
       </nav>
 
       {notice && (
-        <div className="mt-3 flex items-center justify-between rounded-2xl bg-[#d6f5e9] px-4 py-2 text-[12px] font-bold text-[#065844]">
+        <div
+          className={`mt-3 flex items-center justify-between rounded-2xl px-4 py-2 text-[12px] font-bold ${
+            noticeTone === "error"
+              ? "bg-red-100 text-[#b42318]"
+              : noticeTone === "warning"
+                ? "bg-[#fff1d6] text-[#8a5a00]"
+                : "bg-[#d6f5e9] text-[#065844]"
+          }`}
+        >
           <span>{notice}</span>
           <button type="button" onClick={() => setNotice("")} className="cursor-pointer">
             <X size={14} />
@@ -667,50 +857,199 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
               )}
             </div>
 
+            {selectedOrder.refund && (
+              <div className="mt-3 rounded-2xl border border-red-200 bg-red-50/70 p-3 text-[12px]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="m-0 font-extrabold text-[#b42318]">
+                    Status Refund: {selectedOrder.refund.status}
+                    {selectedOrder.refund.status === "DITERIMA" && !selectedOrder.refund.bankConfirmedAt
+                      ? " (menunggu konfirmasi bank)"
+                      : ""}
+                  </p>
+                  <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-[#0f3b30]">
+                    {selectedOrder.refund.channel || "-"}
+                  </span>
+                </div>
+                <p className="m-0 mt-1 text-[#53756c]">
+                  Nominal: <strong>{formatRupiah(selectedOrder.refund.amountIdr)}</strong> · Percobaan: {selectedOrder.refund.attempts ?? 0}
+                  {selectedOrder.refund.refundKey ? ` · Key: ${selectedOrder.refund.refundKey}` : ""}
+                </p>
+                {selectedOrder.refund.midtransMessage && (
+                  <p className="m-0 mt-1 text-[11px] text-[#0f3b30]">
+                    Midtrans ({selectedOrder.refund.midtransStatusCode || "-"}): {selectedOrder.refund.midtransMessage}
+                  </p>
+                )}
+                {selectedOrder.refund.manualReference && (
+                  <p className="m-0 mt-1 text-[11px] text-[#0f3b30]">
+                    Ref Manual: <strong>{selectedOrder.refund.manualReference}</strong>
+                  </p>
+                )}
+                {selectedOrder.refund.bankConfirmedAt && (
+                  <p className="m-0 mt-1 text-[11px] text-[#065844]">
+                    Terkonfirmasi bank: {formatWib(selectedOrder.refund.bankConfirmedAt)} WIB
+                  </p>
+                )}
+                {selectedOrder.refund.needsReview && (
+                  <p className="m-0 mt-1 font-bold text-[#8a5a00]">
+                    Terdeteksi partial_refund di luar aplikasi — perlu ditinjau manual.
+                  </p>
+                )}
+              </div>
+            )}
+
+            {selectedOrder.refundEligibility && (
+              <div className="mt-3 rounded-2xl bg-[#f8faf9] p-3 text-[12px]">
+                <p className="m-0 font-bold text-[#0f3b30]">
+                  Pembayaran: {selectedOrder.payment?.paymentType || "-"}
+                  {selectedOrder.payment?.acquirer ? ` (${selectedOrder.payment.acquirer})` : ""} ·
+                  Jalur refund: <strong>{selectedOrder.refundEligibility.channel}</strong> ·
+                  Batas: {selectedOrder.refundEligibility.windowLabel}
+                  {selectedOrder.refundEligibility.windowRemainingDays !== null
+                    ? ` (sisa ${selectedOrder.refundEligibility.windowRemainingDays} hari)`
+                    : ""}
+                </p>
+                {selectedOrder.refundEligibility.blockedReason && (
+                  <p className="m-0 mt-1 font-bold text-[#b42318]">
+                    {selectedOrder.refundEligibility.blockedReason}
+                  </p>
+                )}
+                {selectedOrder.refundEligibility.warnings.map((w, idx) => (
+                  <p key={idx} className="m-0 mt-1 text-[11px] text-[#8a5a00]">
+                    ⚠ {w}
+                  </p>
+                ))}
+              </div>
+            )}
+
             <div className="mt-3 flex flex-wrap gap-2">
               {selectedOrder.kopsuOrderId && (
-                <button type="button" onClick={() => runOrderAction(selectedOrder.id, "sync_kopsu")} className="cursor-pointer rounded-full bg-[#f2fcf8] px-3 py-1.5 text-[11px] font-extrabold text-[#065844]">
+                <button type="button" disabled={refundBusy} onClick={() => runOrderAction(selectedOrder.id, "sync_kopsu")} className="cursor-pointer rounded-full bg-[#f2fcf8] px-3 py-1.5 text-[11px] font-extrabold text-[#065844] disabled:opacity-50">
                   Sinkron Kopsu
                 </button>
               )}
               {(selectedOrder.status === "DIBAYAR" || selectedOrder.status === "GAGAL_KOPSU") && (
-                <button type="button" onClick={() => runOrderAction(selectedOrder.id, "resend_kopsu")} className="cursor-pointer rounded-full bg-[#08775c] px-3 py-1.5 text-[11px] font-extrabold text-white">
+                <button type="button" disabled={refundBusy} onClick={() => runOrderAction(selectedOrder.id, "resend_kopsu")} className="cursor-pointer rounded-full bg-[#08775c] px-3 py-1.5 text-[11px] font-extrabold text-white disabled:opacity-50">
                   Kirim ulang ke Kopsu
                 </button>
               )}
               {selectedOrder.status === "DIPROSES" && (
-                <button type="button" onClick={() => runOrderAction(selectedOrder.id, "mark_ready")} className="cursor-pointer rounded-full bg-[#d6f5e9] px-3 py-1.5 text-[11px] font-extrabold text-[#065844]">
+                <button type="button" disabled={refundBusy} onClick={() => runOrderAction(selectedOrder.id, "mark_ready")} className="cursor-pointer rounded-full bg-[#d6f5e9] px-3 py-1.5 text-[11px] font-extrabold text-[#065844] disabled:opacity-50">
                   Tandai Siap Diambil
                 </button>
               )}
               {(selectedOrder.status === "DIPROSES" || selectedOrder.status === "SIAP_DIAMBIL") && (
-                <button type="button" onClick={() => runOrderAction(selectedOrder.id, "mark_done")} className="cursor-pointer rounded-full bg-[#08775c] px-3 py-1.5 text-[11px] font-extrabold text-white">
+                <button type="button" disabled={refundBusy} onClick={() => runOrderAction(selectedOrder.id, "mark_done")} className="cursor-pointer rounded-full bg-[#08775c] px-3 py-1.5 text-[11px] font-extrabold text-white disabled:opacity-50">
                   Tandai Selesai
                 </button>
               )}
-              {["DIBAYAR", "MENGIRIM_KE_KOPSU", "GAGAL_KOPSU", "MENUNGGU_BAYAR_KOPSU"].includes(selectedOrder.status) && (
-                <button type="button" onClick={() => runOrderAction(selectedOrder.id, "mark_need_refund")} className="cursor-pointer rounded-full bg-red-100 px-3 py-1.5 text-[11px] font-extrabold text-[#b42318]">
-                  Tandai Perlu Refund
+              {selectedOrder.payment && (
+                <button type="button" disabled={refundBusy} onClick={() => runOrderAction(selectedOrder.id, "refund_check")} className="cursor-pointer rounded-full bg-[#e0eeff] px-3 py-1.5 text-[11px] font-extrabold text-[#175cd3] disabled:opacity-50">
+                  Cek status refund
+                </button>
+              )}
+              {selectedOrder.refundEligibility?.canUseApi && (
+                <button
+                  type="button"
+                  disabled={refundBusy}
+                  onClick={() => setRefundMode(refundMode === "api" ? "none" : "api")}
+                  className="cursor-pointer rounded-full bg-[#b42318] px-3 py-1.5 text-[11px] font-extrabold text-white disabled:opacity-50"
+                >
+                  Refund Midtrans
+                </button>
+              )}
+              {selectedOrder.refundEligibility?.allowed && (
+                <button
+                  type="button"
+                  disabled={refundBusy}
+                  onClick={() => setRefundMode(refundMode === "manual" ? "none" : "manual")}
+                  className="cursor-pointer rounded-full bg-red-100 px-3 py-1.5 text-[11px] font-extrabold text-[#b42318] disabled:opacity-50"
+                >
+                  Catat refund manual
                 </button>
               )}
             </div>
 
-            {selectedOrder.status === "PERLU_REFUND" && (
-              <div className="mt-3 space-y-2 rounded-2xl bg-red-50 p-3">
+            {refundMode !== "none" && selectedOrder.refundEligibility?.allowed && (
+              <div className="mt-3 space-y-2 rounded-2xl bg-red-50 p-3 text-[12px]">
+                <p className="m-0 font-extrabold text-[#b42318]">
+                  {refundMode === "api"
+                    ? `Konfirmasi Refund Penuh Midtrans (${formatRupiah(selectedOrder.totalSellIdr)})`
+                    : `Catat Refund Manual (${formatRupiah(selectedOrder.totalSellIdr)})`}
+                </p>
                 <input
                   type="text"
-                  value={refundProof}
-                  onChange={(e) => setRefundProof(e.target.value)}
-                  placeholder="Link / catatan bukti transfer refund (wajib)"
+                  value={refundReason}
+                  onChange={(e) => setRefundReason(e.target.value)}
+                  placeholder="Alasan refund (wajib)"
                   className="min-h-10 w-full rounded-full border border-red-200 bg-white px-3 text-[12px]"
                 />
-                <button
-                  type="button"
-                  onClick={() => runOrderAction(selectedOrder.id, "complete_refund", { proof: refundProof })}
-                  className="cursor-pointer rounded-full bg-[#b42318] px-4 py-2 text-[12px] font-extrabold text-white"
-                >
-                  Selesaikan Refund
-                </button>
+                {refundMode === "manual" && (
+                  <input
+                    type="text"
+                    value={refundProof}
+                    onChange={(e) => setRefundProof(e.target.value)}
+                    placeholder="Nomor bukti transfer / catatan refund manual (wajib)"
+                    className="min-h-10 w-full rounded-full border border-red-200 bg-white px-3 text-[12px]"
+                  />
+                )}
+                <input
+                  type="text"
+                  value={refundConfirmCode}
+                  onChange={(e) => setRefundConfirmCode(e.target.value)}
+                  placeholder={`Ketik kode order "${selectedOrder.code}" untuk konfirmasi`}
+                  className="min-h-10 w-full rounded-full border border-red-200 bg-white px-3 text-[12px]"
+                />
+                {selectedOrder.refundEligibility.requiresPaidKopsuConfirm && (
+                  <label className="flex items-start gap-2 text-[11px] font-bold text-[#b42318]">
+                    <input
+                      type="checkbox"
+                      checked={refundConfirmPaidKopsu}
+                      onChange={(e) => setRefundConfirmPaidKopsu(e.target.checked)}
+                      className="mt-0.5"
+                    />
+                    Saya paham order ini sudah dibayar/diproses di Kopsu dan modal Kopsu menjadi kerugian.
+                  </label>
+                )}
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    disabled={
+                      refundBusy ||
+                      !refundReason.trim() ||
+                      refundConfirmCode.trim() !== selectedOrder.code ||
+                      (refundMode === "manual" && !refundProof.trim()) ||
+                      (selectedOrder.refundEligibility.requiresPaidKopsuConfirm && !refundConfirmPaidKopsu)
+                    }
+                    onClick={() =>
+                      refundMode === "api"
+                        ? runOrderAction(selectedOrder.id, "refund", {
+                            reason: refundReason,
+                            confirmOrderCode: refundConfirmCode,
+                            confirmPaidKopsu: refundConfirmPaidKopsu,
+                          })
+                        : runOrderAction(selectedOrder.id, "refund_manual", {
+                            reason: refundReason,
+                            manualReference: refundProof,
+                            confirmOrderCode: refundConfirmCode,
+                            confirmPaidKopsu: refundConfirmPaidKopsu,
+                          })
+                    }
+                    className="cursor-pointer rounded-full bg-[#b42318] px-4 py-2 text-[12px] font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {refundBusy
+                      ? "Memproses..."
+                      : refundMode === "api"
+                        ? "Kirim Refund ke Midtrans"
+                        : "Simpan Refund Manual"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRefundMode("none")}
+                    className="cursor-pointer rounded-full bg-white px-4 py-2 text-[12px] font-bold text-[#53756c]"
+                  >
+                    Batal
+                  </button>
+                </div>
               </div>
             )}
 

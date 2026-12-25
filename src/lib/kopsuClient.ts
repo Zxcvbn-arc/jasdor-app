@@ -35,7 +35,8 @@ async function parseResponse<T>(res: Response): Promise<T> {
 
 export async function fetchOutlets(
   merchant: string,
-  params?: { q?: string; lat?: number; lng?: number }
+  params?: { q?: string; lat?: number; lng?: number },
+  signal?: AbortSignal
 ): Promise<Outlet[]> {
   const qs = new URLSearchParams();
   if (params?.q?.trim()) qs.set("q", params.q.trim());
@@ -46,6 +47,7 @@ export async function fetchOutlets(
   const apiPath = `/menu/${merchant}/outlets${qs.size ? `?${qs.toString()}` : ""}`;
   const res = await fetch(`/api/menu?path=${encodeURIComponent(apiPath)}`, {
     cache: "no-store",
+    signal,
   });
   const data = await parseResponse<{ merchant: string; outlets: KopsuOutletResponse[] }>(res);
   return (data.outlets ?? []).map((o) => ({
@@ -65,11 +67,13 @@ export async function fetchOutlets(
 
 export async function fetchOutletMenu(
   merchant: string,
-  outletId: string
+  outletId: string,
+  signal?: AbortSignal
 ): Promise<MenuItem[]> {
   const apiPath = `/menu/${merchant}/outlets/${outletId}`;
   const res = await fetch(`/api/menu?path=${encodeURIComponent(apiPath)}`, {
     cache: "no-store",
+    signal,
   });
   const data = await parseResponse<{
     merchant: string;
@@ -110,11 +114,13 @@ export async function fetchProductDetail(
   merchant: string,
   outletId: string,
   productId: string,
-  baseItem: MenuItem
+  baseItem: MenuItem,
+  signal?: AbortSignal
 ): Promise<MenuItem> {
   const apiPath = `/menu/${merchant}/outlets/${outletId}/products/${productId}`;
   const res = await fetch(`/api/menu?path=${encodeURIComponent(apiPath)}`, {
     cache: "no-store",
+    signal,
   });
   const data = await parseResponse<KopsuProductDetail>(res);
 

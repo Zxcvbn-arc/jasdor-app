@@ -32,7 +32,7 @@ export default function MenuPage() {
 
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("Semua");
-  const [menuItems, setMenuItems] = useState<MenuItem[]>(() =>
+  const [slideDirection, setSlideDirection] = useState<"left" | "right">("left"); const [menuItems, setMenuItems] = useState<MenuItem[]>(() =>
     MENU_ITEMS.filter((m) => m.brandId === selectedBrand.id)
   );
   const [loadingMenu, setLoadingMenu] = useState(false);
@@ -94,7 +94,7 @@ export default function MenuPage() {
 
   const handleOpenItem = async (item: MenuItem) => {
     setActiveItem(item);
-    if (item.source === "api" && item.hasOptions && selectedOutlet) {
+    if (item.source === "api" && selectedOutlet) {
       setLoadingDetail(true);
       try {
         const detailed = await fetchProductDetail(
@@ -169,12 +169,17 @@ export default function MenuPage() {
                 role="tab"
                 aria-selected={active}
                 type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`shrink-0 cursor-pointer rounded-full px-4 py-1.5 text-[12px] font-extrabold transition ${
-                  active
-                    ? "bg-[#08775c] text-white"
-                    : "bg-white text-[#53756c] shadow-xs"
-                }`}
+                onClick={() => {
+                  const oldIndex = categories.indexOf(activeCategory);
+                  const newIndex = categories.indexOf(cat);
+
+                  setSlideDirection(newIndex > oldIndex ? "left" : "right");
+                  setActiveCategory(cat);
+                }}
+                className={`shrink-0 cursor-pointer rounded-full px-4 py-1.5 text-[12px] font-extrabold transition-all duration-300 ease-in-out ${active
+                  ? "bg-[#08775c] text-white"
+                  : "bg-white text-[#53756c] shadow-xs"
+                  }`}
               >
                 {cat}
               </button>
@@ -193,78 +198,81 @@ export default function MenuPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-3 px-[18px] py-3 pb-24 md:grid-cols-4 lg:grid-cols-5">
-        {loadingMenu
-          ? Array.from({ length: 8 }).map((_, i) => (
-              <div
-                key={i}
-                className="h-56 animate-pulse rounded-[20px] bg-white p-2.5 shadow-[0_2px_10px_rgba(15,59,48,0.08)]"
-              />
-            ))
-          : filteredMenu.map((item) => {
-              const inCartQty = cart
-                .filter((c) => c.menuItem.id === item.id)
-                .reduce((sum, c) => sum + c.quantity, 0);
+      <div
+        key={activeCategory}
+        className={`grid grid-cols-2 gap-3 px-[18px] py-3 pb-24 md:grid-cols-4 lg:grid-cols-5 ${slideDirection === "left"
+          ? "category-slide-in-left"
+          : "category-slide-in-right"
+          }`}
+      >        {loadingMenu
+        ? Array.from({ length: 8 }).map((_, i) => (
+          <div
+            key={i}
+            className="h-56 animate-pulse rounded-[20px] bg-white p-2.5 shadow-[0_2px_10px_rgba(15,59,48,0.08)]"
+          />
+        ))
+        : filteredMenu.map((item) => {
+          const inCartQty = cart
+            .filter((c) => c.menuItem.id === item.id)
+            .reduce((sum, c) => sum + c.quantity, 0);
 
-              return (
-                <button
-                  key={`${item.category}-${item.id}`}
-                  type="button"
-                  disabled={item.soldOut}
-                  onClick={() => handleOpenItem(item)}
-                  className={`flex flex-col rounded-[20px] p-2.5 text-left shadow-[0_2px_10px_rgba(15,59,48,0.08)] transition ${
-                    inCartQty > 0 ? "bg-[#d6f5e9]" : "bg-white"
-                  } ${
-                    item.soldOut
-                      ? "cursor-not-allowed opacity-55"
-                      : "cursor-pointer hover:brightness-98 active:scale-[0.98]"
-                  }`}
+          return (
+            <button
+              key={`${item.category}-${item.id}`}
+              type="button"
+              disabled={item.soldOut}
+              onClick={() => handleOpenItem(item)}
+              className={`flex flex-col rounded-[20px] p-2.5 text-left shadow-[0_2px_10px_rgba(15,59,48,0.08)] transition ${inCartQty > 0 ? "bg-[#d6f5e9]" : "bg-white"
+                } ${item.soldOut
+                  ? "cursor-not-allowed opacity-55"
+                  : "cursor-pointer hover:brightness-98 active:scale-[0.98]"
+                }`}
+            >
+              <div className="relative grid aspect-square w-full place-items-center overflow-hidden rounded-[14px] bg-[#f2fcf8]">
+                <MenuImage
+                  brandId={item.brandId}
+                  name={item.name}
+                  src={item.image}
+                  className="h-full w-full object-cover"
+                  iconSize={32}
+                />
+                {item.isBundle && (
+                  <span className="absolute left-2 top-2 rounded-full bg-[#0f3b30] px-2 py-0.5 text-[9px] font-extrabold text-white">
+                    PAKET
+                  </span>
+                )}
+                {item.soldOut && (
+                  <span className="absolute right-2 top-2 rounded-full bg-red-100 px-2 py-0.5 text-[9px] font-extrabold text-[#b42318]">
+                    Habis
+                  </span>
+                )}
+              </div>
+              <div className="mt-2 flex flex-1 flex-col justify-between">
+                <div
+                  className="min-h-[31px] text-[13px] font-semibold leading-tight text-[#0f3b30]"
+                  style={displayFont}
                 >
-                  <div className="relative grid aspect-square w-full place-items-center overflow-hidden rounded-[14px] bg-[#f2fcf8]">
-                    <MenuImage
-                      brandId={item.brandId}
-                      name={item.name}
-                      src={item.image}
-                      className="h-full w-full object-cover"
-                      iconSize={32}
-                    />
-                    {item.isBundle && (
-                      <span className="absolute left-2 top-2 rounded-full bg-[#0f3b30] px-2 py-0.5 text-[9px] font-extrabold text-white">
-                        PAKET
-                      </span>
-                    )}
-                    {item.soldOut && (
-                      <span className="absolute right-2 top-2 rounded-full bg-red-100 px-2 py-0.5 text-[9px] font-extrabold text-[#b42318]">
-                        Habis
-                      </span>
-                    )}
+                  {item.name}
+                </div>
+                <div className="mt-1.5 flex items-baseline gap-1.5">
+                  <span className="text-[13px] font-extrabold text-[#08775c]">
+                    {formatRupiah(item.price)}
+                  </span>
+                  {item.officialPrice > item.price && (
+                    <span className="text-[10px] text-[#53756c] line-through">
+                      {formatRupiah(item.officialPrice)}
+                    </span>
+                  )}
+                </div>
+                {inCartQty > 0 && (
+                  <div className="mt-1 text-[10px] font-extrabold text-[#065844]">
+                    {inCartQty} di keranjang
                   </div>
-                  <div className="mt-2 flex flex-1 flex-col justify-between">
-                    <div
-                      className="min-h-[31px] text-[13px] font-semibold leading-tight text-[#0f3b30]"
-                      style={displayFont}
-                    >
-                      {item.name}
-                    </div>
-                    <div className="mt-1.5 flex items-baseline gap-1.5">
-                      <span className="text-[13px] font-extrabold text-[#08775c]">
-                        {formatRupiah(item.price)}
-                      </span>
-                      {item.officialPrice > item.price && (
-                        <span className="text-[10px] text-[#53756c] line-through">
-                          {formatRupiah(item.officialPrice)}
-                        </span>
-                      )}
-                    </div>
-                    {inCartQty > 0 && (
-                      <div className="mt-1 text-[10px] font-extrabold text-[#065844]">
-                        {inCartQty} di keranjang
-                      </div>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
+                )}
+              </div>
+            </button>
+          );
+        })}
       </div>
 
       {totalItems > 0 && (
@@ -302,15 +310,52 @@ export default function MenuPage() {
             setLoadingDetail(false);
           }}
           onSubmit={(payload) => {
-            addToCart({
+            const added = addToCart({
               menuItem: activeItem,
               ...payload,
             });
             setActiveItem(null);
-            toast("Ditambahkan ke keranjang.");
+            toast(
+              added
+                ? "Ditambahkan ke keranjang."
+                : "Menu tidak ditambahkan karena outlet atau merchant keranjang berbeda. Pilih outlet yang sesuai terlebih dahulu."
+            );
           }}
         />
       )}
+      <style>
+        {`/* Slide transition kategori ke kanan */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Slide transition kategori ke kiri */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.category-slide-in-left {
+  animation: slideInLeft 350ms ease-in-out;
+}
+
+.category-slide-in-right {
+  animation: slideInRight 350ms ease-in-out;
+}`}
+      </style>
     </StoreShell>
   );
 }

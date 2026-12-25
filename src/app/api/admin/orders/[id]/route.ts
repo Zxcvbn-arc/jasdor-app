@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { getAdminSession, unauthorizedAdminResponse } from "@/lib/adminAuth";
+import { evaluateRefundEligibility } from "@/lib/refundPolicy";
 
 export async function GET(
   request: Request,
@@ -67,6 +68,8 @@ export async function GET(
           midtransTransactionId: order.payment.midtransTransactionId,
           status: order.payment.status,
           paymentType: order.payment.paymentType,
+          acquirer: order.payment.acquirer,
+          settlementTime: order.payment.settlementTime?.toISOString() ?? null,
           amountIdr: Number(order.payment.amountIdr),
           gatewayFeeIdr: Number(order.payment.gatewayFeeIdr),
           gatewayFeeIsEstimate: order.payment.gatewayFeeIsEstimate,
@@ -89,11 +92,30 @@ export async function GET(
       note: h.note,
       createdAt: h.createdAt.toISOString(),
     })),
+    refundEligibility: evaluateRefundEligibility({
+      orderStatus: order.status,
+      paymentType: order.payment?.paymentType,
+      acquirer: order.payment?.acquirer,
+      paymentStatus: order.payment?.status,
+      settlementTime: order.payment?.settlementTime,
+      paidAt: order.payment?.paidAt,
+      refundStatus: order.refund?.status,
+    }),
     refund: order.refund
       ? {
           status: order.refund.status,
+          channel: order.refund.channel,
+          refundKey: order.refund.refundKey,
           amountIdr: Number(order.refund.amountIdr),
           reason: order.refund.reason,
+          midtransStatusCode: order.refund.midtransStatusCode,
+          midtransMessage: order.refund.midtransMessage,
+          chargebackId: order.refund.chargebackId,
+          attempts: order.refund.attempts,
+          firstAttemptAt: order.refund.firstAttemptAt?.toISOString() ?? null,
+          bankConfirmedAt: order.refund.bankConfirmedAt?.toISOString() ?? null,
+          manualReference: order.refund.manualReference,
+          needsReview: order.refund.needsReview,
           proofUrlOrNote: order.refund.proofUrlOrNote,
           processedAt: order.refund.processedAt?.toISOString() ?? null,
         }

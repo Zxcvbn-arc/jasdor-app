@@ -9,6 +9,7 @@ import { calculateGatewayFeeEstimateBigInt } from "@/lib/pricing";
 import { getPricingSettings } from "@/lib/settingsServer";
 import { transitionOrderStatus } from "@/lib/orderState";
 import { dispatchOrderToKopsu, syncKopsuOrderStatus } from "@/lib/kopsuDispatch";
+import { checkMidtransRefundStatus } from "@/lib/refund";
 
 function isAuthorizedCron(request: Request): boolean {
   const secret = process.env.CRON_SECRET?.trim() || "";
@@ -30,6 +31,8 @@ export async function POST(request: Request) {
     markedExpired: 0,
     dispatchedToKopsu: 0,
     syncedKopsu: 0,
+    checkedRefunds: 0,
+    confirmedRefunds: 0,
     errors: 0,
   };
 
@@ -125,6 +128,26 @@ export async function POST(request: Request) {
     try {
       await syncKopsuOrderStatus(order.id, order.kopsuOrderId, "cron");
       report.syncedKopsu += 1;
+    } catch {
+      report.errors += 1;
+    }
+  }
+
+  // 4. Reconcile in-flight/unconfirmed Midtrans refunds (READ-ONLY: never initiates new refunds)
+  const pendingRefunds = await prisma.refund.findMany({
+    where: {
+      status: { in: ["MENGIRIM", "TIDAK_PASTI", "DITERIMA"] },
+    },
+    select: { orderId: true },
+    orderBy: { updatedAt: "asc" },
+    take: 25,
+  });
+
+  for (const r of pendingRefunds) {
+    report.checkedRefunds += 1;
+    try {
+      const res = await checkMidtransRefundStatus(r.orderId, "cron");
+      if (res.status === "TERKONFIRMASI") report.confirmedRefunds += 1;
     } catch {
       report.errors += 1;
     }

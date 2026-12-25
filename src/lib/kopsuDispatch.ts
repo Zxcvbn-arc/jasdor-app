@@ -104,7 +104,7 @@ export async function dispatchOrderToKopsu(
             })
           ).totalSellIdr,
           reason: "Payload order Kopsu tidak tersedia.",
-          status: "MENUNGGU",
+          status: "DIMINTA",
         },
       });
     });
@@ -176,6 +176,25 @@ export async function dispatchOrderToKopsu(
 
   const synced = await applyKopsuOrderSnapshot(claimed.id, data as KopsuOrderResponse, actorType, actorId);
   return { claimed: true, kopsuOrderId: data.id, status: synced };
+}
+
+export async function cancelKopsuOrder(
+  kopsuOrderId: string
+): Promise<{ ok: boolean; code: string; message: string }> {
+  const res = await fetchKopsuShop(
+    "POST",
+    `/shop/orders/${encodeURIComponent(kopsuOrderId)}/cancel`,
+    { timeoutMs: 15000 }
+  );
+  if (res.status >= 200 && res.status < 300) {
+    return { ok: true, code: "cancelled", message: "Order Kopsu dibatalkan." };
+  }
+  const data = res.data as { error?: { code?: string; message?: string } } | null;
+  return {
+    ok: false,
+    code: data?.error?.code || (res.status === 0 || res.status >= 500 ? "cancel_failed" : "not_cancellable"),
+    message: data?.error?.message || `Gagal membatalkan order Kopsu (HTTP ${res.status}).`,
+  };
 }
 
 export async function syncKopsuOrderStatus(

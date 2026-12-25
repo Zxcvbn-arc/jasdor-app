@@ -23,7 +23,7 @@ function makeCheckoutKey(): string {
 
 export default function KirimPage() {
   const router = useRouter();
-  const { selectedBrand, selectedOutlet, cart, totalItems, totalPrice, clearCart } = useCart();
+  const { selectedBrand, selectedOutlet, cartOwner, cart, totalItems, totalPrice, clearCart } = useCart();
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -53,6 +53,21 @@ export default function KirimPage() {
 
     if (!canCheckoutOnline) {
       setCheckoutError("Pilih outlet live terlebih dahulu untuk melanjutkan pembayaran online.");
+      return;
+    }
+    if (
+      !selectedOutlet ||
+      selectedOutlet.brandId !== selectedBrand.id ||
+      cartOwner?.merchantId !== selectedBrand.id ||
+      cartOwner?.outletId !== selectedOutlet.id ||
+      cart.some(
+        (item) =>
+          item.merchantId !== selectedBrand.id ||
+          item.outletId !== selectedOutlet.id ||
+          item.menuItem.brandId !== selectedBrand.id
+      )
+    ) {
+      setCheckoutError("Isi keranjang tidak konsisten dengan merchant atau outlet terpilih. Kembali ke keranjang dan pilih ulang outlet.");
       return;
     }
 
@@ -92,6 +107,8 @@ export default function KirimPage() {
           outletName: selectedOutlet?.name,
           items: cart.map((c) => ({
             productId: c.menuItem.id,
+            merchantId: c.merchantId,
+            outletId: c.outletId,
             qty: c.quantity,
             options: buildKopsuOptionsPayload(c.menuItem.optionGroups, c.selectedOptions),
             ...(c.note?.trim() ? { note: c.note.trim() } : {}),

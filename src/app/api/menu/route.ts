@@ -1,4 +1,8 @@
-import { fetchKopsuMenuCached, getClientIp } from "@/lib/kopsuServer";
+import {
+  checkMenuVisitorRateLimit,
+  fetchKopsuMenuCached,
+  getClientIp,
+} from "@/lib/kopsuServer";
 import { getPricingSettings } from "@/lib/settingsServer";
 import { applyMarkupToMenuList, applyMarkupToProductDetail } from "@/lib/pricing";
 
@@ -11,7 +15,20 @@ export async function GET(request: Request) {
   const [name, query = ""] = raw.split("?");
 
   const secFetchSite = request.headers.get("sec-fetch-site");
-  const isAllowedOrigin = !secFetchSite || secFetchSite === "same-origin";
+  let isAllowedOrigin = false;
+  if (secFetchSite) {
+    isAllowedOrigin = secFetchSite === "same-origin";
+  } else {
+    // Fallback for older browsers that omit Sec-Fetch-Site
+    const referer = request.headers.get("referer");
+    if (referer) {
+      try {
+        isAllowedOrigin = new URL(referer).origin === url.origin;
+      } catch {
+        isAllowedOrigin = false;
+      }
+    }
+  }
 
   if (
     !isAllowedOrigin ||
@@ -37,10 +54,24 @@ export async function GET(request: Request) {
         params.set(k, String(Number(v)));
       }
     }
+    params.sort();
   }
 
   const path = name + (params.size ? `?${params.toString()}` : "");
   const ip = getClientIp(request);
+
+  const rate = checkMenuVisitorRateLimit(ip);
+  if (!rate.allowed) {
+    return Response.json(
+      {
+        error: {
+          code: "visitor_limited",
+          message: "Terlalu banyak permintaan dari perangkatmu. Tunggu sebentar.",
+        },
+      },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+    );
+  }
 
   const result = await fetchKopsuMenuCached(path, ip);
   let payload = result.data;

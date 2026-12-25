@@ -35,6 +35,11 @@ interface CustomerOrderView {
     comment: string | null;
     createdAt: string;
   } | null;
+  refund?: {
+    status: string;
+    confirmed: boolean;
+    processedAt: string | null;
+  } | null;
 }
 
 const STATUS_LABELS: Record<string, { label: string; cls: string }> = {
@@ -47,8 +52,8 @@ const STATUS_LABELS: Record<string, { label: string; cls: string }> = {
   SELESAI: { label: "Selesai", cls: "bg-[#d6f5e9] text-[#065844]" },
   KEDALUWARSA: { label: "Kedaluwarsa", cls: "bg-red-100 text-[#b42318]" },
   GAGAL_KOPSU: { label: "Menunggu tindak lanjut admin", cls: "bg-[#fff1d6] text-[#8a5a00]" },
-  PERLU_REFUND: { label: "Proses refund", cls: "bg-red-100 text-[#b42318]" },
-  DIREFUND: { label: "Sudah direfund", cls: "bg-slate-200 text-slate-700" },
+  PERLU_REFUND: { label: "Pengembalian dana diproses", cls: "bg-red-100 text-[#b42318]" },
+  DIREFUND: { label: "Dana dikembalikan", cls: "bg-slate-200 text-slate-700" },
   DIBATALKAN: { label: "Dibatalkan", cls: "bg-red-100 text-[#b42318]" },
 };
 
@@ -290,6 +295,19 @@ function PesananContent() {
               <span>Total</span>
               <span>{formatRupiah(order.totalSellIdr)}</span>
             </div>
+
+            {order.refund && (order.status === "PERLU_REFUND" || order.status === "DIREFUND") && (
+              <div className="rounded-2xl bg-[#f2fcf8] p-3 text-[12px] text-[#065844]">
+                <p className="m-0 font-extrabold">
+                  {order.refund.confirmed ? "Dana dikembalikan" : "Pengembalian dana diproses"}
+                </p>
+                {order.refund.processedAt && (
+                  <p className="m-0 mt-0.5 text-[11px] text-[#53756c]">
+                    {formatJakarta(order.refund.processedAt)} WIB
+                  </p>
+                )}
+              </div>
+            )}
 
             {order.status === "MENUNGGU_PEMBAYARAN" && order.payment?.snapRedirectUrl && (
               <a

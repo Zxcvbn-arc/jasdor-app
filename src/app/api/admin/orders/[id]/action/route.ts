@@ -9,6 +9,12 @@ import {
 } from "@/lib/adminAuth";
 import { InvalidOrderTransitionError, transitionOrderStatus } from "@/lib/orderState";
 import { dispatchOrderToKopsu, syncKopsuOrderStatus } from "@/lib/kopsuDispatch";
+import {
+  checkMidtransRefundStatus,
+  executeMidtransRefund,
+  recordManualRefund,
+  RefundActionError,
+} from "@/lib/refund";
 
 export async function POST(
   request: Request,
@@ -24,7 +30,15 @@ export async function POST(
   }
   const orderId = BigInt(id);
 
-  let body: { action?: unknown; note?: unknown; proof?: unknown };
+  let body: {
+    action?: unknown;
+    note?: unknown;
+    proof?: unknown;
+    reason?: unknown;
+    manualReference?: unknown;
+    confirmOrderCode?: unknown;
+    confirmPaidKopsu?: unknown;
+  };
   try {
     body = await request.json();
   } catch {
@@ -34,6 +48,12 @@ export async function POST(
   const action = typeof body.action === "string" ? body.action : "";
   const note = typeof body.note === "string" ? body.note.trim().slice(0, 255) : "";
   const proof = typeof body.proof === "string" ? body.proof.trim().slice(0, 1000) : "";
+  const reason = typeof body.reason === "string" ? body.reason.trim().slice(0, 255) : note;
+  const manualReference =
+    typeof body.manualReference === "string" ? body.manualReference.trim().slice(0, 128) : proof;
+  const confirmOrderCode =
+    typeof body.confirmOrderCode === "string" ? body.confirmOrderCode.trim() : "";
+  const confirmPaidKopsu = body.confirmPaidKopsu === true;
   const ip = getClientIp(request);
   const adminIdStr = String(session.adminId);
 
@@ -72,7 +92,11 @@ export async function POST(
 
     if (action === "mark_need_refund") {
       await prisma.$transaction(async (tx) => {
-        const order = await tx.order.findUniqueOrThrow({ where: { id: orderId }, select: { totalSellIdr: true } });
+        const locked = await tx.$queryRaw<Array<{ id: bigint; total_sell_idr: bigint }>>`
+          SELECT id, total_sell_idr FROM orders WHERE id = ${orderId} FOR UPDATE
+        `;
+        const order = locked[0];
+        if (!order) throw new RefundActionError("not_found", "Order tidak ditemukan.", 404);
         await transitionOrderStatus(tx, {
           orderId,
           toStatus: "PERLU_REFUND",
@@ -85,9 +109,9 @@ export async function POST(
           update: {},
           create: {
             orderId,
-            amountIdr: order.totalSellIdr,
+            amountIdr: BigInt(order.total_sell_idr),
             reason: note || "Keputusan manual admin.",
-            status: "MENUNGGU",
+            status: "DIMINTA",
           },
         });
       });
@@ -95,56 +119,44 @@ export async function POST(
       return Response.json({ ok: true, status: "PERLU_REFUND" });
     }
 
-    if (action === "complete_refund") {
-      if (!proof) {
-        return Response.json(
-          { error: { code: "proof_required", message: "Bukti refund (link/catatan transfer) wajib diisi." } },
-          { status: 400 }
-        );
-      }
-      await prisma.$transaction(async (tx) => {
-        const existingRefund = await tx.refund.findUnique({ where: { orderId } });
-        if (existingRefund?.status === "SELESAI") {
-          throw new Error("REFUND_ALREADY_DONE");
-        }
-        const order = await tx.order.findUniqueOrThrow({ where: { id: orderId }, select: { totalSellIdr: true } });
-        await transitionOrderStatus(tx, {
-          orderId,
-          toStatus: "DIREFUND",
-          actorType: "admin",
-          actorId: adminIdStr,
-          note: note || "Refund manual selesai.",
-        });
-        await tx.refund.upsert({
-          where: { orderId },
-          update: {
-            status: "SELESAI",
-            proofUrlOrNote: proof,
-            processedBy: session.adminId,
-            processedAt: new Date(),
-          },
-          create: {
-            orderId,
-            amountIdr: order.totalSellIdr,
-            reason: note || "Refund manual admin.",
-            status: "SELESAI",
-            proofUrlOrNote: proof,
-            processedBy: session.adminId,
-            processedAt: new Date(),
-          },
-        });
+    if (action === "refund") {
+      const result = await executeMidtransRefund({
+        orderId,
+        adminId: session.adminId,
+        reason,
+        confirmOrderCode,
+        confirmPaidKopsu,
       });
-      await logAdminAudit({ adminId: session.adminId, action, targetType: "order", targetId: id, ipAddress: ip });
-      return Response.json({ ok: true, status: "DIREFUND" });
+      await logAdminAudit({ adminId: session.adminId, action, targetType: "order", targetId: id, meta: result, ipAddress: ip });
+      return Response.json(result);
+    }
+
+    if (action === "refund_check") {
+      const result = await checkMidtransRefundStatus(orderId, "admin", adminIdStr);
+      await logAdminAudit({ adminId: session.adminId, action, targetType: "order", targetId: id, meta: result, ipAddress: ip });
+      return Response.json({ ok: true, ...result });
+    }
+
+    if (action === "refund_manual" || action === "complete_refund") {
+      const result = await recordManualRefund({
+        orderId,
+        adminId: session.adminId,
+        reason,
+        manualReference,
+        confirmOrderCode: action === "refund_manual" ? confirmOrderCode : undefined,
+        confirmPaidKopsu: action === "refund_manual" ? confirmPaidKopsu : undefined,
+      });
+      await logAdminAudit({ adminId: session.adminId, action, targetType: "order", targetId: id, meta: result, ipAddress: ip });
+      return Response.json(result);
     }
 
     return Response.json({ error: { code: "invalid_action", message: "Aksi tidak dikenali." } }, { status: 400 });
   } catch (err) {
+    if (err instanceof RefundActionError) {
+      return Response.json({ error: { code: err.code, message: err.message } }, { status: err.httpStatus });
+    }
     if (err instanceof InvalidOrderTransitionError) {
       return Response.json({ error: { code: "invalid_transition", message: err.message } }, { status: 409 });
-    }
-    if (err instanceof Error && err.message === "REFUND_ALREADY_DONE") {
-      return Response.json({ error: { code: "refund_exists", message: "Refund sudah selesai sebelumnya." } }, { status: 409 });
     }
     return Response.json({ error: { code: "internal_error", message: "Gagal memproses aksi admin." } }, { status: 500 });
   }

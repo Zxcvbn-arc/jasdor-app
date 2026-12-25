@@ -5,6 +5,7 @@ import { ChevronDown, X } from "lucide-react";
 import { MenuItem } from "@/types/store";
 import { formatRupiah } from "@/lib/format";
 import { calculateKopsuUnitPrice, isOptionGroupVisible } from "@/lib/kopsu";
+import { fixSelection, hasVariant, selectionUpTo } from "@/lib/kopsuOptions";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { MenuImage } from "@/components/ui/MenuImage";
 
@@ -70,6 +71,10 @@ export function ProductCustomizer({
     return calculateKopsuUnitPrice(item, selectedOptions);
   }, [item, selectedOptions]);
 
+  const visibleSelection = Object.fromEntries(
+    visibleGroups.map((g) => [g.id, selectedOptions[g.id] ?? []])
+  );
+  const unavailable = item.soldOut || !hasVariant(item, visibleSelection);
   const priceDeltaFromBase = unitPrice - item.price;
   const unitOfficialPrice = Math.max(unitPrice, item.officialPrice + priceDeltaFromBase);
   const totalPrice = unitPrice * quantity;
@@ -83,7 +88,7 @@ export function ProductCustomizer({
     setSelectedOptions((prev) => {
       const current = prev[groupId] ?? [];
       if (type === "radio") {
-        return { ...prev, [groupId]: [choiceId] };
+        return fixSelection(item, { ...prev, [groupId]: [choiceId] });
       }
       if (current.includes(choiceId)) {
         return { ...prev, [groupId]: current.filter((id) => id !== choiceId) };
@@ -98,7 +103,7 @@ export function ProductCustomizer({
   const content = (
     <div className="flex min-h-[90vh] w-full  flex-col overflow-hidden rounded-[24px] bg-[#f2fcf8] shadow-2xl lg:grid lg:max-w-[920px] lg:grid-cols-[340px_1fr]">
       {/* Left Hero */}
-      <div className="flex flex-col justify-between bg-[#dbefe8] p-5">
+      <div className="flex flex-col justify-between  p-5">
         <div className="flex items-center justify-between">
           <button
             type="button"
@@ -112,7 +117,7 @@ export function ProductCustomizer({
             {mode === "page" ? "UBAH PESANAN" : "TAMBAH KE KERANJANG"}
           </span>
         </div>
-        <div className="my-5 grid h-60 place-items-center overflow-hidden rounded-[18px] bg-white shadow-sm">
+        <div className="my-5 grid h-72 place-items-center overflow-hidden rounded-[18px] bg-white shadow-sm">
           <MenuImage
             brandId={item.brandId}
             name={item.name}
@@ -197,11 +202,14 @@ export function ProductCustomizer({
                     <div className="mt-3 flex flex-wrap gap-2">
                       {group.choices.map((choice) => {
                         const active = chosen.includes(choice.id);
+                        const disabled =
+                          choice.soldOut ||
+                          !hasVariant(item, selectionUpTo(item, selectedOptions, group.id, choice.id));
                         return (
                           <button
                             key={choice.id}
                             type="button"
-                            disabled={choice.soldOut}
+                            disabled={disabled}
                             onClick={() =>
                               handleToggleChoice(
                                 group.id,
@@ -214,7 +222,7 @@ export function ProductCustomizer({
                               active
                                 ? "border-[#08775c] bg-[#08775c] text-white"
                                 : "border-[#e4f4ef] bg-[#f2fcf8] text-[#0f3b30]"
-                            } ${choice.soldOut ? "cursor-not-allowed opacity-45 line-through" : ""}`}
+                            } ${disabled ? "cursor-not-allowed opacity-45 line-through" : ""}`}
                           >
                             {choice.label}
                             {choice.priceDelta > 0 && ` (+${formatRupiah(choice.priceDelta)})`}
@@ -255,10 +263,10 @@ export function ProductCustomizer({
           />
           <button
             type="button"
-            disabled={isStoreClosed || loadingOptions}
+            disabled={isStoreClosed || loadingOptions || unavailable}
             onClick={() =>
               onSubmit({
-                selectedOptions,
+                selectedOptions: visibleSelection,
                 quantity,
                 note,
                 unitPrice,
@@ -271,6 +279,8 @@ export function ProductCustomizer({
               ? "Toko lagi tutup"
               : loadingOptions
               ? "Memuat opsi..."
+              : unavailable
+              ? "Tidak tersedia"
               : `${mode === "page" ? "Simpan" : "Tambah"} · ${formatRupiah(totalPrice)}`}
           </button>
         </div>

@@ -7,13 +7,12 @@ export const STORE_INFO = {
   whatsappChannelUrl: "https://whatsapp.com/channel/0029Vb7am5384Om8zCqUU82t",
   footerText: "Pesanan diproses oleh jasdor.",
 };
-
 export const BRANDS: Brand[] = [
   {
     id: "kopken",
     name: "Kopi Kenangan",
     shortCode: "KK",
-    statusText: "Kopi Kenangan · Cek outlet & menu live",
+    statusText: "Kopi Kenangan · Bikin hari penuh kenangan",
     openOutletCount: 0,
     requiresAccount: true,
   },
@@ -21,7 +20,7 @@ export const BRANDS: Brand[] = [
     id: "tomoro",
     name: "Tomoro Coffee",
     shortCode: "TM",
-    statusText: "583 outlet buka",
+    statusText: "TOMORO · Coffee for Everyone",
     openOutletCount: 583,
     requiresAccount: true,
   },
@@ -29,7 +28,7 @@ export const BRANDS: Brand[] = [
     id: "janjiw",
     name: "Janji Jiwa",
     shortCode: "JJ",
-    statusText: "Janji Jiwa · Cek outlet & menu live",
+    statusText: "Janji Jiwa · Kopi dari Hati",
     openOutletCount: 0,
     requiresAccount: true,
   },
@@ -37,7 +36,7 @@ export const BRANDS: Brand[] = [
     id: "fore",
     name: "Fore Coffee",
     shortCode: "FR",
-    statusText: "400 outlet buka · Tanpa akun",
+    statusText: "Fore Coffee · A World of Quality Coffee",
     openOutletCount: 400,
     requiresAccount: false,
   },
@@ -45,7 +44,7 @@ export const BRANDS: Brand[] = [
     id: "chagee",
     name: "Chagee",
     shortCode: "CG",
-    statusText: "Chagee · Cek outlet & menu live",
+    statusText: "CHAGEE · Modern Tea, Timeless Moments",
     openOutletCount: 120,
     requiresAccount: true,
   },
@@ -53,12 +52,11 @@ export const BRANDS: Brand[] = [
     id: "mixue",
     name: "Mixue",
     shortCode: "MX",
-    statusText: "Mixue · Cek outlet & menu live",
+    statusText: "Mixue · I Love You, You Love Me",
     openOutletCount: 500,
     requiresAccount: true,
   },
 ];
-
 export const WIFI_OUTLETS = [
   { brand: "Kopi Kenangan", code: "KK", ssid: "kopikenangan", password: "NgopiPenuhCinta=24" },
   { brand: "Tomoro", code: "TM", ssid: "Tomoro Coffee", password: "TerimaKasih" },

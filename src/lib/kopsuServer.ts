@@ -7,6 +7,10 @@ interface CacheEntry {
 
 const menuCache = new Map<string, CacheEntry>();
 const pendingRequests = new Map<string, Promise<ProxyResult>>();
+const visitorRateBuckets = new Map<string, { count: number; resetAt: number }>();
+
+const VISITOR_RATE_LIMIT_PER_MIN = 30;
+const VISITOR_RATE_WINDOW_MS = 60_000;
 
 export interface ProxyResult {
   data: unknown;
@@ -19,12 +23,42 @@ export function getKopsuApiKey(): string | null {
   return key ? key : null;
 }
 
+/**
+ * Extracts visitor IP strictly from trusted hosting headers.
+ * Never trusts raw `x-forwarded-for` because clients can spoof it.
+ */
 export function getClientIp(request: Request): string {
   return (
+    request.headers.get("cf-connecting-ip")?.trim() ||
     request.headers.get("x-real-ip")?.trim() ||
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     ""
   );
+}
+
+export function checkMenuVisitorRateLimit(visitorIp: string): {
+  allowed: boolean;
+  retryAfterSeconds: number;
+} {
+  if (!visitorIp) return { allowed: true, retryAfterSeconds: 0 };
+  const now = Date.now();
+  if (visitorRateBuckets.size > 500) {
+    for (const [key, bucket] of visitorRateBuckets.entries()) {
+      if (bucket.resetAt <= now) visitorRateBuckets.delete(key);
+    }
+  }
+  const existing = visitorRateBuckets.get(visitorIp);
+  if (!existing || existing.resetAt <= now) {
+    visitorRateBuckets.set(visitorIp, { count: 1, resetAt: now + VISITOR_RATE_WINDOW_MS });
+    return { allowed: true, retryAfterSeconds: 0 };
+  }
+  if (existing.count >= VISITOR_RATE_LIMIT_PER_MIN) {
+    return {
+      allowed: false,
+      retryAfterSeconds: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
+    };
+  }
+  existing.count += 1;
+  return { allowed: true, retryAfterSeconds: 0 };
 }
 
 export function missingKeyResponse(): Response {
@@ -89,13 +123,17 @@ export async function fetchKopsuMenuCached(path: string, visitorIp: string): Pro
       }));
 
       if (res.ok) {
+        const now = Date.now();
+        for (const [k, v] of menuCache.entries()) {
+          if (v.until <= now) menuCache.delete(k);
+        }
         if (menuCache.size >= 200) {
           const firstKey = menuCache.keys().next().value;
           if (firstKey) menuCache.delete(firstKey);
         }
         menuCache.set(path, {
           data,
-          until: Date.now() + getMenuTtlSeconds(path) * 1000,
+          until: now + getMenuTtlSeconds(path) * 1000,
         });
       }
 

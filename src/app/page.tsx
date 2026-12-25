@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -19,6 +19,7 @@ import {
   Share2,
   ShoppingCart,
   Star,
+  Wifi,
 } from "lucide-react";
 import { toast } from "sonner";
 import { StoreShell } from "@/components/layout/StoreShell";
@@ -26,12 +27,33 @@ import { Callout } from "@/components/ui/Callout";
 import { BRANDS, OUTLETS, STORE_INFO, WIFI_OUTLETS } from "@/data/storeData";
 import { useCart } from "@/context/CartContext";
 import CartButton from "@/components/ui/CartButton";
+import type { Outlet } from "@/types/store";
 
 const HOW_STEPS = [
-  { num: "01", title: "Cari favoritmu", desc: "Pilih brand, outlet, dan menu yang kamu mau.", Icon: Star },
-  { num: "02", title: "Kirim lewat chat", desc: "Pesananmu dirangkum otomatis ke WhatsApp.", Icon: MessageCircle },
-  { num: "03", title: "Selesaikan pembayaran", desc: "Bayar sesuai nominal yang tertera di chat.", Icon: QrCode },
-  { num: "04", title: "Tunggu kabar, lalu ambil", desc: "Ambil pesanan langsung di outlet pilihanmu.", Icon: Bell },
+  {
+    num: "01",
+    title: "Cari favoritmu",
+    desc: "Pilih brand dan outlet tempat ambil, lalu tentukan minuman berikut rasanya.",
+    Icon: Star,
+  },
+  {
+    num: "02",
+    title: "Kirim lewat chat",
+    desc: "Tekan Kirim pesanan. Pesan untuk jasdor_nugraha sudah tertulis otomatis, cukup dikirim tanpa diedit.",
+    Icon: MessageCircle,
+  },
+  {
+    num: "03",
+    title: "Selesaikan pembayaran",
+    desc: "Bayar sesuai total yang tertera. Pesananmu mulai dibuat begitu pembayaran diterima.",
+    Icon: QrCode,
+  },
+  {
+    num: "04",
+    title: "Tunggu kabar, lalu ambil",
+    desc: "Status dan nomor antrean ada di halaman pesanan. Kalau sudah siap, langsung ambil di outlet.",
+    Icon: Bell,
+  },
 ];
 
 const BRAND_LOGOS: Record<string, string> = {
@@ -53,11 +75,58 @@ const BRAND_TINTS = [
 const displayFont = { fontFamily: 'var(--font-jasdor-manis-display), "Fredoka", system-ui, sans-serif' };
 
 export default function HomePage() {
+  const [wifiOutlets, setWifiOutlets] = useState(WIFI_OUTLETS);
   const router = useRouter();
-  const { setSelectedBrandById, setSelectedOutlet, orders } = useCart();
+  const {
+    selectedOutlet,
+    cartOwner,
+    totalItems,
+    setSelectedBrandById,
+    setSelectedOutlet,
+    orders,
+  } = useCart();
   const [locating, setLocating] = useState(false);
   const [showNearbyDropdown, setShowNearbyDropdown] = useState(false);
   const [locationQuery, setLocationQuery] = useState("");
+  const [pendingCartSwitch, setPendingCartSwitch] = useState<
+    { outlet: Outlet; targetName: string } | { brandId: string; targetName: string } | null
+  >(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch("/api/wifi", { cache: "no-store", signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((outlets: unknown) => {
+        if (Array.isArray(outlets) && outlets.length > 0) {
+          setWifiOutlets(outlets as typeof WIFI_OUTLETS);
+        }
+      })
+      .catch(() => {
+        // Keep the locally configured passwords if the scraper is unavailable.
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  const selectOutlet = (outlet: Outlet) => {
+    const changesCartOwner =
+      cartOwner?.merchantId !== outlet.brandId || cartOwner?.outletId !== outlet.id;
+    if (totalItems > 0 && changesCartOwner) {
+      setPendingCartSwitch({ outlet, targetName: outlet.name });
+      setShowNearbyDropdown(false);
+      return;
+    }
+    if (setSelectedOutlet(outlet)) router.push("/menu");
+  };
+
+  const selectBrand = (brandId: string, targetName: string) => {
+    if (totalItems > 0 && cartOwner?.merchantId !== brandId) {
+      setPendingCartSwitch({ brandId, targetName });
+      return;
+    }
+    if (setSelectedBrandById(brandId)) router.push("/outlet");
+  };
 
   const normalizedQuery = locationQuery.trim().toLowerCase();
   const nearbyOutlets = [...OUTLETS]
@@ -222,9 +291,7 @@ export default function HomePage() {
                         type="button"
                         disabled={!outlet.isOpen}
                         onClick={() => {
-                          setSelectedBrandById(outlet.brandId);
-                          setSelectedOutlet(outlet);
-                          router.push("/menu");
+                          selectOutlet(outlet);
                         }}
                         className={`flex w-full items-center justify-between gap-3 border-0 bg-transparent px-3.5 py-3 text-left transition ${outlet.isOpen
                           ? "cursor-pointer hover:bg-[#08775c]/[0.06]"
@@ -276,10 +343,7 @@ export default function HomePage() {
           <button
             key={brand.id}
             type="button"
-            onClick={() => {
-              setSelectedBrandById(brand.id);
-              router.push("/outlet");
-            }}
+            onClick={() => selectBrand(brand.id, brand.name)}
             className={`flex min-h-[76px] cursor-pointer items-center gap-3 rounded-[24px] border-0 p-3 text-left shadow-[0_2px_10px_rgba(15,59,48,0.08)] transition hover:brightness-[0.97] active:translate-y-px active:scale-[0.99] ${BRAND_TINTS[idx % 4]}`}
           >
             <div
@@ -321,7 +385,7 @@ export default function HomePage() {
         WiFi outlet <span className="text-[11px] font-normal text-[#53756c]">Ketuk untuk menyalin password</span>
       </h2>
       <div className="mx-[18px] mb-3 grid overflow-hidden rounded-[24px] bg-white shadow-[0_2px_10px_rgba(15,59,48,0.08)] divide-y divide-[#dbefe8] md:grid-flow-col md:auto-cols-fr md:divide-x md:divide-y-0">
-        {WIFI_OUTLETS.map((wifi) => (
+        {wifiOutlets.map((wifi) => (
           <button
             key={wifi.ssid}
             type="button"
@@ -329,11 +393,24 @@ export default function HomePage() {
             className="flex w-full cursor-pointer items-center justify-between gap-2.5 border-0 bg-transparent px-3.5 py-3 text-left transition hover:bg-[#08775c]/[0.06]"
           >
             <div className="flex items-center gap-3">
-              <span className="grid h-[30px] w-[52px] place-items-center rounded-lg bg-[#dbefe8] text-[11px] font-extrabold text-[#0f3b30]">
-                {wifi.code}
+              <span className="grid h-[30px] w-[52px] shrink-0 place-items-center overflow-hidden rounded-lg bg-white p-1">
+                <Image
+                  src={
+                    wifi.code === "KK"
+                      ? BRAND_LOGOS.kopken
+                      : wifi.code === "TM"
+                        ? BRAND_LOGOS.tomoro
+                        : BRAND_LOGOS.fore
+                  }
+                  alt={`Logo ${wifi.brand}`}
+                  width={52}
+                  height={30}
+                  className="h-full w-full object-contain"
+                />
               </span>
               <div>
-                <span className="mb-0.5 block text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#065844]">
+                <span className="mb-0.5 flex items-center justify-center gap-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#065844]">
+                  <Wifi size={10} className="mb-1 text-[#08775c]" />
                   {wifi.ssid}
                 </span>
                 <span className="flex items-center gap-1.5 text-[13px] font-extrabold leading-[1.4] text-[#0f3b30]">
@@ -441,39 +518,46 @@ export default function HomePage() {
       />
 
       {/* 7. How It Works */}
-      <section className="mx-[18px] mb-4 mt-2 rounded-[24px] bg-white p-5 shadow-[0_2px_10px_rgba(15,59,48,0.08)]">
+      <section className="mx-[18px] mb-4 mt-2 rounded-[24px] p-5 ">
         <div className="text-center">
           <span className="inline-block rounded-full bg-[#0f3b30] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white">
             Panduan singkat
           </span>
-          <h2 className="mt-2 text-[20px] font-semibold text-[#0f3b30]" style={displayFont}>
+
+          <h2
+            className="mt-2 text-[20px] font-semibold text-[#0f3b30]"
+            style={displayFont}
+          >
             Empat langkah sampai kopimu siap.
           </h2>
         </div>
 
-        <ol className="mt-4 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2">
+        <ol className="mt-5 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2">
           {HOW_STEPS.map(({ num, title, desc, Icon }) => (
             <li
               key={num}
-              className="flex items-start gap-3 rounded-[18px] bg-[#f2fcf8] p-3.5"
+              className="flex items-center gap-3 rounded-[18px] border border-[#e4f4ef] bg-[#ffffff] p-3.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_4px_12px_rgba(15,59,48,0.08)]"
             >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#08775c] text-white">
-                <Icon size={16} />
+              <span className="text-[11px] font-extrabold text-[#9bb9ae]">
+                {num}
               </span>
-              <div>
-                <span className="text-[10px] font-extrabold text-[#065844]">
-                  {num}
-                </span>
-                <h3 className="m-0 text-[14px] font-extrabold text-[#0f3b30]">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#08775c] text-white">
+                <Icon size={18} strokeWidth={2.1} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h3 className="m-0 text-[13px] font-extrabold text-[#0f3b30]">
                   {title}
                 </h3>
-                <p className="m-0 mt-0.5 text-[12px] text-[#53756c]">{desc}</p>
+                <p className="m-0 mt-1 text-[11px] leading-relaxed text-[#53756c]">
+                  {desc}
+                </p>
               </div>
             </li>
           ))}
         </ol>
 
-        <aside className="mt-4 flex items-start gap-3 rounded-[18px] bg-[#dbefe8] p-3.5 text-[12px]">
+
+        <aside className="mt-4 flex items-start gap-3 rounded-[18px] bg-[#bcefdd] p-3.5 text-[12px]">
           <Lightbulb size={18} className="mt-0.5 shrink-0 text-[#08775c]" />
           <div>
             <strong className="block text-[#0f3b30]">Perlu diingat</strong>
@@ -483,6 +567,52 @@ export default function HomePage() {
           </div>
         </aside>
       </section>
+
+      {pendingCartSwitch && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="home-cart-switch-title"
+            className="w-full max-w-sm space-y-3 rounded-[24px] bg-white p-5 shadow-2xl"
+          >
+            <h2 id="home-cart-switch-title" className="m-0 text-[16px] font-extrabold text-[#0f3b30]">
+              Pindah merchant atau outlet?
+            </h2>
+            <p className="m-0 text-[13px] text-[#53756c]">
+              Keranjang saat ini berisi <strong>{totalItems} item</strong> dari{" "}
+              <strong>{selectedOutlet?.name ?? "outlet sebelumnya"}</strong>. Pindah ke{" "}
+              <strong>{pendingCartSwitch.targetName}</strong> akan mengosongkan keranjang. Lanjutkan?
+            </p>
+            <div className="flex gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setPendingCartSwitch(null)}
+                className="min-h-11 flex-1 cursor-pointer rounded-full bg-[#f2fcf8] px-4 text-[13px] font-extrabold text-[#065844]"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const action = pendingCartSwitch;
+                  if (!action) return;
+                  setPendingCartSwitch(null);
+                  const changed = "outlet" in action
+                    ? setSelectedOutlet(action.outlet, true)
+                    : setSelectedBrandById(action.brandId, true);
+                  if (!changed) return;
+                  toast("Keranjang dikosongkan karena berpindah pilihan.");
+                  router.push("outlet" in action ? "/menu" : "/outlet");
+                }}
+                className="min-h-11 flex-1 cursor-pointer rounded-full bg-[#b42318] px-4 text-[13px] font-extrabold text-white"
+              >
+                Lanjutkan
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </StoreShell>
   );
 }

@@ -30,10 +30,20 @@ enum ActorType {
   cron
 }
 
+enum RefundChannel {
+  MIDTRANS_DIRECT
+  MIDTRANS_STANDARD
+  MANUAL
+}
+
 enum RefundStatus {
-  MENUNGGU
-  SELESAI
-  DITOLAK
+  DIMINTA
+  MENGIRIM
+  DITERIMA
+  TERKONFIRMASI
+  GAGAL
+  TIDAK_PASTI
+  PARTIAL_REVIEW
 }
 
 model Admin {
@@ -164,6 +174,8 @@ model Payment {
   gatewayFeeIdr         BigInt         @default(0) @map("gateway_fee_idr")
   gatewayFeeIsEstimate  Boolean        @default(true) @map("gateway_fee_is_estimate")
   paymentType           String?        @map("payment_type") @db.VarChar(64)
+  acquirer              String?        @db.VarChar(32)
+  settlementTime        DateTime?      @map("settlement_time") @db.Timestamp(3)
   status                String         @default("pending") @db.VarChar(32)
   paidAt                DateTime?      @map("paid_at") @db.Timestamp(3)
   expiresAt             DateTime       @map("expires_at") @db.Timestamp(3)
@@ -211,19 +223,30 @@ model OrderStatusHistory {
 }
 
 model Refund {
-  id             BigInt       @id @default(autoincrement())
-  orderId        BigInt       @unique @map("order_id")
-  amountIdr      BigInt       @map("amount_idr")
-  reason         String       @db.VarChar(255)
-  status         RefundStatus @default(MENUNGGU)
-  proofUrlOrNote String?      @map("proof_url_or_note") @db.Text
-  processedBy    BigInt?      @map("processed_by")
-  processedAt    DateTime?    @map("processed_at") @db.Timestamp(3)
-  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamp(3)
-  updatedAt      DateTime     @updatedAt @map("updated_at") @db.Timestamp(3)
+  id                 BigInt         @id @default(autoincrement())
+  orderId            BigInt         @unique @map("order_id")
+  refundKey          String?        @unique @map("refund_key") @db.VarChar(64)
+  amountIdr          BigInt         @map("amount_idr")
+  channel            RefundChannel?
+  reason             String         @db.VarChar(255)
+  status             RefundStatus   @default(DIMINTA)
+  midtransStatusCode String?        @map("midtrans_status_code") @db.VarChar(16)
+  midtransMessage    String?        @map("midtrans_message") @db.VarChar(255)
+  chargebackId       String?        @map("chargeback_id") @db.VarChar(64)
+  attempts           Int            @default(0) @db.Integer
+  firstAttemptAt     DateTime?      @map("first_attempt_at") @db.Timestamp(3)
+  bankConfirmedAt    DateTime?      @map("bank_confirmed_at") @db.Timestamp(3)
+  manualReference    String?        @map("manual_reference") @db.VarChar(128)
+  keyHistoryJson     Json?          @map("key_history_json")
+  needsReview        Boolean        @default(false) @map("needs_review")
+  proofUrlOrNote     String?        @map("proof_url_or_note") @db.Text
+  processedBy        BigInt?        @map("processed_by")
+  processedAt        DateTime?      @map("processed_at") @db.Timestamp(3)
+  createdAt          DateTime       @default(now()) @map("created_at") @db.Timestamp(3)
+  updatedAt          DateTime       @updatedAt @map("updated_at") @db.Timestamp(3)
 
-  order          Order        @relation(fields: [orderId], references: [id], onDelete: Restrict)
-  admin          Admin?       @relation(fields: [processedBy], references: [id], onDelete: SetNull)
+  order              Order          @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  admin              Admin?         @relation(fields: [processedBy], references: [id], onDelete: SetNull)
 
   @@index([status, createdAt])
   @@map("refunds")

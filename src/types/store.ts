@@ -159,6 +159,8 @@ export interface MenuItem {
 
 export interface CartItem {
   cartItemId: string;
+  merchantId: string;
+  outletId: string;
   menuItem: MenuItem;
   quantity: number;
   selectedOptions: Record<string, string[]>;

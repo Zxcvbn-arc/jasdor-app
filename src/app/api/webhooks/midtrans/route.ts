@@ -1,16 +1,18 @@
-import { createHash } from "node:crypto";
 import { prisma } from "@/lib/prisma";
 import {
+  computeMidtransEventHash,
   getMidtransConfig,
   getMidtransTransactionStatus,
   mapMidtransStatusToAction,
   parseMidtransGrossAmount,
+  parseMidtransTimestamp,
   verifyMidtransSignature,
 } from "@/lib/midtrans";
 import { calculateGatewayFeeEstimateBigInt } from "@/lib/pricing";
 import { getPricingSettings } from "@/lib/settingsServer";
 import { transitionOrderStatus } from "@/lib/orderState";
 import { dispatchOrderToKopsu } from "@/lib/kopsuDispatch";
+import { syncRefundFromMidtransStatus } from "@/lib/refund";
 
 export async function POST(request: Request) {
   let payload: Record<string, unknown>;
@@ -57,18 +59,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "invalid_gross_amount" }, { status: 400 });
   }
 
-  const eventHash = createHash("sha256")
-    .update(
-      JSON.stringify({
-        order_id: verifiedStatus.order_id,
-        transaction_id: verifiedStatus.transaction_id ?? "",
-        transaction_status: verifiedStatus.transaction_status,
-        fraud_status: verifiedStatus.fraud_status ?? "",
-        gross_amount: verifiedStatus.gross_amount,
-        status_code: verifiedStatus.status_code,
-      })
-    )
-    .digest("hex");
+  const eventHash = computeMidtransEventHash(verifiedStatus);
 
   const { qrisFeeBps } = await getPricingSettings();
   const action = mapMidtransStatusToAction(
@@ -137,15 +128,22 @@ export async function POST(request: Request) {
       const feeEstimate = calculateGatewayFeeEstimateBigInt(verifiedAmount, qrisFeeBps);
 
       if (action === "paid") {
+        // Never regress an already-refunded order on a late settlement webhook
+        if (order.status === "DIREFUND") {
+          return;
+        }
+        const settlementTime = parseMidtransTimestamp(verifiedStatus.settlement_time);
         await tx.payment.update({
           where: { id: payment.id },
           data: {
             status: verifiedStatus.transaction_status.slice(0, 32),
             midtransTransactionId: verifiedStatus.transaction_id?.slice(0, 64) ?? null,
             paymentType: verifiedStatus.payment_type?.slice(0, 64) ?? null,
+            acquirer: verifiedStatus.acquirer?.slice(0, 32) ?? null,
+            settlementTime,
             gatewayFeeIdr: feeEstimate,
             gatewayFeeIsEstimate: true,
-            paidAt: new Date(),
+            paidAt: settlementTime ?? new Date(),
           },
         });
 
@@ -176,7 +174,7 @@ export async function POST(request: Request) {
               orderId: order.id,
               amountIdr: BigInt(order.total_sell_idr),
               reason: "Pembayaran diterima setelah batas waktu/batal.",
-              status: "MENUNGGU",
+              status: "DIMINTA",
             },
           });
         }
@@ -195,9 +193,16 @@ export async function POST(request: Request) {
           });
         }
       } else if (action === "refunded") {
-        await tx.payment.update({
-          where: { id: payment.id },
-          data: { status: verifiedStatus.transaction_status.slice(0, 32) },
+        await syncRefundFromMidtransStatus(tx, {
+          order: {
+            id: order.id,
+            status: order.status,
+            totalSellIdr: BigInt(order.total_sell_idr),
+          },
+          payment: { id: payment.id, amountIdr: BigInt(payment.amount_idr) },
+          verifiedStatus,
+          actorType: "webhook",
+          actorId: verifiedStatus.transaction_id ?? null,
         });
       }
       // action === "pending": intentionally NEVER regress status of an already paid/later order.

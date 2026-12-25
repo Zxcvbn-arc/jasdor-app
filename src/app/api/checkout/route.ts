@@ -143,6 +143,24 @@ export async function POST(request: Request) {
       );
     }
     const r = raw as Record<string, unknown>;
+    const itemMerchantId = typeof r.merchantId === "string" ? r.merchantId.trim() : "";
+    const itemOutletId = typeof r.outletId === "string" ? r.outletId.trim() : "";
+    if (
+      !itemMerchantId ||
+      !itemOutletId ||
+      itemMerchantId !== merchantId ||
+      itemOutletId !== outletId
+    ) {
+      return Response.json(
+        {
+          error: {
+            code: "mixed_outlet_cart",
+            message: "Satu pesanan hanya boleh berisi menu dari satu merchant dan satu outlet.",
+          },
+        },
+        { status: 400 }
+      );
+    }
     const productId = typeof r.productId === "string" ? r.productId.trim() : "";
     const qty = typeof r.qty === "number" && Number.isInteger(r.qty) ? r.qty : 0;
     const note = typeof r.note === "string" ? r.note.trim().slice(0, 255) : undefined;
@@ -240,6 +258,12 @@ export async function POST(request: Request) {
       );
     }
     const detail = detailRes.data as KopsuProductDetail;
+    if (detail.merchant !== merchantId || detail.outlet_id !== outletId) {
+      return Response.json(
+        { error: { code: "mixed_outlet_cart", message: "Detail menu tidak cocok dengan merchant atau outlet yang dipilih." } },
+        { status: 409 }
+      );
+    }
     if (detail.sold_out) {
       return Response.json(
         { error: { code: "sold_out", message: `Menu ${detail.name} sedang habis di outlet ini.` } },

@@ -11,11 +11,11 @@ import CartButton from "@/components/ui/CartButton";
 import { OUTLETS } from "@/data/storeData";
 import { useCart } from "@/context/CartContext";
 import { fetchOutlets } from "@/lib/kopsuClient";
-import { Outlet } from "@/types/store";
+import type { Outlet } from "@/types/store";
 
 export default function OutletPage() {
   const router = useRouter();
-  const { selectedBrand, selectedOutlet, setSelectedOutlet } = useCart();
+  const { selectedBrand, selectedOutlet, cartOwner, setSelectedOutlet, totalItems } = useCart();
   const [query, setQuery] = useState("");
   const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [outlets, setOutlets] = useState<Outlet[]>(() =>
@@ -24,21 +24,33 @@ export default function OutletPage() {
   const [loading, setLoading] = useState(false);
   const [dataSource, setDataSource] = useState<"api" | "local">("local");
   const [apiNotice, setApiNotice] = useState<string | null>(null);
+  const [pendingOutlet, setPendingOutlet] = useState<Outlet | null>(null);
 
   const loadOutlets = useCallback(
-    async (searchText: string, loc: { lat: number; lng: number } | null, notify = false) => {
+    async (
+      searchText: string,
+      loc: { lat: number; lng: number } | null,
+      notify = false,
+      signal?: AbortSignal
+    ) => {
       setLoading(true);
       try {
-        const live = await fetchOutlets(selectedBrand.id, {
-          q: searchText,
-          lat: loc?.lat,
-          lng: loc?.lng,
-        });
+        const live = await fetchOutlets(
+          selectedBrand.id,
+          {
+            q: searchText,
+            lat: loc?.lat,
+            lng: loc?.lng,
+          },
+          signal
+        );
+        if (signal?.aborted) return;
         setOutlets(live);
         setDataSource("api");
         setApiNotice(null);
         if (notify) toast("Daftar outlet diperbarui dari API.");
       } catch (err) {
+        if (signal?.aborted || (err instanceof Error && err.name === "AbortError")) return;
         const fallback = OUTLETS.filter((o) => o.brandId === selectedBrand.id).filter(
           (o) =>
             o.name.toLowerCase().includes(searchText.toLowerCase()) ||
@@ -50,17 +62,25 @@ export default function OutletPage() {
         setApiNotice(`${message} Menampilkan data lokal.`);
         if (notify) toast("Menampilkan data outlet lokal.");
       } finally {
-        setLoading(false);
+        if (!signal?.aborted) setLoading(false);
       }
     },
     [selectedBrand.id]
   );
 
   useEffect(() => {
+    const trimmed = query.trim();
+    // Skip single-character text queries to avoid wasting menu quota
+    if (trimmed.length === 1 && !coords) return;
+
+    const controller = new AbortController();
     const timer = setTimeout(() => {
-      loadOutlets(query, coords);
-    }, 300);
-    return () => clearTimeout(timer);
+      void loadOutlets(trimmed, coords, false, controller.signal);
+    }, 350);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [query, coords, loadOutlets]);
 
   const handleUseLocation = () => {
@@ -134,63 +154,68 @@ export default function OutletPage() {
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           {loading && outlets.length === 0
             ? Array.from({ length: 4 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="h-24 animate-pulse rounded-[20px] bg-white p-4 shadow-[0_2px_10px_rgba(15,59,48,0.08)]"
-                />
-              ))
+              <div
+                key={i}
+                className="h-24 animate-pulse rounded-[20px] bg-white p-4 shadow-[0_2px_10px_rgba(15,59,48,0.08)]"
+              />
+            ))
             : outlets.map((outlet) => {
-                const isSelected = selectedOutlet?.id === outlet.id;
-                return (
-                  <button
-                    key={outlet.id}
-                    type="button"
-                    disabled={!outlet.isOpen}
-                    onClick={() => {
-                      setSelectedOutlet(outlet);
-                      router.push("/menu");
-                    }}
-                    className={`flex flex-col items-start gap-1.5 rounded-[20px] bg-white p-4 text-left shadow-[0_2px_10px_rgba(15,59,48,0.08)] transition ${
-                      !outlet.isOpen
-                        ? "cursor-not-allowed opacity-55"
-                        : "cursor-pointer hover:bg-[#08775c]/[0.06] active:scale-[0.99]"
+              const isSelected = selectedOutlet?.id === outlet.id;
+              return (
+                <button
+                  key={outlet.id}
+                  type="button"
+                  disabled={!outlet.isOpen}
+                  onClick={() => {
+                    const isDifferentOutlet =
+                      cartOwner?.outletId !== outlet.id ||
+                      cartOwner?.merchantId !== outlet.brandId;
+                    if (totalItems > 0 && isDifferentOutlet) {
+                      setPendingOutlet(outlet);
+                      return;
+                    }
+                    setSelectedOutlet(outlet);
+                    router.push("/menu");
+                  }}
+                  className={`flex flex-col items-start gap-1.5 rounded-[20px] bg-white p-4 text-left shadow-[0_2px_10px_rgba(15,59,48,0.08)] transition ${!outlet.isOpen
+                    ? "cursor-not-allowed opacity-55"
+                    : "cursor-pointer hover:bg-[#08775c]/[0.06] active:scale-[0.99]"
                     } ${isSelected ? "ring-2 ring-[#08775c]" : ""}`}
-                  >
-                    <div className="flex w-full items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${
-                            outlet.isOpen
-                              ? "bg-[#d6f5e9] text-[#065844]"
-                              : "bg-red-100 text-[#b42318]"
+                >
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${outlet.isOpen
+                          ? "bg-[#d6f5e9] text-[#065844]"
+                          : "bg-red-100 text-[#b42318]"
                           }`}
-                        >
-                          {outlet.isOpen ? "BUKA" : "TUTUP"}
-                        </span>
-                        {outlet.distanceKm !== undefined && (
-                          <span className="text-[11px] font-bold text-[#08775c]">
-                            {outlet.distanceKm} km
-                          </span>
-                        )}
-                      </div>
-                      {isSelected && (
-                        <span className="text-[10px] font-extrabold text-[#08775c]">
-                          OUTLET TERPILIH
+                      >
+                        {outlet.isOpen ? "BUKA" : "TUTUP"}
+                      </span>
+                      {outlet.distanceKm !== undefined && (
+                        <span className="text-[11px] font-bold text-[#08775c]">
+                          {outlet.distanceKm} km
                         </span>
                       )}
                     </div>
-                    <div className="text-[14px] font-extrabold text-[#0f3b30]">
-                      {outlet.name}
-                    </div>
-                    <div className="text-[12px] text-[#53756c]">{outlet.address}</div>
-                    {outlet.hours && (
-                      <div className="text-[11px] font-semibold text-[#77948c]">
-                        Jam buka: {outlet.hours}
-                      </div>
+                    {isSelected && (
+                      <span className="text-[10px] font-extrabold text-[#08775c]">
+                        OUTLET TERPILIH
+                      </span>
                     )}
-                  </button>
-                );
-              })}
+                  </div>
+                  <div className="text-[14px] font-extrabold text-[#0f3b30]">
+                    {outlet.name}
+                  </div>
+                  <div className="text-[12px] text-[#53756c]">{outlet.address}</div>
+                  {outlet.hours && (
+                    <div className="text-[11px] font-semibold text-[#77948c]">
+                      Jam buka: {outlet.hours}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
 
           {!loading && outlets.length === 0 && (
             <div className="col-span-full rounded-[20px] bg-white p-6 text-center text-[13px] text-[#53756c] shadow-[0_2px_10px_rgba(15,59,48,0.08)]">
@@ -221,6 +246,44 @@ export default function OutletPage() {
           )}
         </aside>
       </div>
+
+      {pendingOutlet && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <div role="dialog" aria-modal="true" aria-labelledby="switch-outlet-title" className="w-full max-w-sm space-y-3 rounded-[24px] bg-white p-5 shadow-2xl">
+            <h2 className="m-0 text-[16px] font-extrabold text-[#0f3b30]">
+              <span id="switch-outlet-title">Ganti outlet?</span>
+            </h2>
+            <p className="m-0 text-[13px] text-[#53756c]">
+              Keranjang saat ini berisi <strong>{totalItems} item</strong> dari{" "}
+              <strong>{selectedOutlet?.name ?? selectedBrand.name}</strong>. Pindah ke{" "}
+              <strong>{pendingOutlet.name}</strong> akan mengosongkan keranjang. Lanjutkan?
+            </p>
+            <div className="flex gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setPendingOutlet(null)}
+                className="min-h-11 flex-1 cursor-pointer rounded-full bg-[#f2fcf8] px-4 text-[13px] font-extrabold text-[#065844]"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const target = pendingOutlet;
+                  setPendingOutlet(null);
+                  if (setSelectedOutlet(target, true)) {
+                    toast("Keranjang dikosongkan karena pindah outlet.");
+                    router.push("/menu");
+                  }
+                }}
+                className="min-h-11 flex-1 cursor-pointer rounded-full bg-[#b42318] px-4 text-[13px] font-extrabold text-white"
+              >
+                Lanjutkan
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </StoreShell>
   );
 }

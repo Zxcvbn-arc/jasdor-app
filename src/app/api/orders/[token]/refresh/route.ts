@@ -211,7 +211,7 @@ export async function POST(
               orderId: lockedOrder.id,
               amountIdr: BigInt(lockedOrder.total_sell_idr),
               reason: "Pembayaran diterima setelah batas waktu/batal.",
-              status: "MENUNGGU",
+              status: "DIMINTA",
             },
           });
           if (moved.transitioned) {

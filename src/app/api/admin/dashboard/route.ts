@@ -3,6 +3,7 @@ import { getAdminSession, unauthorizedAdminResponse } from "@/lib/adminAuth";
 
 const REVENUE_STATUSES = ["DIBAYAR", "MENGIRIM_KE_KOPSU", "MENUNGGU_BAYAR_KOPSU", "DIPROSES", "SIAP_DIAMBIL", "SELESAI"] as const;
 const PROBLEM_STATUSES = ["GAGAL_KOPSU", "PERLU_REFUND"] as const;
+const PENDING_REFUND_STATUSES = ["DIMINTA", "MENGIRIM", "DITERIMA", "TIDAK_PASTI", "PARTIAL_REVIEW"] as const;
 
 function toJakartaDateKey(date: Date): string {
   const wib = new Date(date.getTime() + 7 * 60 * 60 * 1000);
@@ -36,6 +37,11 @@ export async function GET(request: Request) {
             gatewayFeeIdr: true,
             gatewayFeeIsEstimate: true,
           },
+        },
+        statusHistory: {
+          where: { toStatus: { in: ["DIPROSES", "SIAP_DIAMBIL", "SELESAI"] } },
+          select: { id: true },
+          take: 1,
         },
       },
       orderBy: { createdAt: "asc" },
@@ -81,11 +87,18 @@ export async function GET(request: Request) {
       bucket.revenue += Number(order.totalSellIdr);
       bucket.orders += 1;
       dailyMap.set(dayKey, bucket);
+    } else if (order.status === "DIREFUND" && order.statusHistory.length > 0) {
+      // Refunded orders are excluded from revenue, but already-paid Kopsu cost still reduces net profit
+      const paidCost = order.actualCostIdr ?? order.totalCostIdr;
+      const fee = order.payment?.gatewayFeeIdr ?? BigInt(0);
+      if (order.payment?.gatewayFeeIsEstimate) gatewayFeeHasEstimate = true;
+      costIdr += paidCost;
+      gatewayFeeIdr += fee;
     }
   }
 
   for (const r of refunds) {
-    if (r.status === "SELESAI") {
+    if (r.status === "TERKONFIRMASI" || r.status === "DITERIMA") {
       refundedLossIdr += r.amountIdr;
     }
   }
@@ -128,7 +141,9 @@ export async function GET(request: Request) {
       avgRating: reviews._avg.rating ? Number(reviews._avg.rating.toFixed(2)) : 0,
       waitingKopsuCount,
       problemCount,
-      pendingRefundCount: refunds.filter((r) => r.status === "MENUNGGU").length,
+      pendingRefundCount: refunds.filter((r) =>
+        (PENDING_REFUND_STATUSES as readonly string[]).includes(r.status)
+      ).length,
     },
     daily: Array.from(dailyMap.values()).sort((a, b) => a.date.localeCompare(b.date)),
   });

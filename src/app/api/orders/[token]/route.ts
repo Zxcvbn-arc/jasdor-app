@@ -51,6 +51,13 @@ export async function GET(
           createdAt: true,
         },
       },
+      refund: {
+        select: {
+          status: true,
+          bankConfirmedAt: true,
+          processedAt: true,
+        },
+      },
     },
   });
 
@@ -98,6 +105,14 @@ export async function GET(
           rating: order.review.rating,
           comment: order.review.comment,
           createdAt: order.review.createdAt.toISOString(),
+        }
+      : null,
+    refund: order.refund
+      ? {
+          status: order.refund.status,
+          confirmed:
+            order.refund.status === "TERKONFIRMASI" || Boolean(order.refund.bankConfirmedAt),
+          processedAt: order.refund.processedAt?.toISOString() ?? null,
         }
       : null,
   });
