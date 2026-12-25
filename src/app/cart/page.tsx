@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, MapPin, Plus, ShoppingCart, Trash, Trash2Icon } from "lucide-react";
 import { StoreShell } from "@/components/layout/StoreShell";
@@ -12,6 +12,13 @@ import { useCart } from "@/context/CartContext";
 import { formatRupiah } from "@/lib/format";
 
 const displayFont = { fontFamily: 'var(--font-jasdor-manis-display), "Fredoka", system-ui, sans-serif' };
+const RECENT_ORDER_TOKENS_KEY = "jasdor_recent_order_tokens";
+const TERMINAL_ORDER_STATUSES = new Set([
+  "SELESAI",
+  "KEDALUWARSA",
+  "DIREFUND",
+  "DIBATALKAN",
+]);
 
 export default function CartPage() {
   const {
@@ -23,8 +30,57 @@ export default function CartPage() {
     totalItems,
     totalPrice,
     totalOfficialPrice,
-    orders
   } = useCart();
+  const [unfinishedOrderCount, setUnfinishedOrderCount] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadUnfinishedOrders = async () => {
+      let tokens: string[] = [];
+      try {
+        const raw = localStorage.getItem(RECENT_ORDER_TOKENS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) {
+          tokens = Array.from(
+            new Set(parsed.filter((t): t is string => typeof t === "string" && t.trim().length > 0))
+          );
+        }
+      } catch {
+        tokens = [];
+      }
+
+      if (tokens.length === 0) {
+        if (!cancelled) setUnfinishedOrderCount(0);
+        return;
+      }
+
+      const results = await Promise.allSettled(
+        tokens.map(async (token) => {
+          const res = await fetch(`/api/orders/${encodeURIComponent(token)}`, {
+            cache: "no-store",
+          });
+          if (!res.ok) return null;
+          const data = (await res.json().catch(() => null)) as { status?: string } | null;
+          return data?.status ?? null;
+        })
+      );
+
+      if (cancelled) return;
+      const count = results.reduce((acc, item) => {
+        if (item.status === "fulfilled" && item.value && !TERMINAL_ORDER_STATUSES.has(item.value)) {
+          return acc + 1;
+        }
+        return acc;
+      }, 0);
+      setUnfinishedOrderCount(count);
+    };
+
+    void loadUnfinishedOrders();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <StoreShell showFooter={cart.length === 0}>
@@ -35,17 +91,17 @@ export default function CartPage() {
         rightSlot={
           <Link
             href="/pesanan"
-            className="flex relative rounded-md p-3 transition items-center justify-center bg-[#0c6950] hover:bg-[#08775c]/[0.9]"
+            className="relative flex items-center justify-center rounded-md bg-[#0c6950] p-3 text-white no-underline transition hover:bg-[#08775c]/[0.9]"
           >
-            {orders.length > 0 && (
-              <div className="absolute justify-center items-center flex font-bold text-[#ededed] -left-3 text-lg -top-2 w-6 h-6 bg-[#cf5f43] p-2 rounded-full">
-                {orders.length}
-              </div>
+            {unfinishedOrderCount > 0 && (
+              <span
+                aria-label={`${unfinishedOrderCount} pesanan belum selesai`}
+                className="absolute -left-2.5 -top-2.5 flex h-6 min-w-6 items-center justify-center rounded-full bg-[#cf5f43] px-1.5 text-[12px] font-extrabold leading-none text-white shadow-sm"
+              >
+                {unfinishedOrderCount}
+              </span>
             )}
-            <p className="text-white">
-
-              Pesanan Saya
-            </p>
+            <span className="text-white">Pesanan Saya</span>
           </Link>
         }
       >

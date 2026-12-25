@@ -15,6 +15,7 @@ import {
   MapPin,
   MessageCircle,
   QrCode,
+  Search,
   Share2,
   ShoppingCart,
   Star,
@@ -56,10 +57,18 @@ export default function HomePage() {
   const { setSelectedBrandById, setSelectedOutlet, orders } = useCart();
   const [locating, setLocating] = useState(false);
   const [showNearbyDropdown, setShowNearbyDropdown] = useState(false);
+  const [locationQuery, setLocationQuery] = useState("");
 
-  const nearbyOutlets = [...OUTLETS].sort(
-    (a, b) => (a.distanceKm ?? 99) - (b.distanceKm ?? 99)
-  );
+  const normalizedQuery = locationQuery.trim().toLowerCase();
+  const nearbyOutlets = [...OUTLETS]
+    .filter((outlet) => {
+      if (!normalizedQuery) return true;
+      return (
+        outlet.name.toLowerCase().includes(normalizedQuery) ||
+        outlet.address.toLowerCase().includes(normalizedQuery)
+      );
+    })
+    .sort((a, b) => (a.distanceKm ?? 99) - (b.distanceKm ?? 99));
 
   const handleShare = async () => {
     try {
@@ -179,51 +188,78 @@ export default function HomePage() {
                 />
               </button>
 
+              <div className="px-3.5 pb-3 pt-1">
+                <div className="relative">
+                  <Search
+                    size={15}
+                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#53756c]"
+                  />
+                  <input
+                    type="search"
+                    value={locationQuery}
+                    onChange={(e) => {
+                      setLocationQuery(e.target.value);
+                      setShowNearbyDropdown(true);
+                    }}
+                    onFocus={() => setShowNearbyDropdown(true)}
+                    placeholder="Ketik nama outlet atau daerah (misal: thamrin)"
+                    aria-label="Cari outlet atau lokasi secara manual"
+                    className="min-h-10 w-full rounded-full border-[1.5px] border-[#e4f4ef] bg-[#f2fcf8] py-2 pl-9 pr-3.5 text-[13px] font-semibold text-[#0f3b30] outline-none transition placeholder:font-normal placeholder:text-[#53756c] focus:border-[#08775c] focus:bg-white"
+                  />
+                </div>
+              </div>
+
               {showNearbyDropdown && (
                 <div className="max-h-72 divide-y divide-[#dbefe8] overflow-y-auto border-t border-[#dbefe8]">
-                  {nearbyOutlets.map((outlet) => (
-                    <button
-                      key={outlet.id}
-                      type="button"
-                      disabled={!outlet.isOpen}
-                      onClick={() => {
-                        setSelectedBrandById(outlet.brandId);
-                        setSelectedOutlet(outlet);
-                        router.push("/menu");
-                      }}
-                      className={`flex w-full items-center justify-between gap-3 border-0 bg-transparent px-3.5 py-3 text-left transition ${outlet.isOpen
-                        ? "cursor-pointer hover:bg-[#08775c]/[0.06]"
-                        : "cursor-not-allowed opacity-55"
-                        }`}
-                    >
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2">
-                          <span
-                            className={`rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase ${outlet.isOpen
-                              ? "bg-[#d6f5e9] text-[#065844]"
-                              : "bg-red-100 text-[#b42318]"
-                              }`}
-                          >
-                            {outlet.isOpen ? "BUKA" : "TUTUP"}
-                          </span>
-                          {outlet.distanceKm !== undefined && (
-                            <span className="text-[11px] font-bold text-[#08775c]">
-                              {outlet.distanceKm} km
+                  {nearbyOutlets.length === 0 ? (
+                    <div className="px-3.5 py-4 text-center text-[12px] font-medium text-[#53756c]">
+                      Outlet untuk &ldquo;{locationQuery.trim()}&rdquo; tidak ditemukan.
+                    </div>
+                  ) : (
+                    nearbyOutlets.map((outlet) => (
+                      <button
+                        key={outlet.id}
+                        type="button"
+                        disabled={!outlet.isOpen}
+                        onClick={() => {
+                          setSelectedBrandById(outlet.brandId);
+                          setSelectedOutlet(outlet);
+                          router.push("/menu");
+                        }}
+                        className={`flex w-full items-center justify-between gap-3 border-0 bg-transparent px-3.5 py-3 text-left transition ${outlet.isOpen
+                          ? "cursor-pointer hover:bg-[#08775c]/[0.06]"
+                          : "cursor-not-allowed opacity-55"
+                          }`}
+                      >
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-2">
+                            <span
+                              className={`rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase ${outlet.isOpen
+                                ? "bg-[#d6f5e9] text-[#065844]"
+                                : "bg-red-100 text-[#b42318]"
+                                }`}
+                            >
+                              {outlet.isOpen ? "BUKA" : "TUTUP"}
                             </span>
-                          )}
+                            {outlet.distanceKm !== undefined && (
+                              <span className="text-[11px] font-bold text-[#08775c]">
+                                {outlet.distanceKm} km
+                              </span>
+                            )}
+                          </div>
+                          <div className="mt-1 truncate text-[13px] font-extrabold text-[#0f3b30]">
+                            {outlet.name}
+                          </div>
+                          <div className="truncate text-[11px] text-[#53756c]">
+                            {outlet.address}
+                          </div>
                         </div>
-                        <div className="mt-1 truncate text-[13px] font-extrabold text-[#0f3b30]">
-                          {outlet.name}
-                        </div>
-                        <div className="truncate text-[11px] text-[#53756c]">
-                          {outlet.address}
-                        </div>
-                      </div>
-                      {outlet.isOpen && (
-                        <ChevronRight size={15} className="shrink-0 text-[#53756c]" />
-                      )}
-                    </button>
-                  ))}
+                        {outlet.isOpen && (
+                          <ChevronRight size={15} className="shrink-0 text-[#53756c]" />
+                        )}
+                      </button>
+                    ))
+                  )}
                 </div>
               )}
             </>
