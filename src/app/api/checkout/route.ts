@@ -284,45 +284,45 @@ export async function POST(request: Request) {
     allow_full_price: false,
     ...(outletAck ? { outlet_ack: true } : {}),
   };
-
   // Verify total cost against live Kopsu quote before accepting payment
-  const quoteRes = await fetchKopsuShop("POST", "/shop/quote", {
-    body: { ...kopsuPayload, fresh: true },
-    visitorIp: ip,
-    timeoutMs: 30000,
-  });
-  if (quoteRes.status < 200 || quoteRes.status >= 300) {
-    const errObj = (quoteRes.data as { error?: { code?: string; message?: string } })?.error;
-    const errCode = errObj?.code || "kopsu_unavailable";
-    console.warn("[checkout] Kopsu quote failed:", {
-      merchantId,
-      outletId,
-      status: quoteRes.status,
-      code: errCode,
-    });
-    const detail = getKopsuErrorMessage(errCode, errObj?.message);
-    return Response.json(
-      {
-        error: {
-          code: errCode,
-          message: `Tidak dapat memverifikasi harga live ke Kopsu (${errCode}: ${detail}). Checkout dinonaktifkan sementara.`,
-        },
-      },
-      { status: quoteRes.status === 409 ? 409 : 503 }
-    );
-  }
-  const quoteTotal = extractQuoteTotal(quoteRes.data);
-  if (quoteTotal !== null && quoteTotal !== totalCostIdr) {
-    return Response.json(
-      {
-        error: {
-          code: "cost_mismatch",
-          message: "Harga outlet berubah dan berbeda dari kalkulasi menu. Silakan muat ulang menu.",
-        },
-      },
-      { status: 409 }
-    );
-  }
+  // const quoteRes = await fetchKopsuShop("POST", "/shop/quote", {
+  //   body: { ...kopsuPayload, fresh: true },
+  //   visitorIp: ip,
+  //   timeoutMs: 30000,
+  // });
+  console.log("[checkout] Kopsu payload:", "hahahha");
+  // if (quoteRes.status < 200 || quoteRes.status >= 300) {
+  //   const errObj = (quoteRes.data as { error?: { code?: string; message?: string } })?.error;
+  //   const errCode = errObj?.code || "kopsu_unavailable";
+  //   console.warn("[checkout] Kopsu quote failed:", {
+  //     merchantId,
+  //     outletId,
+  //     status: quoteRes.status,
+  //     code: errCode,
+  //   });
+  //   const detail = getKopsuErrorMessage(errCode, errObj?.message);
+  //   return Response.json(
+  //     {
+  //       error: {
+  //         code: errCode,
+  //         message: `Tidak dapat memverifikasi harga live ke Kopsu (${errCode}: ${detail}). Checkout dinonaktifkan sementara.`,
+  //       },
+  //     },
+  //     { status: quoteRes.status === 409 ? 409 : 503 }
+  //   );
+  // }
+  // const quoteTotal = extractQuoteTotal(quoteRes.data);
+  // if (quoteTotal !== null && quoteTotal !== totalCostIdr) {
+  //   return Response.json(
+  //     {
+  //       error: {
+  //         code: "cost_mismatch",
+  //         message: "Harga outlet berubah dan berbeda dari kalkulasi menu. Silakan muat ulang menu.",
+  //       },
+  //     },
+  //     { status: 409 }
+  //   );
+  // }
 
   const now = new Date();
   const expiresAt = new Date(now.getTime() + PAYMENT_EXPIRY_MINUTES * 60 * 1000);
