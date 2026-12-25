@@ -69,6 +69,7 @@ function PesananContent() {
   const [recentTokens, setRecentTokens] = useState<string[]>([]);
   const [order, setOrder] = useState<CustomerOrderView | null>(null);
   const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
 
   const [rating, setRating] = useState(5);
@@ -125,6 +126,35 @@ function PesananContent() {
       clearInterval(timer);
     };
   }, [activeToken, fetchOrder]);
+
+  const handleRefreshStatus = async () => {
+    if (!activeToken || refreshing) return;
+    setRefreshing(true);
+    setError("");
+    try {
+      const res = await fetch(`/api/orders/${encodeURIComponent(activeToken)}/refresh`, {
+        method: "POST",
+        cache: "no-store",
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        toast(data?.error?.message || "Gagal memeriksa status pembayaran ke Midtrans.");
+      } else if (data?.updated) {
+        toast("Status pesanan berhasil diperbarui.");
+      } else if (data?.message) {
+        toast(data.message);
+      } else if (data?.checked) {
+        toast("Status pembayaran masih menunggu di Midtrans.");
+      } else {
+        toast("Status pesanan sudah terbaru.");
+      }
+      await fetchOrder(activeToken, true);
+    } catch {
+      toast("Gagal menghubungi server untuk memperbarui status.");
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -273,11 +303,12 @@ function PesananContent() {
 
             <button
               type="button"
-              onClick={() => fetchOrder(activeToken)}
-              className="inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#f2fcf8] px-4 text-[12px] font-extrabold text-[#065844]"
+              disabled={refreshing}
+              onClick={handleRefreshStatus}
+              className="inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#f2fcf8] px-4 text-[12px] font-extrabold text-[#065844] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <RefreshCw size={13} />
-              Perbarui status
+              <RefreshCw size={13} className={refreshing ? "animate-spin" : ""} />
+              {refreshing ? "Memeriksa status..." : "Perbarui status"}
             </button>
 
             {order.status === "SELESAI" && !order.review && (
