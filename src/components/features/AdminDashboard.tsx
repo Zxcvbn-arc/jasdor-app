@@ -23,7 +23,9 @@ interface DashboardData {
     reviewCount: number;
     avgRating: number;
     waitingKopsuCount: number;
+    awaitingApprovalCount: number;
     problemCount: number;
+    autoDispatchToKopsu: boolean;
     pendingRefundCount: number;
   };
   daily: Array<{ date: string; revenue: number; orders: number }>;
@@ -132,8 +134,17 @@ interface ReviewRow {
 interface SettingsData {
   markupPercent: number;
   qrisFeeBps: number;
+  autoDispatchToKopsu: boolean;
   feeCoverage: { covered: boolean; warning: string | null };
   examples: Array<{ costIdr: number; sellIdr: number }>;
+  notifications?: {
+    telegramEnabled: boolean;
+    whatsappEnabled: boolean;
+    whatsappNotifyPendingPayment: boolean;
+    telegramConfigured: boolean;
+    whatsappProvider: string;
+    whatsappConfigured: boolean;
+  };
 }
 
 function formatWib(iso: string) {
@@ -283,6 +294,12 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
   const [settings, setSettings] = useState<SettingsData | null>(null);
   const [markupInput, setMarkupInput] = useState("15");
   const [feeBpsInput, setFeeBpsInput] = useState("5");
+  const [telegramEnabled, setTelegramEnabled] = useState(true);
+  const [whatsappEnabled, setWhatsappEnabled] = useState(true);
+  const [whatsappNotifyPending, setWhatsappNotifyPending] = useState(false);
+  const [autoDispatchToKopsu, setAutoDispatchToKopsu] = useState(true);
+  const [testWaPhone, setTestWaPhone] = useState("");
+  const [notifTestBusy, setNotifTestBusy] = useState(false);
 
   const loadDashboard = useCallback(async () => {
     const res = await fetch(`/api/admin/dashboard?days=${days}`, { cache: "no-store" });
@@ -319,6 +336,14 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
       setSettings(data);
       setMarkupInput(String(data.markupPercent));
       setFeeBpsInput(String(data.qrisFeeBps));
+      if (typeof data.autoDispatchToKopsu === "boolean") {
+        setAutoDispatchToKopsu(data.autoDispatchToKopsu);
+      }
+      if (data.notifications) {
+        setTelegramEnabled(data.notifications.telegramEnabled);
+        setWhatsappEnabled(data.notifications.whatsappEnabled);
+        setWhatsappNotifyPending(data.notifications.whatsappNotifyPendingPayment);
+      }
     }
   }, []);
 
@@ -414,6 +439,10 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
       body: JSON.stringify({
         markupPercent: Number(markupInput),
         qrisFeeBps: Number(feeBpsInput),
+        telegramEnabled,
+        whatsappEnabled,
+        whatsappNotifyPendingPayment: whatsappNotifyPending,
+        autoDispatchToKopsu,
       }),
     });
     const data = await res.json().catch(() => ({}));
@@ -424,7 +453,37 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
     }
     setSettings(data as SettingsData);
     setNoticeTone("success");
-    setNotice(`Pengaturan disimpan: markup ${data.markupPercent}%, biaya gateway ${data.qrisFeeBps} bps.`);
+    setNotice(
+      `Pengaturan disimpan: markup ${data.markupPercent}%, biaya gateway ${data.qrisFeeBps} bps, mode ${data.autoDispatchToKopsu ? "Otomatis" : "Manual"}.`
+    );
+  };
+
+  const sendTestNotification = async (channel: "telegram" | "whatsapp") => {
+    if (notifTestBusy) return;
+    setNotifTestBusy(true);
+    try {
+      const res = await fetch("/api/admin/notifications/test", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-csrf-token": readCsrfCookie(),
+        },
+        body: JSON.stringify({
+          channel,
+          recipient: channel === "whatsapp" ? testWaPhone.trim() : undefined,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setNoticeTone("error");
+        setNotice(data?.error?.message || `Gagal mengirim test ${channel}.`);
+      } else {
+        setNoticeTone("success");
+        setNotice(`Test notifikasi ${channel} berhasil dikirim.`);
+      }
+    } finally {
+      setNotifTestBusy(false);
+    }
   };
 
   const logout = async () => {
@@ -513,17 +572,41 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
                 </button>
               ))}
             </div>
-            <button
-              type="button"
-              onClick={loadDashboard}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[12px] font-bold text-[#065844]"
-            >
-              <RefreshCw size={12} /> Refresh
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className={`rounded-full px-3 py-1 text-[11px] font-extrabold ${
+                  dashboard.kpi.autoDispatchToKopsu
+                    ? "bg-[#d6f5e9] text-[#065844]"
+                    : "bg-[#fff1d6] text-[#8a5a00]"
+                }`}
+              >
+                Mode: {dashboard.kpi.autoDispatchToKopsu ? "Otomatis" : "Manual"}
+              </span>
+              <button
+                type="button"
+                onClick={loadDashboard}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[12px] font-bold text-[#065844]"
+              >
+                <RefreshCw size={12} /> Refresh
+              </button>
+            </div>
           </div>
 
-          {(dashboard.kpi.waitingKopsuCount > 0 || dashboard.kpi.problemCount > 0) && (
+          {(dashboard.kpi.awaitingApprovalCount > 0 || dashboard.kpi.waitingKopsuCount > 0 || dashboard.kpi.problemCount > 0) && (
             <div className="flex flex-wrap gap-2">
+              {dashboard.kpi.awaitingApprovalCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStatusFilter("DIBAYAR");
+                    setTab("transaksi");
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#e0eeff] px-4 py-2 text-[12px] font-extrabold text-[#175cd3]"
+                >
+                  <AlertTriangle size={14} />
+                  {dashboard.kpi.awaitingApprovalCount} perlu disetujui &amp; dikirim ke Kopsu
+                </button>
+              )}
               {dashboard.kpi.waitingKopsuCount > 0 && (
                 <button
                   type="button"
@@ -611,7 +694,7 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
               <option value="">Semua status</option>
               <option value="MENUNGGU_BAYAR_KOPSU">Perlu dibayar ke Kopsu</option>
               <option value="MENUNGGU_PEMBAYARAN">Menunggu pembayaran</option>
-              <option value="DIBAYAR">Dibayar</option>
+              <option value="DIBAYAR">Perlu Disetujui (Dibayar)</option>
               <option value="MENGIRIM_KE_KOPSU">Mengirim ke Kopsu</option>
               <option value="DIPROSES">Diproses</option>
               <option value="SIAP_DIAMBIL">Siap diambil</option>
@@ -774,12 +857,98 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
                 {settings.feeCoverage.warning}
               </p>
             )}
+            <div className="space-y-2 border-t border-[#dbefe8] pt-3">
+              <div className="text-[13px] font-extrabold">Alur Pengiriman Pesanan ke Kopsu</div>
+              <label className="flex cursor-pointer items-start gap-2 text-[12px] font-semibold">
+                <input
+                  type="checkbox"
+                  checked={autoDispatchToKopsu}
+                  onChange={(e) => setAutoDispatchToKopsu(e.target.checked)}
+                  className="mt-0.5"
+                />
+                <span>
+                  Kirim otomatis ke Kopsu setelah pembayaran Midtrans{" "}
+                  <span className="block text-[11px] font-normal text-[#53756c]">
+                    Jika dimatikan (Mode Manual), order lunas akan berhenti di status <strong>DIBAYAR</strong> dan menunggu persetujuan admin di <code>/admin</code> sebelum dikirim ke Kopsu.
+                  </span>
+                </span>
+              </label>
+            </div>
+            <div className="space-y-2 border-t border-[#dbefe8] pt-3">
+              <div className="text-[13px] font-extrabold">Notifikasi Telegram &amp; WhatsApp</div>
+              <label className="flex cursor-pointer items-center gap-2 text-[12px] font-semibold">
+                <input
+                  type="checkbox"
+                  checked={telegramEnabled}
+                  onChange={(e) => setTelegramEnabled(e.target.checked)}
+                />
+                <span>
+                  Aktifkan Notifikasi Telegram Admin{" "}
+                  <span className="text-[#53756c]">
+                    ({settings.notifications?.telegramConfigured ? "env siap" : "env belum diisi"})
+                  </span>
+                </span>
+              </label>
+              <label className="flex cursor-pointer items-center gap-2 text-[12px] font-semibold">
+                <input
+                  type="checkbox"
+                  checked={whatsappEnabled}
+                  onChange={(e) => setWhatsappEnabled(e.target.checked)}
+                />
+                <span>
+                  Aktifkan Status WhatsApp Pembeli{" "}
+                  <span className="text-[#53756c]">
+                    (provider: {settings.notifications?.whatsappProvider ?? "disabled"}
+                    {settings.notifications?.whatsappConfigured ? ", siap" : ", belum lengkap"})
+                  </span>
+                </span>
+              </label>
+              <label className="flex cursor-pointer items-center gap-2 text-[12px] font-semibold">
+                <input
+                  type="checkbox"
+                  checked={whatsappNotifyPending}
+                  onChange={(e) => setWhatsappNotifyPending(e.target.checked)}
+                />
+                <span>Kirim WA juga saat order baru dibuat (Menunggu Pembayaran)</span>
+              </label>
+            </div>
             <button
               type="submit"
               className="min-h-11 w-full cursor-pointer rounded-full bg-[#08775c] text-[14px] font-extrabold text-white"
             >
               Simpan Pengaturan
             </button>
+
+            <div className="space-y-2 border-t border-[#dbefe8] pt-3">
+              <div className="text-[12px] font-extrabold text-[#0f3b30]">Uji Kirim Notifikasi</div>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={notifTestBusy}
+                  onClick={() => void sendTestNotification("telegram")}
+                  className="min-h-9 cursor-pointer rounded-full bg-[#0f3b30] px-4 text-[12px] font-bold text-white disabled:opacity-50"
+                >
+                  Test Telegram Admin
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <input
+                  type="text"
+                  value={testWaPhone}
+                  onChange={(e) => setTestWaPhone(e.target.value)}
+                  placeholder="0812xxxx (nomor WA uji)"
+                  className="min-h-9 flex-1 rounded-full border border-[#dbefe8] px-3 text-[12px]"
+                />
+                <button
+                  type="button"
+                  disabled={notifTestBusy}
+                  onClick={() => void sendTestNotification("whatsapp")}
+                  className="min-h-9 cursor-pointer rounded-full bg-[#08775c] px-4 text-[12px] font-bold text-white disabled:opacity-50"
+                >
+                  Test WhatsApp
+                </button>
+              </div>
+            </div>
           </form>
 
           <div className="rounded-[24px] bg-white p-5 shadow-[0_2px_10px_rgba(15,59,48,0.08)]">
@@ -928,8 +1097,8 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
                 </button>
               )}
               {(selectedOrder.status === "DIBAYAR" || selectedOrder.status === "GAGAL_KOPSU") && (
-                <button type="button" disabled={refundBusy} onClick={() => runOrderAction(selectedOrder.id, "resend_kopsu")} className="cursor-pointer rounded-full bg-[#08775c] px-3 py-1.5 text-[11px] font-extrabold text-white disabled:opacity-50">
-                  Kirim ulang ke Kopsu
+                <button type="button" disabled={refundBusy} onClick={() => runOrderAction(selectedOrder.id, "approve_and_send_kopsu")} className="cursor-pointer rounded-full bg-[#08775c] px-3 py-1.5 text-[11px] font-extrabold text-white disabled:opacity-50">
+                  {selectedOrder.status === "DIBAYAR" ? "Setujui & Kirim ke Kopsu" : "Kirim ulang ke Kopsu"}
                 </button>
               )}
               {selectedOrder.status === "DIPROSES" && (

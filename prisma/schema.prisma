@@ -138,6 +138,7 @@ model Order {
   statusHistory      OrderStatusHistory[]
   refund             Refund?
   review             Review?
+  notifications      NotificationOutbox[]
 
   @@index([status, createdAt])
   @@index([customerId, createdAt])
@@ -284,4 +285,40 @@ model AuditLog {
   @@index([createdAt])
   @@index([adminId, createdAt])
   @@map("audit_logs")
+}
+
+enum NotificationChannel {
+  telegram
+  whatsapp
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+  SKIPPED
+}
+
+model NotificationOutbox {
+  id           BigInt              @id @default(autoincrement())
+  orderId      BigInt?             @map("order_id")
+  channel      NotificationChannel
+  eventType    String              @map("event_type") @db.VarChar(64)
+  recipient    String              @db.VarChar(128)
+  messageText  String              @map("message_text") @db.Text
+  dedupeKey    String              @unique @map("dedupe_key") @db.VarChar(128)
+  status       NotificationStatus  @default(PENDING)
+  attemptCount Int                 @default(0) @map("attempt_count")
+  lastError    String?             @map("last_error") @db.VarChar(255)
+  providerId   String?             @map("provider_id") @db.VarChar(128)
+  nextRetryAt  DateTime            @default(now()) @map("next_retry_at") @db.Timestamp(3)
+  sentAt       DateTime?           @map("sent_at") @db.Timestamp(3)
+  createdAt    DateTime            @default(now()) @map("created_at") @db.Timestamp(3)
+  updatedAt    DateTime            @updatedAt @map("updated_at") @db.Timestamp(3)
+
+  order        Order?              @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([status, nextRetryAt])
+  @@index([orderId, createdAt])
+  @@map("notification_outbox")
 }

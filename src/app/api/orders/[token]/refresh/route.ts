@@ -6,9 +6,13 @@ import {
   parseMidtransGrossAmount,
 } from "@/lib/midtrans";
 import { calculateGatewayFeeEstimateBigInt } from "@/lib/pricing";
-import { getPricingSettings } from "@/lib/settingsServer";
+import { getFulfillmentSettings, getPricingSettings } from "@/lib/settingsServer";
 import { transitionOrderStatus } from "@/lib/orderState";
 import { dispatchOrderToKopsu } from "@/lib/kopsuDispatch";
+import {
+  dispatchPendingNotifications,
+  enqueueOrderNotifications,
+} from "@/lib/notifications/dispatcher";
 
 const TOKEN_PATTERN = /^[a-f0-9]{48}$/;
 const REFRESH_COOLDOWN_MS = 5000;
@@ -132,6 +136,7 @@ export async function POST(
   );
 
   let orderIdToDispatch: bigint | null = null;
+  let orderIdToNotify: bigint | null = null;
   let updated = false;
   let latestStatus: string = order.status;
 
@@ -193,9 +198,11 @@ export async function POST(
             note: `Pembayaran Midtrans terkonfirmasi saat cek manual (${verifiedStatus.transaction_status}).`,
           });
           if (moved.transitioned) {
+            await enqueueOrderNotifications(tx, { orderId: lockedOrder.id, toStatus: "DIBAYAR" });
             updated = true;
             latestStatus = "DIBAYAR";
             orderIdToDispatch = lockedOrder.id;
+            orderIdToNotify = lockedOrder.id;
           }
         } else if (lockedOrder.status === "KEDALUWARSA" || lockedOrder.status === "DIBATALKAN") {
           const moved = await transitionOrderStatus(tx, {
@@ -215,8 +222,10 @@ export async function POST(
             },
           });
           if (moved.transitioned) {
+            await enqueueOrderNotifications(tx, { orderId: lockedOrder.id, toStatus: "PERLU_REFUND" });
             updated = true;
             latestStatus = "PERLU_REFUND";
+            orderIdToNotify = lockedOrder.id;
           }
         }
       } else if (
@@ -240,8 +249,10 @@ export async function POST(
                 : "Melewati batas waktu bayar.",
           });
           if (moved.transitioned) {
+            await enqueueOrderNotifications(tx, { orderId: lockedOrder.id, toStatus: "KEDALUWARSA" });
             updated = true;
             latestStatus = "KEDALUWARSA";
+            orderIdToNotify = lockedOrder.id;
           }
         }
       }
@@ -253,16 +264,23 @@ export async function POST(
     );
   }
 
-  // Dispatch to Kopsu OUTSIDE DB transaction (only after commit!)
+  // Dispatch to Kopsu OUTSIDE DB transaction (only after commit, if auto-dispatch is enabled!)
   if (orderIdToDispatch !== null) {
     try {
-      const dispatched = await dispatchOrderToKopsu(orderIdToDispatch, "system");
-      if (dispatched.status) {
-        latestStatus = dispatched.status;
+      const { autoDispatchToKopsu } = await getFulfillmentSettings();
+      if (autoDispatchToKopsu) {
+        const dispatched = await dispatchOrderToKopsu(orderIdToDispatch, "system");
+        if (dispatched.status) {
+          latestStatus = dispatched.status;
+        }
       }
     } catch {
-      // Cron reconciler will pick up any order remaining in DIBAYAR
+      // Cron reconciler will pick up any order remaining in DIBAYAR when auto-dispatch is enabled
     }
+  }
+
+  if (orderIdToNotify !== null) {
+    await dispatchPendingNotifications({ orderId: orderIdToNotify });
   }
 
   return Response.json({

@@ -9,6 +9,7 @@ import {
 } from "@/lib/midtrans";
 import { cancelKopsuOrder, syncKopsuOrderStatus } from "@/lib/kopsuDispatch";
 import { transitionOrderStatus, type ActorTypeValue } from "@/lib/orderState";
+import { enqueueOrderNotifications } from "@/lib/notifications/dispatcher";
 import {
   evaluateRefundEligibility,
   generateRefundKey,
@@ -183,7 +184,7 @@ export async function syncRefundFromMidtransStatus(
           note: "Sinkron refund dari Midtrans.",
         });
       }
-      await transitionOrderStatus(tx, {
+      const moved = await transitionOrderStatus(tx, {
         orderId: params.order.id,
         toStatus: "DIREFUND",
         actorType: params.actorType,
@@ -192,6 +193,9 @@ export async function syncRefundFromMidtransStatus(
           ? "Refund penuh terkonfirmasi bank."
           : "Refund penuh diterima Midtrans.",
       });
+      if (moved.transitioned) {
+        await enqueueOrderNotifications(tx, { orderId: params.order.id, toStatus: "DIREFUND" });
+      }
       nextOrderStatus = "DIREFUND";
     }
 
@@ -375,13 +379,16 @@ export async function executeMidtransRefund(params: {
     }
 
     if (order.status !== "PERLU_REFUND") {
-      await transitionOrderStatus(tx, {
+      const moved = await transitionOrderStatus(tx, {
         orderId: order.id,
         toStatus: "PERLU_REFUND",
         actorType: "admin",
         actorId: adminIdStr,
         note: `Refund diminta admin: ${reason}`.slice(0, 255),
       });
+      if (moved.transitioned) {
+        await enqueueOrderNotifications(tx, { orderId: order.id, toStatus: "PERLU_REFUND" });
+      }
     }
 
     const nextAttemptSuffix = String((existingRefund?.attempts ?? 0) + 1);
@@ -500,13 +507,16 @@ export async function executeMidtransRefund(params: {
         where: { id: reserved.paymentId },
         data: { status: "refund" },
       });
-      await transitionOrderStatus(tx, {
+      const moved = await transitionOrderStatus(tx, {
         orderId: reserved.orderId,
         toStatus: "DIREFUND",
         actorType: "admin",
         actorId: adminIdStr,
         note: `Refund Midtrans diterima (${result.statusCode}, ${reserved.channel}).`,
       });
+      if (moved.transitioned) {
+        await enqueueOrderNotifications(tx, { orderId: reserved.orderId, toStatus: "DIREFUND" });
+      }
       return { refundStatus: nextRefundStatus, orderStatus: "DIREFUND" };
     }
 
@@ -601,13 +611,16 @@ export async function recordManualRefund(params: {
       });
     }
 
-    await transitionOrderStatus(tx, {
+    const moved = await transitionOrderStatus(tx, {
       orderId: order.id,
       toStatus: "DIREFUND",
       actorType: "admin",
       actorId: adminIdStr,
       note: `Refund manual selesai (ref: ${manualRef}).`.slice(0, 255),
     });
+    if (moved.transitioned) {
+      await enqueueOrderNotifications(tx, { orderId: order.id, toStatus: "DIREFUND" });
+    }
 
     await tx.refund.upsert({
       where: { orderId: order.id },

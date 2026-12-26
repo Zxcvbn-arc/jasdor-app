@@ -1,6 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import { fetchKopsuShop } from "@/lib/kopsuServer";
 import { transitionOrderStatus } from "@/lib/orderState";
+import {
+  dispatchPendingNotifications,
+  enqueueOrderNotifications,
+} from "@/lib/notifications/dispatcher";
 import type { KopsuOrderResponse } from "@/types/store";
 
 const TERMINAL_KOPSU_ERRORS = new Set([
@@ -85,7 +89,7 @@ export async function dispatchOrderToKopsu(
 
   if (!claimed.payload) {
     await prisma.$transaction(async (tx) => {
-      await transitionOrderStatus(tx, {
+      const moved = await transitionOrderStatus(tx, {
         orderId: claimed.id,
         toStatus: "PERLU_REFUND",
         actorType: "system",
@@ -107,7 +111,11 @@ export async function dispatchOrderToKopsu(
           status: "DIMINTA",
         },
       });
+      if (moved.transitioned) {
+        await enqueueOrderNotifications(tx, { orderId: claimed.id, toStatus: "PERLU_REFUND" });
+      }
     });
+    await dispatchPendingNotifications({ orderId: claimed.id });
     return { claimed: true, status: "PERLU_REFUND" };
   }
 
@@ -148,7 +156,7 @@ export async function dispatchOrderToKopsu(
 
     if (TERMINAL_KOPSU_ERRORS.has(errCode) || res.status >= 400) {
       await prisma.$transaction(async (tx) => {
-        await transitionOrderStatus(tx, {
+        const moved = await transitionOrderStatus(tx, {
           orderId: claimed.id,
           toStatus: "GAGAL_KOPSU",
           actorType: "system",
@@ -158,7 +166,11 @@ export async function dispatchOrderToKopsu(
             kopsuErrorMessage: errMsg.slice(0, 255),
           },
         });
+        if (moved.transitioned) {
+          await enqueueOrderNotifications(tx, { orderId: claimed.id, toStatus: "GAGAL_KOPSU" });
+        }
       });
+      await dispatchPendingNotifications({ orderId: claimed.id });
       return { claimed: true, status: "GAGAL_KOPSU", note: errCode };
     }
     return { claimed: true, status: "MENGIRIM_KE_KOPSU", note: errCode };
@@ -234,7 +246,7 @@ async function applyKopsuOrderSnapshot(
     extraData.kopsuBillExpiresAt = new Date(Date.now() + 15 * 60 * 1000);
   }
 
-  return prisma.$transaction(async (tx) => {
+  const nextStatus = await prisma.$transaction(async (tx) => {
     const order = await tx.order.findUnique({
       where: { id: orderId },
       select: { id: true, status: true },
@@ -271,7 +283,7 @@ async function applyKopsuOrderSnapshot(
       return order.status;
     }
 
-    await transitionOrderStatus(tx, {
+    const moved = await transitionOrderStatus(tx, {
       orderId,
       toStatus: target,
       actorType,
@@ -279,6 +291,12 @@ async function applyKopsuOrderSnapshot(
       note: `Sinkron status Kopsu: ${data.status}`,
       extraData,
     });
+    if (moved.transitioned) {
+      await enqueueOrderNotifications(tx, { orderId, toStatus: target });
+    }
     return target;
   });
+
+  await dispatchPendingNotifications({ orderId });
+  return nextStatus;
 }

@@ -10,8 +10,20 @@ export interface PricingSettings {
   qrisFeeBps: number;
 }
 
+export interface NotificationSettings {
+  telegramEnabled: boolean;
+  whatsappEnabled: boolean;
+  whatsappNotifyPendingPayment: boolean;
+}
+
+export interface FulfillmentSettings {
+  autoDispatchToKopsu: boolean;
+}
+
 // shortcut: 15s in-memory cache per process; cleared explicitly on admin settings update.
 let cachedSettings: { value: PricingSettings; until: number } | null = null;
+let cachedNotifSettings: { value: NotificationSettings; until: number } | null = null;
+let cachedFulfillmentSettings: { value: FulfillmentSettings; until: number } | null = null;
 
 function envMarkupDefault(): number {
   try {
@@ -29,6 +41,84 @@ function envFeeBpsDefault(): number {
 
 export function clearPricingSettingsCache(): void {
   cachedSettings = null;
+  cachedNotifSettings = null;
+  cachedFulfillmentSettings = null;
+}
+
+function parseBoolEnv(raw: string | undefined, fallback: boolean): boolean {
+  if (!raw) return fallback;
+  const v = raw.trim().toLowerCase();
+  if (v === "true" || v === "1") return true;
+  if (v === "false" || v === "0") return false;
+  return fallback;
+}
+
+export async function getNotificationSettings(): Promise<NotificationSettings> {
+  const now = Date.now();
+  if (cachedNotifSettings && cachedNotifSettings.until > now) {
+    return cachedNotifSettings.value;
+  }
+
+  let telegramEnabled = parseBoolEnv(process.env.TELEGRAM_NOTIFICATIONS_ENABLED, true);
+  let whatsappEnabled = parseBoolEnv(process.env.WA_NOTIFICATIONS_ENABLED, true);
+  let whatsappNotifyPendingPayment = false;
+
+  try {
+    const rows = await prisma.setting.findMany({
+      where: {
+        settingKey: {
+          in: [
+            "telegram_notifications_enabled",
+            "whatsapp_notifications_enabled",
+            "whatsapp_notify_pending_payment",
+          ],
+        },
+      },
+    });
+    for (const row of rows) {
+      if (row.settingKey === "telegram_notifications_enabled") {
+        telegramEnabled = row.settingValue === "true";
+      } else if (row.settingKey === "whatsapp_notifications_enabled") {
+        whatsappEnabled = row.settingValue === "true";
+      } else if (row.settingKey === "whatsapp_notify_pending_payment") {
+        whatsappNotifyPendingPayment = row.settingValue === "true";
+      }
+    }
+  } catch {
+    // Fallback to env defaults when DB is temporarily unreachable
+  }
+
+  const value: NotificationSettings = {
+    telegramEnabled,
+    whatsappEnabled,
+    whatsappNotifyPendingPayment,
+  };
+  cachedNotifSettings = { value, until: now + 15_000 };
+  return value;
+}
+
+export async function getFulfillmentSettings(): Promise<FulfillmentSettings> {
+  const now = Date.now();
+  if (cachedFulfillmentSettings && cachedFulfillmentSettings.until > now) {
+    return cachedFulfillmentSettings.value;
+  }
+
+  let autoDispatchToKopsu = parseBoolEnv(process.env.KOPSU_AUTO_DISPATCH, true);
+
+  try {
+    const row = await prisma.setting.findUnique({
+      where: { settingKey: "kopsu_auto_dispatch" },
+    });
+    if (row) {
+      autoDispatchToKopsu = row.settingValue === "true";
+    }
+  } catch {
+    // Fallback to env default when DB is temporarily unreachable
+  }
+
+  const value: FulfillmentSettings = { autoDispatchToKopsu };
+  cachedFulfillmentSettings = { value, until: now + 15_000 };
+  return value;
 }
 
 export async function getPricingSettings(): Promise<PricingSettings> {

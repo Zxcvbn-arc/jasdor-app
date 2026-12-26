@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { getAdminSession, unauthorizedAdminResponse } from "@/lib/adminAuth";
+import { getFulfillmentSettings } from "@/lib/settingsServer";
 
 const REVENUE_STATUSES = ["DIBAYAR", "MENGIRIM_KE_KOPSU", "MENUNGGU_BAYAR_KOPSU", "DIPROSES", "SIAP_DIAMBIL", "SELESAI"] as const;
 const PROBLEM_STATUSES = ["GAGAL_KOPSU", "PERLU_REFUND"] as const;
@@ -21,7 +22,7 @@ export async function GET(request: Request) {
 
   const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 
-  const [orders, refunds, reviews, waitingKopsuCount, problemCount] = await Promise.all([
+  const [orders, refunds, reviews, waitingKopsuCount, awaitingApprovalCount, problemCount, fulfillment] = await Promise.all([
     prisma.order.findMany({
       where: { createdAt: { gte: since } },
       select: {
@@ -56,7 +57,9 @@ export async function GET(request: Request) {
       _avg: { rating: true },
     }),
     prisma.order.count({ where: { status: "MENUNGGU_BAYAR_KOPSU" } }),
+    prisma.order.count({ where: { status: "DIBAYAR" } }),
     prisma.order.count({ where: { status: { in: [...PROBLEM_STATUSES] } } }),
+    getFulfillmentSettings(),
   ]);
 
   let revenueIdr = BigInt(0);
@@ -140,7 +143,9 @@ export async function GET(request: Request) {
       reviewCount: reviews._count.id,
       avgRating: reviews._avg.rating ? Number(reviews._avg.rating.toFixed(2)) : 0,
       waitingKopsuCount,
+      awaitingApprovalCount,
       problemCount,
+      autoDispatchToKopsu: fulfillment.autoDispatchToKopsu,
       pendingRefundCount: refunds.filter((r) =>
         (PENDING_REFUND_STATUSES as readonly string[]).includes(r.status)
       ).length,

@@ -6,9 +6,13 @@ import {
   parseMidtransGrossAmount,
 } from "@/lib/midtrans";
 import { calculateGatewayFeeEstimateBigInt } from "@/lib/pricing";
-import { getPricingSettings } from "@/lib/settingsServer";
+import { getFulfillmentSettings, getPricingSettings } from "@/lib/settingsServer";
 import { transitionOrderStatus } from "@/lib/orderState";
 import { dispatchOrderToKopsu, syncKopsuOrderStatus } from "@/lib/kopsuDispatch";
+import {
+  dispatchPendingNotifications,
+  enqueueOrderNotifications,
+} from "@/lib/notifications/dispatcher";
 import { checkMidtransRefundStatus } from "@/lib/refund";
 
 function isAuthorizedCron(request: Request): boolean {
@@ -67,12 +71,15 @@ export async function POST(request: Request) {
               paidAt: new Date(),
             },
           });
-          await transitionOrderStatus(tx, {
+          const moved = await transitionOrderStatus(tx, {
             orderId: order.id,
             toStatus: "DIBAYAR",
             actorType: "cron",
             note: `Rekonsiliasi Midtrans: ${mt.transaction_status}`,
           });
+          if (moved.transitioned) {
+            await enqueueOrderNotifications(tx, { orderId: order.id, toStatus: "DIBAYAR" });
+          }
         });
         report.markedPaid += 1;
       } else if (action === "expired" || order.expiresAt <= new Date()) {
@@ -81,12 +88,15 @@ export async function POST(request: Request) {
             where: { id: order.payment!.id },
             data: { status: action === "expired" ? mt.transaction_status.slice(0, 32) : "expire" },
           });
-          await transitionOrderStatus(tx, {
+          const moved = await transitionOrderStatus(tx, {
             orderId: order.id,
             toStatus: "KEDALUWARSA",
             actorType: "cron",
             note: action === "expired" ? `Midtrans: ${mt.transaction_status}` : "Melewati batas waktu bayar.",
           });
+          if (moved.transitioned) {
+            await enqueueOrderNotifications(tx, { orderId: order.id, toStatus: "KEDALUWARSA" });
+          }
         });
         report.markedExpired += 1;
       }
@@ -95,20 +105,23 @@ export async function POST(request: Request) {
     }
   }
 
-  // 2. Dispatch any DIBAYAR order that hasn't been claimed yet (e.g. crash after webhook commit)
-  const paidOrders = await prisma.order.findMany({
-    where: { status: "DIBAYAR" },
-    select: { id: true },
-    orderBy: { createdAt: "asc" },
-    take: 20,
-  });
+  // 2. Dispatch any DIBAYAR order that hasn't been claimed yet (only when auto-dispatch is enabled)
+  const { autoDispatchToKopsu } = await getFulfillmentSettings();
+  if (autoDispatchToKopsu) {
+    const paidOrders = await prisma.order.findMany({
+      where: { status: "DIBAYAR" },
+      select: { id: true },
+      orderBy: { createdAt: "asc" },
+      take: 20,
+    });
 
-  for (const order of paidOrders) {
-    try {
-      const res = await dispatchOrderToKopsu(order.id, "cron");
-      if (res.claimed) report.dispatchedToKopsu += 1;
-    } catch {
-      report.errors += 1;
+    for (const order of paidOrders) {
+      try {
+        const res = await dispatchOrderToKopsu(order.id, "cron");
+        if (res.claimed) report.dispatchedToKopsu += 1;
+      } catch {
+        report.errors += 1;
+      }
     }
   }
 
@@ -153,5 +166,8 @@ export async function POST(request: Request) {
     }
   }
 
-  return Response.json({ ok: true, report });
+  // 4. Retry pending/failed outbox notifications
+  const notifications = await dispatchPendingNotifications({ limit: 30 });
+
+  return Response.json({ ok: true, report: { ...report, notifications } });
 }

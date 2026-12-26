@@ -10,6 +10,10 @@ import {
 import { InvalidOrderTransitionError, transitionOrderStatus } from "@/lib/orderState";
 import { dispatchOrderToKopsu, syncKopsuOrderStatus } from "@/lib/kopsuDispatch";
 import {
+  dispatchPendingNotifications,
+  enqueueOrderNotifications,
+} from "@/lib/notifications/dispatcher";
+import {
   checkMidtransRefundStatus,
   executeMidtransRefund,
   recordManualRefund,
@@ -58,7 +62,7 @@ export async function POST(
   const adminIdStr = String(session.adminId);
 
   try {
-    if (action === "resend_kopsu") {
+    if (action === "resend_kopsu" || action === "approve_and_send_kopsu") {
       const result = await dispatchOrderToKopsu(orderId, "admin", adminIdStr);
       await logAdminAudit({ adminId: session.adminId, action, targetType: "order", targetId: id, meta: result, ipAddress: ip });
       return Response.json({ ok: true, result });
@@ -77,15 +81,19 @@ export async function POST(
     if (action === "mark_ready" || action === "mark_done" || action === "cancel_unpaid") {
       const target =
         action === "mark_ready" ? "SIAP_DIAMBIL" : action === "mark_done" ? "SELESAI" : "DIBATALKAN";
-      await prisma.$transaction((tx) =>
-        transitionOrderStatus(tx, {
+      await prisma.$transaction(async (tx) => {
+        const moved = await transitionOrderStatus(tx, {
           orderId,
           toStatus: target,
           actorType: "admin",
           actorId: adminIdStr,
           note: note || `Aksi admin: ${action}`,
-        })
-      );
+        });
+        if (moved.transitioned) {
+          await enqueueOrderNotifications(tx, { orderId, toStatus: target });
+        }
+      });
+      await dispatchPendingNotifications({ orderId });
       await logAdminAudit({ adminId: session.adminId, action, targetType: "order", targetId: id, ipAddress: ip });
       return Response.json({ ok: true, status: target });
     }
@@ -97,7 +105,7 @@ export async function POST(
         `;
         const order = locked[0];
         if (!order) throw new RefundActionError("not_found", "Order tidak ditemukan.", 404);
-        await transitionOrderStatus(tx, {
+        const moved = await transitionOrderStatus(tx, {
           orderId,
           toStatus: "PERLU_REFUND",
           actorType: "admin",
@@ -114,7 +122,11 @@ export async function POST(
             status: "DIMINTA",
           },
         });
+        if (moved.transitioned) {
+          await enqueueOrderNotifications(tx, { orderId, toStatus: "PERLU_REFUND" });
+        }
       });
+      await dispatchPendingNotifications({ orderId });
       await logAdminAudit({ adminId: session.adminId, action, targetType: "order", targetId: id, ipAddress: ip });
       return Response.json({ ok: true, status: "PERLU_REFUND" });
     }
@@ -127,12 +139,14 @@ export async function POST(
         confirmOrderCode,
         confirmPaidKopsu,
       });
+      await dispatchPendingNotifications({ orderId });
       await logAdminAudit({ adminId: session.adminId, action, targetType: "order", targetId: id, meta: result, ipAddress: ip });
       return Response.json(result);
     }
 
     if (action === "refund_check") {
       const result = await checkMidtransRefundStatus(orderId, "admin", adminIdStr);
+      await dispatchPendingNotifications({ orderId });
       await logAdminAudit({ adminId: session.adminId, action, targetType: "order", targetId: id, meta: result, ipAddress: ip });
       return Response.json({ ok: true, ...result });
     }
@@ -146,6 +160,7 @@ export async function POST(
         confirmOrderCode: action === "refund_manual" ? confirmOrderCode : undefined,
         confirmPaidKopsu: action === "refund_manual" ? confirmPaidKopsu : undefined,
       });
+      await dispatchPendingNotifications({ orderId });
       await logAdminAudit({ adminId: session.adminId, action, targetType: "order", targetId: id, meta: result, ipAddress: ip });
       return Response.json(result);
     }

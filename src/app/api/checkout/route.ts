@@ -5,6 +5,10 @@ import { calculateKopsuUnitPrice, getKopsuErrorMessage, getPayWithOptions } from
 import { calculateSellPriceBigInt } from "@/lib/pricing";
 import { getPricingSettings } from "@/lib/settingsServer";
 import { createMidtransSnapTransaction } from "@/lib/midtrans";
+import {
+  dispatchPendingNotifications,
+  enqueueOrderNotifications,
+} from "@/lib/notifications/dispatcher";
 import type { KopsuOutletResponse, KopsuProductDetail, MenuItem, OptionGroup } from "@/types/store";
 
 const CHECKOUT_KEY_PATTERN = /^[a-zA-Z0-9._:-]{8,64}$/;
@@ -314,7 +318,6 @@ export async function POST(request: Request) {
   //   visitorIp: ip,
   //   timeoutMs: 30000,
   // });
-  console.log("[checkout] Kopsu payload:", "hahahha");
   // if (quoteRes.status < 200 || quoteRes.status >= 300) {
   //   const errObj = (quoteRes.data as { error?: { code?: string; message?: string } })?.error;
   //   const errCode = errObj?.code || "kopsu_unavailable";
@@ -410,6 +413,11 @@ export async function POST(request: Request) {
       include: { payment: true },
     });
 
+    await enqueueOrderNotifications(tx, {
+      orderId: order.id,
+      toStatus: "MENUNGGU_PEMBAYARAN",
+    });
+
     return order;
   });
 
@@ -443,6 +451,8 @@ export async function POST(request: Request) {
         snapRedirectUrl: snap.redirectUrl,
       },
     });
+
+    await dispatchPendingNotifications({ orderId: created.id });
 
     return Response.json({
       code: created.code,

@@ -9,10 +9,14 @@ import {
   verifyMidtransSignature,
 } from "@/lib/midtrans";
 import { calculateGatewayFeeEstimateBigInt } from "@/lib/pricing";
-import { getPricingSettings } from "@/lib/settingsServer";
+import { getFulfillmentSettings, getPricingSettings } from "@/lib/settingsServer";
 import { transitionOrderStatus } from "@/lib/orderState";
 import { dispatchOrderToKopsu } from "@/lib/kopsuDispatch";
 import { syncRefundFromMidtransStatus } from "@/lib/refund";
+import {
+  dispatchPendingNotifications,
+  enqueueOrderNotifications,
+} from "@/lib/notifications/dispatcher";
 
 export async function POST(request: Request) {
   let payload: Record<string, unknown>;
@@ -68,6 +72,7 @@ export async function POST(request: Request) {
   );
 
   let orderIdToDispatch: bigint | null = null;
+  let orderIdToNotify: bigint | null = null;
 
   try {
     // 3. Atomic DB transaction with row lock (SELECT ... FOR UPDATE)
@@ -156,11 +161,13 @@ export async function POST(request: Request) {
             note: `Pembayaran Midtrans terkonfirmasi (${verifiedStatus.transaction_status}).`,
           });
           if (moved.transitioned) {
+            await enqueueOrderNotifications(tx, { orderId: order.id, toStatus: "DIBAYAR" });
             orderIdToDispatch = order.id;
+            orderIdToNotify = order.id;
           }
         } else if (order.status === "KEDALUWARSA" || order.status === "DIBATALKAN") {
           // Late payment after expiry/cancel -> refund queue, NEVER dispatch to Kopsu!
-          await transitionOrderStatus(tx, {
+          const moved = await transitionOrderStatus(tx, {
             orderId: order.id,
             toStatus: "PERLU_REFUND",
             actorType: "webhook",
@@ -177,6 +184,10 @@ export async function POST(request: Request) {
               status: "DIMINTA",
             },
           });
+          if (moved.transitioned) {
+            await enqueueOrderNotifications(tx, { orderId: order.id, toStatus: "PERLU_REFUND" });
+            orderIdToNotify = order.id;
+          }
         }
       } else if (action === "expired") {
         await tx.payment.update({
@@ -184,13 +195,17 @@ export async function POST(request: Request) {
           data: { status: verifiedStatus.transaction_status.slice(0, 32) },
         });
         if (order.status === "MENUNGGU_PEMBAYARAN") {
-          await transitionOrderStatus(tx, {
+          const moved = await transitionOrderStatus(tx, {
             orderId: order.id,
             toStatus: "KEDALUWARSA",
             actorType: "webhook",
             actorId: verifiedStatus.transaction_id ?? null,
             note: `Pembayaran gagal/kedaluwarsa (${verifiedStatus.transaction_status}).`,
           });
+          if (moved.transitioned) {
+            await enqueueOrderNotifications(tx, { orderId: order.id, toStatus: "KEDALUWARSA" });
+            orderIdToNotify = order.id;
+          }
         }
       } else if (action === "refunded") {
         await syncRefundFromMidtransStatus(tx, {
@@ -204,6 +219,7 @@ export async function POST(request: Request) {
           actorType: "webhook",
           actorId: verifiedStatus.transaction_id ?? null,
         });
+        orderIdToNotify = order.id;
       }
       // action === "pending": intentionally NEVER regress status of an already paid/later order.
     });
@@ -215,13 +231,20 @@ export async function POST(request: Request) {
     return Response.json({ error: "db_error" }, { status: 500 });
   }
 
-  // 4. Dispatch to Kopsu OUTSIDE DB transaction (only after commit!)
+  // 4. Dispatch to Kopsu OUTSIDE DB transaction (only after commit, if auto-dispatch is enabled!)
   if (orderIdToDispatch !== null) {
     try {
-      await dispatchOrderToKopsu(orderIdToDispatch, "system");
+      const { autoDispatchToKopsu } = await getFulfillmentSettings();
+      if (autoDispatchToKopsu) {
+        await dispatchOrderToKopsu(orderIdToDispatch, "system");
+      }
     } catch {
-      // Cron reconciler will pick up any order remaining in DIBAYAR
+      // Cron reconciler will pick up any order remaining in DIBAYAR when auto-dispatch is enabled
     }
+  }
+
+  if (orderIdToNotify !== null) {
+    await dispatchPendingNotifications({ orderId: orderIdToNotify });
   }
 
   return Response.json({ ok: true });
