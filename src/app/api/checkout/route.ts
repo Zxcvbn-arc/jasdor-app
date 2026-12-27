@@ -1,9 +1,18 @@
 import { randomBytes } from "node:crypto";
 import { prisma } from "@/lib/prisma";
 import { fetchKopsuMenuCached, fetchKopsuShop, getClientIp } from "@/lib/kopsuServer";
-import { calculateKopsuUnitPrice, getKopsuErrorMessage, getPayWithOptions } from "@/lib/kopsu";
-import { calculateSellPriceBigInt } from "@/lib/pricing";
+import {
+  calculateKopsuUnitPrice,
+  getKopsuErrorMessage,
+  getPayWithOptions,
+  sanitizeKopsuCustomerName,
+} from "@/lib/kopsu";
+import { calculateSellPriceBigInt, estimateDiscountedCostIdr } from "@/lib/pricing";
 import { getPricingSettings } from "@/lib/settingsServer";
+import {
+  getOrRefreshMerchantVoucherCache,
+  invalidateMerchantVoucherCache,
+} from "@/lib/voucherCache";
 import { createMidtransSnapTransaction } from "@/lib/midtrans";
 import {
   dispatchPendingNotifications,
@@ -85,7 +94,6 @@ function extractQuoteTotal(quoteData: unknown): bigint | null {
 }
 
 export async function POST(request: Request) {
-  console.log("[checkout] POST request received");
   let body: Record<string, unknown>;
   try {
     body = await request.json();
@@ -235,7 +243,10 @@ export async function POST(request: Request) {
       ? body.outletName.trim().slice(0, 191)
       : outletId);
 
-  const { markupPercent } = await getPricingSettings();
+  const [{ markupPercent }, voucherCache] = await Promise.all([
+    getPricingSettings(),
+    getOrRefreshMerchantVoucherCache(merchantId, { visitorIp: ip }),
+  ]);
 
   // Compute authoritative unit cost & sell price from raw Kopsu product detail
   const computedItems: Array<{
@@ -298,58 +309,130 @@ export async function POST(request: Request) {
     });
   }
 
+  const kopsuName = sanitizeKopsuCustomerName(customerName, merchantId);
+  const kopsuItems = computedItems.map((c) => ({
+    product_id: c.productId,
+    quantity: c.qty,
+    options: c.options,
+    ...(c.note ? { note: c.note } : {}),
+  }));
+  const defaultPayWith = getPayWithOptions(merchantId)[0] ?? "qris";
+
   // Build Kopsu payload (stored server-side, reused identically at dispatch time)
-  const kopsuPayload = {
+  const kopsuPayload: Record<string, unknown> = {
     merchant: merchantId,
     outlet_id: outletId,
-    items: computedItems.map((c) => ({
-      product_id: c.productId,
-      qty: c.qty,
-      options: c.options,
-      ...(c.note ? { note: c.note } : {}),
-    })),
-    pay_with: getPayWithOptions(merchantId)[0] ?? "qris",
+    name: kopsuName,
+    items: kopsuItems,
+    pay_with: defaultPayWith,
     allow_full_price: false,
+    ...(merchantId !== "fore" && voucherCache.usable && voucherCache.accountId
+      ? { account_id: voucherCache.accountId }
+      : {}),
+    ...(voucherCache.usable && voucherCache.voucherId
+      ? { voucher: voucherCache.voucherId }
+      : { voucher: "auto" }),
     ...(outletAck ? { outlet_ack: true } : {}),
   };
+
+  const effectiveCostIdr = estimateDiscountedCostIdr(totalCostIdr, voucherCache);
+  const finalTotalSellIdr =
+    effectiveCostIdr < totalCostIdr
+      ? calculateSellPriceBigInt(effectiveCostIdr, markupPercent)
+      : totalSellIdr;
+
   // Verify total cost against live Kopsu quote before accepting payment
-  // const quoteRes = await fetchKopsuShop("POST", "/shop/quote", {
-  //   body: { ...kopsuPayload, fresh: true },
-  //   visitorIp: ip,
-  //   timeoutMs: 30000,
-  // });
-  // if (quoteRes.status < 200 || quoteRes.status >= 300) {
-  //   const errObj = (quoteRes.data as { error?: { code?: string; message?: string } })?.error;
-  //   const errCode = errObj?.code || "kopsu_unavailable";
-  //   console.warn("[checkout] Kopsu quote failed:", {
-  //     merchantId,
-  //     outletId,
-  //     status: quoteRes.status,
-  //     code: errCode,
-  //   });
-  //   const detail = getKopsuErrorMessage(errCode, errObj?.message);
-  //   return Response.json(
-  //     {
-  //       error: {
-  //         code: errCode,
-  //         message: `Tidak dapat memverifikasi harga live ke Kopsu (${errCode}: ${detail}). Checkout dinonaktifkan sementara.`,
-  //       },
-  //     },
-  //     { status: quoteRes.status === 409 ? 409 : 503 }
-  //   );
-  // }
-  // const quoteTotal = extractQuoteTotal(quoteRes.data);
-  // if (quoteTotal !== null && quoteTotal !== totalCostIdr) {
-  //   return Response.json(
-  //     {
-  //       error: {
-  //         code: "cost_mismatch",
-  //         message: "Harga outlet berubah dan berbeda dari kalkulasi menu. Silakan muat ulang menu.",
-  //       },
-  //     },
-  //     { status: 409 }
-  //   );
-  // }
+  const quoteRes = await fetchKopsuShop("POST", "/shop/quote", {
+    body: {
+      merchant: merchantId,
+      outlet_id: outletId,
+      name: kopsuName,
+      items: kopsuItems,
+      pay_with: defaultPayWith,
+      allow_full_price: false,
+      fresh: true,
+      ...(merchantId !== "fore" && voucherCache.usable && voucherCache.accountId
+        ? { account_id: voucherCache.accountId }
+        : {}),
+      ...(voucherCache.usable && voucherCache.voucherId
+        ? { voucher: voucherCache.voucherId }
+        : { voucher: "auto" }),
+    },
+    visitorIp: ip,
+    timeoutMs: 30000,
+  });
+
+  if (quoteRes.status < 200 || quoteRes.status >= 300) {
+    const errObj = (quoteRes.data as { error?: { code?: string; message?: string } })?.error;
+    const errCode = errObj?.code || "kopsu_unavailable";
+    if (
+      ["no_voucher", "voucher_rejected", "invalid_voucher", "no_account", "account_banned"].includes(
+        errCode
+      )
+    ) {
+      await invalidateMerchantVoucherCache(merchantId, errCode);
+      return Response.json(
+        {
+          error: {
+            code: "voucher_invalidated",
+            message:
+              "Promo atau voucher outlet berubah atau sedang tidak tersedia. Muat ulang harga menu terbaru.",
+          },
+        },
+        { status: 409 }
+      );
+    }
+
+    const detail = getKopsuErrorMessage(errCode, errObj?.message);
+    return Response.json(
+      {
+        error: {
+          code: errCode,
+          message: `Tidak dapat memverifikasi harga live ke Kopsu (${errCode}: ${detail}). Checkout dinonaktifkan sementara.`,
+        },
+      },
+      { status: quoteRes.status === 409 ? 409 : 503 }
+    );
+  }
+
+  const quoteObj = (
+    quoteRes.data && typeof quoteRes.data === "object" ? quoteRes.data : null
+  ) as Record<string, unknown> | null;
+
+  if (quoteObj?.voucher_applies === false) {
+    await invalidateMerchantVoucherCache(merchantId, "voucher_not_applicable");
+    return Response.json(
+      {
+        error: {
+          code: "voucher_invalidated",
+          message:
+            "Voucher outlet tidak berlaku untuk pesanan ini. Muat ulang harga menu untuk mendapatkan harga terbaru.",
+        },
+      },
+      { status: 409 }
+    );
+  }
+
+  if (typeof quoteObj?.account_id === "string" && quoteObj.account_id.trim()) {
+    kopsuPayload.account_id = quoteObj.account_id.trim();
+  }
+
+  const quoteTotal = extractQuoteTotal(quoteRes.data);
+  if (quoteTotal !== null && quoteTotal !== effectiveCostIdr) {
+    await invalidateMerchantVoucherCache(merchantId, "cost_mismatch");
+    return Response.json(
+      {
+        error: {
+          code: "cost_mismatch",
+          message:
+            "Harga outlet berubah dan berbeda dari kalkulasi menu. Silakan muat ulang harga menu.",
+        },
+      },
+      { status: 409 }
+    );
+  }
+
+  const authoritativeCostIdr = quoteTotal ?? effectiveCostIdr;
 
   const now = new Date();
   const expiresAt = new Date(now.getTime() + PAYMENT_EXPIRY_MINUTES * 60 * 1000);
@@ -376,8 +459,8 @@ export async function POST(request: Request) {
         outletName,
         status: "MENUNGGU_PEMBAYARAN",
         markupPercent,
-        totalCostIdr,
-        totalSellIdr,
+        totalCostIdr: authoritativeCostIdr,
+        totalSellIdr: finalTotalSellIdr,
         kopsuPayloadJson: kopsuPayload as never,
         outletAck,
         expiresAt,
@@ -396,7 +479,7 @@ export async function POST(request: Request) {
           create: {
             provider: "midtrans",
             midtransOrderId,
-            amountIdr: totalSellIdr,
+            amountIdr: finalTotalSellIdr,
             status: "pending",
             expiresAt,
           },
@@ -428,17 +511,49 @@ export async function POST(request: Request) {
     : undefined;
 
   try {
+    const rawItemsSellSum = computedItems.reduce(
+      (sum, i) => sum + Number(i.unitSellIdr) * i.qty,
+      0
+    );
+    const snapDiff = Number(created.totalSellIdr) - rawItemsSellSum;
+    const snapItems =
+      snapDiff === 0
+        ? computedItems.map((i) => ({
+            id: i.productId,
+            name: i.productName,
+            price: Number(i.unitSellIdr),
+            quantity: i.qty,
+          }))
+        : snapDiff < 0
+          ? [
+              ...computedItems.map((i) => ({
+                id: i.productId,
+                name: i.productName,
+                price: Number(i.unitSellIdr),
+                quantity: i.qty,
+              })),
+              {
+                id: "PROMO-DISC",
+                name: "Diskon Promo Outlet",
+                price: snapDiff,
+                quantity: 1,
+              },
+            ]
+          : [
+              {
+                id: created.code,
+                name: `Pesanan ${outletName}`,
+                price: Number(created.totalSellIdr),
+                quantity: 1,
+              },
+            ];
+
     const snap = await createMidtransSnapTransaction({
       orderId: midtransOrderId,
       grossAmountIdr: created.totalSellIdr,
       customerName,
       customerPhone: customerWhatsapp,
-      items: computedItems.map((i) => ({
-        id: i.productId,
-        name: i.productName,
-        price: Number(i.unitSellIdr),
-        quantity: i.qty,
-      })),
+      items: snapItems,
       startTime: now,
       expiryMinutes: PAYMENT_EXPIRY_MINUTES,
       finishUrl,

@@ -1,7 +1,7 @@
 import React, { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/adminAuth";
-import { AdminDashboard } from "@/components/features/AdminDashboard";
+import { AdminDashboard } from "@/components/features/admin/AdminDashboard";
 
 async function AdminSessionGate() {
   const session = await getAdminSession();

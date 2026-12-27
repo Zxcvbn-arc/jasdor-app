@@ -20,10 +20,19 @@ export interface FulfillmentSettings {
   autoDispatchToKopsu: boolean;
 }
 
+export interface VoucherCacheSettings {
+  ttlHours: number;
+}
+
+export const DEFAULT_VOUCHER_CACHE_TTL_HOURS = 4;
+export const MIN_VOUCHER_CACHE_TTL_HOURS = 1;
+export const MAX_VOUCHER_CACHE_TTL_HOURS = 24;
+
 // shortcut: 15s in-memory cache per process; cleared explicitly on admin settings update.
 let cachedSettings: { value: PricingSettings; until: number } | null = null;
 let cachedNotifSettings: { value: NotificationSettings; until: number } | null = null;
 let cachedFulfillmentSettings: { value: FulfillmentSettings; until: number } | null = null;
+let cachedVoucherCacheSettings: { value: VoucherCacheSettings; until: number } | null = null;
 
 function envMarkupDefault(): number {
   try {
@@ -43,6 +52,7 @@ export function clearPricingSettingsCache(): void {
   cachedSettings = null;
   cachedNotifSettings = null;
   cachedFulfillmentSettings = null;
+  cachedVoucherCacheSettings = null;
 }
 
 function parseBoolEnv(raw: string | undefined, fallback: boolean): boolean {
@@ -155,5 +165,35 @@ export async function getPricingSettings(): Promise<PricingSettings> {
 
   const value: PricingSettings = { markupPercent, qrisFeeBps };
   cachedSettings = { value, until: now + 15_000 };
+  return value;
+}
+
+export async function getVoucherCacheSettings(): Promise<VoucherCacheSettings> {
+  const now = Date.now();
+  if (cachedVoucherCacheSettings && cachedVoucherCacheSettings.until > now) {
+    return cachedVoucherCacheSettings.value;
+  }
+
+  let ttlHours = DEFAULT_VOUCHER_CACHE_TTL_HOURS;
+  try {
+    const row = await prisma.setting.findUnique({
+      where: { settingKey: "voucher_cache_ttl_hours" },
+    });
+    if (row) {
+      const parsed = Number(row.settingValue);
+      if (
+        Number.isInteger(parsed) &&
+        parsed >= MIN_VOUCHER_CACHE_TTL_HOURS &&
+        parsed <= MAX_VOUCHER_CACHE_TTL_HOURS
+      ) {
+        ttlHours = parsed;
+      }
+    }
+  } catch {
+    // Fallback to default when DB is temporarily unreachable
+  }
+
+  const value: VoucherCacheSettings = { ttlHours };
+  cachedVoucherCacheSettings = { value, until: now + 15_000 };
   return value;
 }

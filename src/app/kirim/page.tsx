@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronDown, CreditCard, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
@@ -32,6 +33,7 @@ export default function KirimPage() {
   const [showSummary, setShowSummary] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
+  const [priceRefreshNeeded, setPriceRefreshNeeded] = useState(false);
   const checkoutKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -50,6 +52,7 @@ export default function KirimPage() {
   const handleCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
     setCheckoutError(null);
+    setPriceRefreshNeeded(false);
 
     if (!canCheckoutOnline) {
       setCheckoutError("Pilih outlet live terlebih dahulu untuk melanjutkan pembayaran online.");
@@ -120,6 +123,10 @@ export default function KirimPage() {
       if (!res.ok) {
         if (data?.accessToken) {
           saveRecentToken(data.accessToken);
+        }
+        const errCode = data?.error?.code;
+        if (errCode === "voucher_invalidated" || errCode === "cost_mismatch") {
+          setPriceRefreshNeeded(true);
         }
         const msg = data?.error?.message || "Checkout gagal. Coba lagi sebentar.";
         setCheckoutError(msg);
@@ -266,7 +273,17 @@ export default function KirimPage() {
             )}
 
             {checkoutError && (
-              <Callout tone="alert" title="Checkout belum dapat dilanjutkan" description={checkoutError} />
+              <div className="space-y-2">
+                <Callout tone="alert" title="Checkout belum dapat dilanjutkan" description={checkoutError} />
+                {priceRefreshNeeded && (
+                  <Link
+                    href="/menu?refresh=1"
+                    className="inline-flex min-h-10 w-full items-center justify-center rounded-full border border-[#08775c] bg-[#eaf7f1] px-4 py-2 text-[12px] font-extrabold text-[#065844] no-underline hover:bg-[#d6f5e9]"
+                  >
+                    Muat Ulang Harga Menu
+                  </Link>
+                )}
+              </div>
             )}
 
             <button

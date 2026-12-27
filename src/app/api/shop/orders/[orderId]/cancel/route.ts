@@ -2,6 +2,7 @@ import { fetchKopsuShop, getClientIp } from "@/lib/kopsuServer";
 import {
   getAdminSession,
   invalidCsrfResponse,
+  logAdminAudit,
   unauthorizedAdminResponse,
   verifyAdminCsrf,
 } from "@/lib/adminAuth";
@@ -28,14 +29,24 @@ export async function POST(
     );
   }
 
+  const ip = getClientIp(request);
   const result = await fetchKopsuShop(
     "POST",
     `/shop/orders/${encodeURIComponent(orderId)}/cancel`,
     {
-      visitorIp: getClientIp(request),
+      visitorIp: ip,
       timeoutMs: 20000,
     }
   );
+
+  await logAdminAudit({
+    adminId: session.adminId,
+    action: "kopsu_cancel_order",
+    targetType: "kopsu_order",
+    targetId: orderId,
+    meta: { status: result.status },
+    ipAddress: ip,
+  });
 
   return Response.json(result.data, {
     status: result.status,

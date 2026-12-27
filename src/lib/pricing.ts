@@ -1,3 +1,168 @@
+export interface VoucherDiscountRule {
+  usable: boolean;
+  useVoucherPricing?: boolean;
+  validUntil?: Date | string | null;
+  discountType?: string | null;
+  discountValue?: number | null;
+  maxDiscountIdr?: number | null;
+  minOrderIdr?: number | null;
+  adminDiscountType?: string | null;
+  adminDiscountValue?: number | null;
+  adminMaxDiscountIdr?: number | null;
+  adminMinOrderIdr?: number | null;
+  source?: string | null;
+}
+
+export interface ParsedVoucherDiscount {
+  discountType: "percent" | "fixed";
+  discountValue: number;
+  maxDiscountIdr: number | null;
+  minOrderIdr: number | null;
+}
+
+const ZERO = BigInt(0);
+const C99 = BigInt(99);
+const C100 = BigInt(100);
+const C499 = BigInt(499);
+const C500 = BigInt(500);
+const C9999 = BigInt(9999);
+const C10000 = BigInt(10000);
+
+function parseIdrToken(rawNumber?: string, unit?: string): number | null {
+  if (!rawNumber) return null;
+  const normalized = rawNumber.replace(/[.,]/g, "");
+  const num = Number(normalized);
+  if (!Number.isFinite(num) || num <= 0) return null;
+  const mult = unit ? 1000 : 1;
+  const val = Math.trunc(num * mult);
+  return val > 0 ? val : null;
+}
+
+export function parseConservativeVoucherName(name: string): ParsedVoucherDiscount | null {
+  const cleaned = name.replace(/\s+/g, " ").trim();
+  if (!cleaned) return null;
+
+  if (/(?:hingga|up\s*to|beli\s*1|b1g1|buy\s*1|gratis|free|cashback|poin|point)/i.test(cleaned)) {
+    return null;
+  }
+
+  let minOrderIdr: number | null = null;
+  const minMatch = /(?:min(?:imal)?\.?\s*(?:belanja|order|transaksi)?\s*(?:rp\.?\s*([0-9][0-9.,]*)|([0-9]+)\s*(rb|ribu|k)))/i.exec(
+    cleaned
+  );
+  if (minMatch) {
+    minOrderIdr = minMatch[1]
+      ? parseIdrToken(minMatch[1])
+      : parseIdrToken(minMatch[2], minMatch[3]);
+  }
+
+  const pctMatch = /(?:diskon|potongan|hemat)\s*([0-9]{1,2})\s*%/i.exec(cleaned);
+  if (pctMatch) {
+    const pct = Number(pctMatch[1]);
+    if (!Number.isInteger(pct) || pct <= 0 || pct > 90) return null;
+
+    let maxDiscountIdr: number | null = null;
+    const maxMatch = /(?:maks(?:imal)?\.?|max\.?|s\/d)\s*(?:rp\.?\s*([0-9][0-9.,]*)|([0-9]+)\s*(rb|ribu|k))/i.exec(
+      cleaned
+    );
+    if (maxMatch) {
+      maxDiscountIdr = maxMatch[1]
+        ? parseIdrToken(maxMatch[1])
+        : parseIdrToken(maxMatch[2], maxMatch[3]);
+    }
+
+    return {
+      discountType: "percent",
+      discountValue: pct,
+      maxDiscountIdr,
+      minOrderIdr,
+    };
+  }
+
+  const fixedMatch = /(?:diskon|potongan|hemat)\s*(?:rp\.?\s*([0-9][0-9.,]*)|([0-9]+)\s*(rb|ribu|k))\b/i.exec(
+    cleaned
+  );
+  if (fixedMatch) {
+    const amount = fixedMatch[1]
+      ? parseIdrToken(fixedMatch[1])
+      : parseIdrToken(fixedMatch[2], fixedMatch[3]);
+    if (!amount || amount <= 0) return null;
+    return {
+      discountType: "fixed",
+      discountValue: amount,
+      maxDiscountIdr: null,
+      minOrderIdr,
+    };
+  }
+
+  return null;
+}
+
+export function estimateDiscountedCostIdr(
+  rawCostIdr: bigint,
+  cache: VoucherDiscountRule | null,
+  now: Date = new Date()
+): bigint {
+  if (rawCostIdr <= ZERO || !cache) return rawCostIdr;
+  if (cache.useVoucherPricing === false) return rawCostIdr;
+  if (!cache.usable) return rawCostIdr;
+
+  if (cache.validUntil) {
+    const validUntilMs =
+      cache.validUntil instanceof Date
+        ? cache.validUntil.getTime()
+        : new Date(cache.validUntil).getTime();
+    if (Number.isFinite(validUntilMs) && validUntilMs <= now.getTime()) {
+      return rawCostIdr;
+    }
+  }
+
+  const hasAdminOverride =
+    (cache.adminDiscountType === "fixed" || cache.adminDiscountType === "percent") &&
+    typeof cache.adminDiscountValue === "number" &&
+    Number.isInteger(cache.adminDiscountValue) &&
+    cache.adminDiscountValue > 0;
+
+  const discountType = hasAdminOverride ? cache.adminDiscountType : cache.discountType;
+  const discountValue = hasAdminOverride ? cache.adminDiscountValue : cache.discountValue;
+  const maxDiscountIdr = hasAdminOverride ? cache.adminMaxDiscountIdr : cache.maxDiscountIdr;
+  const minOrderIdr = hasAdminOverride ? cache.adminMinOrderIdr : cache.minOrderIdr;
+
+  if (
+    (discountType !== "fixed" && discountType !== "percent") ||
+    typeof discountValue !== "number" ||
+    !Number.isInteger(discountValue) ||
+    discountValue <= 0
+  ) {
+    return rawCostIdr;
+  }
+
+  if (typeof minOrderIdr === "number" && Number.isInteger(minOrderIdr) && minOrderIdr > 0) {
+    if (rawCostIdr < BigInt(minOrderIdr)) {
+      return rawCostIdr;
+    }
+  }
+
+  let discount = ZERO;
+  if (discountType === "fixed") {
+    discount = BigInt(discountValue);
+  } else {
+    const safePct = Math.max(0, Math.min(100, discountValue));
+    discount = (rawCostIdr * BigInt(safePct)) / C100;
+    if (
+      typeof maxDiscountIdr === "number" &&
+      Number.isInteger(maxDiscountIdr) &&
+      maxDiscountIdr > 0
+    ) {
+      const cap = BigInt(maxDiscountIdr);
+      if (discount > cap) discount = cap;
+    }
+  }
+
+  const effective = rawCostIdr - discount;
+  return effective > ZERO ? effective : ZERO;
+}
+
 export const MIN_MARKUP_PERCENT = 0;
 export const MAX_MARKUP_PERCENT = 500;
 export const DEFAULT_MARKUP_PERCENT = 15;
@@ -13,14 +178,6 @@ export function validateMarkupPercent(value: unknown): number {
   }
   return num;
 }
-
-const ZERO = BigInt(0);
-const C99 = BigInt(99);
-const C100 = BigInt(100);
-const C499 = BigInt(499);
-const C500 = BigInt(500);
-const C9999 = BigInt(9999);
-const C10000 = BigInt(10000);
 
 export function ceilTo500BigInt(amount: bigint): bigint {
   if (amount <= ZERO) return ZERO;
@@ -76,6 +233,14 @@ function asPositiveInt(value: unknown): number {
  * Strips raw Kopsu cost prices from outlet menu response and replaces with selling prices.
  */
 export function applyMarkupToMenuList(raw: unknown, markupPercent: number): unknown {
+  return applyMarkupWithVoucherToMenuList(raw, markupPercent, null);
+}
+
+export function applyMarkupWithVoucherToMenuList(
+  raw: unknown,
+  markupPercent: number,
+  voucherCache: VoucherDiscountRule | null
+): unknown {
   if (!raw || typeof raw !== "object") return raw;
   const data = raw as {
     merchant?: unknown;
@@ -106,7 +271,12 @@ export function applyMarkupToMenuList(raw: unknown, markupPercent: number): unkn
             id: p.id,
             name: p.name,
             description: p.description ?? null,
-            price: calculateSellPriceIdr(asPositiveInt(p.price), markupPercent),
+            price: Number(
+              calculateSellPriceBigInt(
+                estimateDiscountedCostIdr(BigInt(asPositiveInt(p.price)), voucherCache),
+                markupPercent
+              )
+            ),
             image: p.image ?? null,
             sold_out: Boolean(p.sold_out),
             has_options: Boolean(p.has_options),
@@ -121,6 +291,14 @@ export function applyMarkupToMenuList(raw: unknown, markupPercent: number): unkn
  * Authoritative order pricing is ALWAYS recomputed server-side from raw Kopsu cost at checkout.
  */
 export function applyMarkupToProductDetail(raw: unknown, markupPercent: number): unknown {
+  return applyMarkupWithVoucherToProductDetail(raw, markupPercent, null);
+}
+
+export function applyMarkupWithVoucherToProductDetail(
+  raw: unknown,
+  markupPercent: number,
+  voucherCache: VoucherDiscountRule | null
+): unknown {
   if (!raw || typeof raw !== "object") return raw;
   const data = raw as {
     merchant?: unknown;
@@ -151,7 +329,8 @@ export function applyMarkupToProductDetail(raw: unknown, markupPercent: number):
   };
 
   const baseCost = asPositiveInt(data.price);
-  const baseSell = calculateSellPriceIdr(baseCost, markupPercent);
+  const baseEffective = estimateDiscountedCostIdr(BigInt(baseCost), voucherCache);
+  const baseSell = Number(calculateSellPriceBigInt(baseEffective, markupPercent));
 
   const variantOptionKeys = new Set<string>();
   const variants = Array.isArray(data.variants)
@@ -161,9 +340,13 @@ export function applyMarkupToProductDetail(raw: unknown, markupPercent: number):
             variantOptionKeys.add(k);
           }
         }
+        const variantEffective = estimateDiscountedCostIdr(
+          BigInt(asPositiveInt(v.price)),
+          voucherCache
+        );
         return {
           options: v.options ?? {},
-          price: calculateSellPriceIdr(asPositiveInt(v.price), markupPercent),
+          price: Number(calculateSellPriceBigInt(variantEffective, markupPercent)),
         };
       })
     : [];
@@ -179,12 +362,20 @@ export function applyMarkupToProductDetail(raw: unknown, markupPercent: number):
           choices: Array.isArray(opt.choices)
             ? opt.choices.map((c) => {
                 const rawExtra = asPositiveInt(c.extra_price);
+                const extraCombinedSell = Number(
+                  calculateSellPriceBigInt(
+                    estimateDiscountedCostIdr(BigInt(baseCost + rawExtra), voucherCache),
+                    markupPercent
+                  )
+                );
                 const sellExtra =
                   rawExtra === 0
                     ? 0
                     : isVariantKey
-                      ? Math.max(0, calculateSellPriceIdr(baseCost + rawExtra, markupPercent) - baseSell)
-                      : calculateSellPriceIdr(rawExtra, markupPercent);
+                      ? Math.max(0, extraCombinedSell - baseSell)
+                      : voucherCache
+                        ? Math.max(0, extraCombinedSell - baseSell)
+                        : calculateSellPriceIdr(rawExtra, markupPercent);
                 return {
                   value: c.value,
                   label: c.label,

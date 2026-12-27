@@ -322,3 +322,28 @@ model NotificationOutbox {
   @@index([orderId, createdAt])
   @@map("notification_outbox")
 }
+
+model MerchantVoucherCache {
+  merchantId          String    @id @map("merchant_id") @db.VarChar(32)
+  accountId           String?   @map("account_id") @db.VarChar(64)
+  voucherId           String?   @map("voucher_id") @db.VarChar(64)
+  voucherName         String?   @map("voucher_name") @db.VarChar(191)
+  usable              Boolean   @default(false)
+  discountType        String?   @map("discount_type") @db.VarChar(16)
+  discountValue       Int?      @map("discount_value")
+  maxDiscountIdr      Int?      @map("max_discount_idr")
+  minOrderIdr         Int?      @map("min_order_idr")
+  validUntil          DateTime? @map("valid_until") @db.Timestamp(3)
+  source              String    @default("none") @db.VarChar(24)
+  useVoucherPricing   Boolean   @default(true) @map("use_voucher_pricing")
+  adminDiscountType   String?   @map("admin_discount_type") @db.VarChar(16)
+  adminDiscountValue  Int?      @map("admin_discount_value")
+  adminMaxDiscountIdr Int?      @map("admin_max_discount_idr")
+  adminMinOrderIdr    Int?      @map("admin_min_order_idr")
+  fetchedAt           DateTime  @default(now()) @map("fetched_at") @db.Timestamp(3)
+  expiresAt           DateTime  @map("expires_at") @db.Timestamp(3)
+  lastError           String?   @map("last_error") @db.VarChar(255)
+  updatedAt           DateTime  @updatedAt @map("updated_at") @db.Timestamp(3)
+
+  @@map("merchant_voucher_caches")
+}

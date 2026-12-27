@@ -189,3 +189,138 @@ export interface LocalOrder {
   errorCode?: string | null;
   errorMessage?: string | null;
 }
+
+export interface KopsuMeResponse {
+  label: string;
+  key_prefix: string;
+  scopes: string[];
+  rate_per_min: number;
+  daily_quota: number | null;
+  used_today: number;
+  balance: number;
+  menu: {
+    free_per_day: number;
+    used_today: number;
+    free_left_today: number;
+    bought_left: number;
+    bundle_left: number;
+    unlimited: boolean;
+    daily_cap: number | null;
+    visitors_held_today: number;
+  };
+}
+
+export interface KopsuShopMerchant {
+  id: string;
+  name: string;
+  open: boolean;
+  take_account: boolean;
+  account_price: number | null;
+  accounts_per_take: number;
+  balance: number;
+  needs_name: boolean;
+  in_stock: boolean;
+}
+
+export interface KopsuShopResponse {
+  subscription: {
+    active: boolean;
+    until?: string | null;
+    price_rp?: number;
+    plan?: string;
+    order_limit?: number;
+    orders_used?: number;
+    menu_granted_to_key?: number;
+    menu_limit?: number;
+    menu_used?: number;
+    menu_remaining?: number;
+    orders_pending?: number;
+    orders_remaining?: number;
+    period_end?: string | null;
+  };
+  balance: number;
+  checkout_quota: number | null;
+  spend_today: number;
+  spend_cap: number;
+  bonus_per_paid_order?: number;
+  merchants: KopsuShopMerchant[];
+}
+
+export interface KopsuAccountVoucherSummary {
+  name: string;
+  valid_until: string | null;
+}
+
+export interface KopsuAccount {
+  id: string;
+  merchant: string;
+  name: string;
+  taken_at: string;
+  busy: boolean;
+  vouchers_available: number | null;
+  vouchers: KopsuAccountVoucherSummary[];
+}
+
+export interface KopsuAccountsListResponse {
+  total: number;
+  accounts: KopsuAccount[];
+}
+
+export interface KopsuAccountJob {
+  id: string;
+  merchant: string;
+  status: "processing" | "done" | "failed";
+  price: number;
+  accounts: KopsuAccount[];
+  error: KopsuApiError | null;
+  created_at: string;
+}
+
+export interface KopsuAccountVoucher {
+  id: string | null;
+  name: string;
+  valid_until: string | null;
+  usable: boolean;
+}
+
+export interface KopsuAccountVouchersResponse {
+  account_id: string;
+  merchant: string;
+  vouchers: KopsuAccountVoucher[];
+}
+
+export interface KopsuQuoteVoucher {
+  id: string;
+  name: string;
+  discount: number;
+  usable: boolean;
+}
+
+export interface KopsuQuoteResponse {
+  merchant: string;
+  outlet_id: string;
+  account_id?: string | null;
+  subtotal?: number | null;
+  discount?: number | null;
+  total?: number | null;
+  voucher?: string | null;
+  voucher_applies?: boolean | null;
+  pay_with?: PayWithMethod[];
+  packaging?: {
+    available: boolean | null;
+    price: number;
+    title: string;
+    selected: boolean;
+  };
+  points?: {
+    balance: number;
+    used: number;
+  };
+  pickup?: {
+    zone: string;
+    now: string;
+    pickup_time: string | null;
+  };
+  vouchers?: KopsuQuoteVoucher[];
+  outlet_warning?: string | null;
+}

@@ -14,7 +14,22 @@ export async function GET(request: Request) {
     return unauthorizedAdminResponse();
   }
 
-  const result = await fetchKopsuShop("GET", "/shop/orders", {
+  const url = new URL(request.url);
+  const limitRaw = url.searchParams.get("limit")?.trim() || "";
+  const params = new URLSearchParams();
+  if (limitRaw) {
+    const limit = Number(limitRaw);
+    if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
+      return Response.json(
+        { error: { code: "invalid_limit", message: "Parameter limit harus 1–100." } },
+        { status: 400 }
+      );
+    }
+    params.set("limit", String(limit));
+  }
+
+  const path = `/shop/orders${params.size ? `?${params.toString()}` : ""}`;
+  const result = await fetchKopsuShop("GET", path, {
     visitorIp: getClientIp(request),
     timeoutMs: 15000,
   });

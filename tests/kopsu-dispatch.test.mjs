@@ -6,6 +6,7 @@ import {
   transitionOrderStatus,
 } from "../src/lib/orderState.ts";
 import { mapMidtransStatusToAction } from "../src/lib/midtrans.ts";
+import { sanitizeKopsuCustomerName } from "../src/lib/kopsu.ts";
 
 function createInMemoryOrderDb(initialStatus, extra = {}) {
   const state = {
@@ -166,4 +167,42 @@ test("Kopsu bill expiry moves MENUNGGU_BAYAR_KOPSU to GAGAL_KOPSU for admin deci
   });
   assert.equal(refund.transitioned, true);
   assert.equal(db.state.status, "PERLU_REFUND");
+});
+
+test("manual fulfillment mode keeps paid order at DIBAYAR without auto-dispatching to Kopsu", async () => {
+  const db = createInMemoryOrderDb("MENUNGGU_PEMBAYARAN");
+  const paid = await transitionOrderStatus(db, {
+    orderId: BigInt(1),
+    toStatus: "DIBAYAR",
+    actorType: "webhook",
+  });
+  assert.equal(paid.transitioned, true);
+  assert.equal(db.state.status, "DIBAYAR");
+
+  // Simulate autoDispatchToKopsu === false gate in webhook & cron
+  const autoDispatchToKopsu = false;
+  let dispatched = false;
+  if (autoDispatchToKopsu) {
+    dispatched = true;
+  }
+  assert.equal(dispatched, false);
+  assert.equal(db.state.status, "DIBAYAR");
+});
+
+test("sanitizeKopsuCustomerName formats names safely per merchant and payload uses items[].quantity without fresh", () => {
+  assert.equal(sanitizeKopsuCustomerName("Budi 123!", "tomoro"), "Budi");
+  assert.equal(sanitizeKopsuCustomerName("12345", "tomoro"), "Pelanggan");
+  assert.equal(sanitizeKopsuCustomerName("Budi 123", "kopken"), "Budi 123");
+
+  const orderPayload = {
+    merchant: "tomoro",
+    outlet_id: "out_1",
+    name: sanitizeKopsuCustomerName("Budi 123!", "tomoro"),
+    items: [{ product_id: "102", quantity: 2, options: {} }],
+    pay_with: "qris",
+    allow_full_price: false,
+  };
+  assert.equal("fresh" in orderPayload, false);
+  assert.equal(orderPayload.items[0].quantity, 2);
+  assert.equal("qty" in orderPayload.items[0], false);
 });

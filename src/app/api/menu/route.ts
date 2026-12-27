@@ -4,7 +4,11 @@ import {
   getClientIp,
 } from "@/lib/kopsuServer";
 import { getPricingSettings } from "@/lib/settingsServer";
-import { applyMarkupToMenuList, applyMarkupToProductDetail } from "@/lib/pricing";
+import {
+  applyMarkupWithVoucherToMenuList,
+  applyMarkupWithVoucherToProductDetail,
+} from "@/lib/pricing";
+import { getOrRefreshMerchantVoucherCache } from "@/lib/voucherCache";
 
 const ALLOWED_ROUTE =
   /^\/menu(?:\/[a-z0-9_-]+\/outlets(?:\/[a-zA-Z0-9_.-]{1,40}(?:\/products\/[0-9]{1,16})?)?)?$/;
@@ -60,6 +64,13 @@ export async function GET(request: Request) {
   const path = name + (params.size ? `?${params.toString()}` : "");
   const ip = getClientIp(request);
 
+  const merchantMatch = /^\/menu\/([a-z0-9_-]+)\/outlets/.exec(name);
+  const merchantId = merchantMatch?.[1] ?? "";
+  if (name.endsWith("/outlets") && merchantId) {
+    // Non-blocking warm-up so voucher cache is ready when user opens an outlet menu.
+    void getOrRefreshMerchantVoucherCache(merchantId, { visitorIp: ip }).catch(() => {});
+  }
+
   const rate = checkMenuVisitorRateLimit(ip);
   if (!rate.allowed) {
     return Response.json(
@@ -81,10 +92,15 @@ export async function GET(request: Request) {
     const isProductDetail = /\/products\/[0-9]{1,16}$/.test(name);
     const isOutletMenu = /\/outlets\/[a-zA-Z0-9_.-]{1,40}$/.test(name);
     if (isProductDetail || isOutletMenu) {
-      const { markupPercent } = await getPricingSettings();
+      const [{ markupPercent }, voucherCache] = await Promise.all([
+        getPricingSettings(),
+        merchantId
+          ? getOrRefreshMerchantVoucherCache(merchantId, { visitorIp: ip })
+          : Promise.resolve(null),
+      ]);
       payload = isProductDetail
-        ? applyMarkupToProductDetail(result.data, markupPercent)
-        : applyMarkupToMenuList(result.data, markupPercent);
+        ? applyMarkupWithVoucherToProductDetail(result.data, markupPercent, voucherCache)
+        : applyMarkupWithVoucherToMenuList(result.data, markupPercent, voucherCache);
     }
   }
 
