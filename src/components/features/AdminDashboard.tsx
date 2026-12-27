@@ -529,9 +529,8 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
             key={key}
             type="button"
             onClick={() => setTab(key)}
-            className={`cursor-pointer rounded-full px-4 py-2 text-[12px] font-extrabold transition ${
-              tab === key ? "bg-[#08775c] text-white" : "bg-white text-[#0f3b30]"
-            }`}
+            className={`cursor-pointer rounded-full px-4 py-2 text-[12px] font-extrabold transition ${tab === key ? "bg-[#08775c] text-white" : "bg-white text-[#0f3b30]"
+              }`}
           >
             {label}
           </button>
@@ -540,13 +539,12 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
 
       {notice && (
         <div
-          className={`mt-3 flex items-center justify-between rounded-2xl px-4 py-2 text-[12px] font-bold ${
-            noticeTone === "error"
+          className={`mt-3 flex items-center justify-between rounded-2xl px-4 py-2 text-[12px] font-bold ${noticeTone === "error"
               ? "bg-red-100 text-[#b42318]"
               : noticeTone === "warning"
                 ? "bg-[#fff1d6] text-[#8a5a00]"
                 : "bg-[#d6f5e9] text-[#065844]"
-          }`}
+            }`}
         >
           <span>{notice}</span>
           <button type="button" onClick={() => setNotice("")} className="cursor-pointer">
@@ -564,9 +562,8 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
                   key={d}
                   type="button"
                   onClick={() => setDays(d)}
-                  className={`cursor-pointer rounded-full px-3 py-1.5 text-[12px] font-extrabold ${
-                    days === d ? "bg-[#0f3b30] text-white" : "bg-white text-[#53756c]"
-                  }`}
+                  className={`cursor-pointer rounded-full px-3 py-1.5 text-[12px] font-extrabold ${days === d ? "bg-[#0f3b30] text-white" : "bg-white text-[#53756c]"
+                    }`}
                 >
                   {d === 1 ? "Hari ini" : `${d} hari`}
                 </button>
@@ -574,11 +571,10 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`rounded-full px-3 py-1 text-[11px] font-extrabold ${
-                  dashboard.kpi.autoDispatchToKopsu
+                className={`rounded-full px-3 py-1 text-[11px] font-extrabold ${dashboard.kpi.autoDispatchToKopsu
                     ? "bg-[#d6f5e9] text-[#065844]"
                     : "bg-[#fff1d6] text-[#8a5a00]"
-                }`}
+                  }`}
               >
                 Mode: {dashboard.kpi.autoDispatchToKopsu ? "Otomatis" : "Manual"}
               </span>
@@ -808,9 +804,8 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
               <button
                 type="button"
                 onClick={() => toggleReview(r.id, !r.isVisible)}
-                className={`cursor-pointer rounded-full px-3 py-1.5 text-[11px] font-extrabold ${
-                  r.isVisible ? "bg-[#d6f5e9] text-[#065844]" : "bg-slate-200 text-slate-700"
-                }`}
+                className={`cursor-pointer rounded-full px-3 py-1.5 text-[11px] font-extrabold ${r.isVisible ? "bg-[#d6f5e9] text-[#065844]" : "bg-slate-200 text-slate-700"
+                  }`}
               >
                 {r.isVisible ? "Tampil (Sembunyikan)" : "Tersembunyi (Tampilkan)"}
               </button>
@@ -1192,16 +1187,16 @@ export function AdminDashboard({ adminName, adminEmail }: { adminName: string; a
                     onClick={() =>
                       refundMode === "api"
                         ? runOrderAction(selectedOrder.id, "refund", {
-                            reason: refundReason,
-                            confirmOrderCode: refundConfirmCode,
-                            confirmPaidKopsu: refundConfirmPaidKopsu,
-                          })
+                          reason: refundReason,
+                          confirmOrderCode: refundConfirmCode,
+                          confirmPaidKopsu: refundConfirmPaidKopsu,
+                        })
                         : runOrderAction(selectedOrder.id, "refund_manual", {
-                            reason: refundReason,
-                            manualReference: refundProof,
-                            confirmOrderCode: refundConfirmCode,
-                            confirmPaidKopsu: refundConfirmPaidKopsu,
-                          })
+                          reason: refundReason,
+                          manualReference: refundProof,
+                          confirmOrderCode: refundConfirmCode,
+                          confirmPaidKopsu: refundConfirmPaidKopsu,
+                        })
                     }
                     className="cursor-pointer rounded-full bg-[#b42318] px-4 py-2 text-[12px] font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-50"
                   >
